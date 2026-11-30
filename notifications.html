@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>رادار الاهتمامات | متجر أورا</title>
+  <title>رادار الاهتمامات | أورا</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
@@ -18,14 +18,26 @@
       --border: #E3ECEC;
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button,
+    input,
+    label,
+    a {
+      outline: none;
+      -webkit-tap-highlight-color: transparent;
+    }
 
     body {
       margin: 0;
       font-family: 'Cairo', sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding-bottom: 100px;
+      padding-bottom: 110px;
+      user-select: none;
     }
 
     .container {
@@ -74,6 +86,7 @@
       border: 1px solid var(--border);
       font-weight: 700;
       font-size: 0.9rem;
+      cursor: pointer;
     }
 
     .switch {
@@ -83,7 +96,11 @@
       display: inline-block;
     }
 
-    .switch input { opacity: 0; width: 0; height: 0; }
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
 
     .slider {
       position: absolute;
@@ -106,8 +123,13 @@
       transition: 0.25s;
     }
 
-    input:checked + .slider { background: var(--teal); }
-    input:checked + .slider::before { transform: translateX(22px); }
+    input:checked + .slider {
+      background: var(--teal);
+    }
+
+    input:checked + .slider::before {
+      transform: translateX(22px);
+    }
 
     .ios-tip {
       display: none;
@@ -130,7 +152,7 @@
       font-family: inherit;
       font-size: 0.95rem;
       margin-bottom: 16px;
-      outline: none;
+      user-select: text;
     }
 
     .search-input:focus {
@@ -165,26 +187,38 @@
       border: 1.5px solid var(--border);
       background: #FFFFFF;
       color: var(--text);
-      padding: 8px 14px;
+      padding: 9px 15px;
       border-radius: 999px;
       font-family: inherit;
       font-size: 0.9rem;
       font-weight: 700;
       cursor: pointer;
-      transition: 0.18s ease;
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      box-shadow: 0 2px 0 var(--border);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.18s ease, border-color 0.18s ease;
     }
 
     .chip:hover {
       border-color: var(--teal);
     }
 
+    .chip:active {
+      transform: translateY(2px) scale(0.97);
+      box-shadow: 0 0 0 var(--border);
+    }
+
     .chip.active {
       background: var(--teal);
-      border-color: var(--teal);
+      border-color: #04B7B4;
       color: #082022;
+      box-shadow: 0 2px 0 #04B7B4;
+    }
+
+    .chip.active:active {
+      transform: translateY(2px) scale(0.97);
+      box-shadow: 0 0 0 #04B7B4;
     }
 
     .bottom-bar {
@@ -192,10 +226,11 @@
       bottom: 0;
       left: 0;
       right: 0;
-      background: rgba(255, 255, 255, 0.95);
+      background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(8px);
       border-top: 1px solid var(--border);
       padding: 12px 16px;
+      z-index: 900;
     }
 
     .bottom-inner {
@@ -208,9 +243,9 @@
     }
 
     .count-text {
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--text);
     }
 
     .btn-save {
@@ -218,11 +253,24 @@
       color: #FFFFFF;
       border: none;
       border-radius: 12px;
-      padding: 11px 22px;
+      padding: 12px 24px;
       font-family: inherit;
       font-size: 0.95rem;
       font-weight: 800;
       cursor: pointer;
+      box-shadow: 0 3px 0 #C85100;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.25s ease;
+      min-width: 155px;
+    }
+
+    .btn-save:active {
+      transform: translateY(3px) scale(0.98);
+      box-shadow: 0 0 0 #C85100;
+    }
+
+    .btn-save.saved {
+      background: #0F766E;
+      box-shadow: 0 3px 0 #094D47;
     }
 
     .status-msg {
@@ -230,7 +278,31 @@
       font-size: 0.88rem;
       font-weight: 700;
       color: #0F766E;
-      min-height: 22px;
+      min-height: 20px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 82px;
+      left: 50%;
+      transform: translateX(-50%) translateY(18px);
+      background: #16202A;
+      color: #FFFFFF;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.22);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 1000;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
     }
   </style>
 </head>
@@ -239,7 +311,7 @@
     <section class="hero">
       <div class="hero-top">
         <div>
-          <h1>🎯 رادار اهتمامات أورا</h1>
+          <h1>🛰 رادار الاهتمامات </h1>
           <p>اختر المجالات والفئات التي تهمك ليصلك إشعار فقط عند إضافة تصاميم تناسب ذوقك.</p>
         </div>
         <label class="switch-box">
@@ -262,6 +334,8 @@
     <div id="categoriesContainer"></div>
   </div>
 
+  <div id="toast" class="toast"></div>
+
   <div class="bottom-bar">
     <div class="bottom-inner">
       <div class="count-text" id="selectedCount">تم اختيار 0 فئة</div>
@@ -277,6 +351,7 @@
 
     let selectedInterests = new Set(JSON.parse(localStorage.getItem(STORAGE_KEYS.interests) || '[]'));
     let allCategories = [];
+    let toastTimer;
 
     const container = document.getElementById('categoriesContainer');
     const searchInput = document.getElementById('searchInput');
@@ -286,6 +361,16 @@
     const toggleLabel = document.getElementById('toggleLabel');
     const statusMsg = document.getElementById('statusMsg');
     const iosTip = document.getElementById('iosTip');
+    const toastEl = document.getElementById('toast');
+
+    function showToast(text) {
+      toastEl.textContent = text;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.remove('show');
+      }, 2600);
+    }
 
     function isIosNotStandalone() {
       const ua = navigator.userAgent.toLowerCase();
@@ -367,6 +452,7 @@
       if (pushToggle.checked) {
         if (!('Notification' in window)) {
           statusMsg.textContent = 'هذا المتصفح لا يدعم إشعارات الويب المباشرة.';
+          showToast('هذا المتصفح لا يدعم الإشعارات المباشرة');
           pushToggle.checked = false;
           toggleLabel.textContent = 'إيقاف';
           return;
@@ -376,22 +462,34 @@
           localStorage.setItem(STORAGE_KEYS.enabled, 'true');
           toggleLabel.textContent = 'مفعّل';
           statusMsg.textContent = 'تم تفعيل الإشعارات! اختر اهتماماتك ثم اضغط حفظ.';
+          showToast('تم تفعيل الإشعارات بنجاح 🔔');
         } else {
           pushToggle.checked = false;
           toggleLabel.textContent = 'إيقاف';
           statusMsg.textContent = 'لم يتم منح إذن الإشعارات من المتصفح.';
+          showToast('لم يتم منح إذن الإشعارات');
         }
       } else {
         localStorage.setItem(STORAGE_KEYS.enabled, 'false');
         toggleLabel.textContent = 'إيقاف';
         statusMsg.textContent = 'تم إيقاف التنبيهات.';
+        showToast('تم إيقاف التنبيهات');
       }
     });
 
     saveBtn.addEventListener('click', () => {
       const list = Array.from(selectedInterests);
       localStorage.setItem(STORAGE_KEYS.interests, JSON.stringify(list));
+
+      saveBtn.textContent = 'تم الحفظ بنجاح ✓';
+      saveBtn.classList.add('saved');
       statusMsg.textContent = `تم حفظ ${list.length} اهتمام بنجاح ✅`;
+      showToast(`تم حفظ ${list.length} اهتمام بنجاح ✅`);
+
+      setTimeout(() => {
+        saveBtn.textContent = 'حفظ الاهتمامات';
+        saveBtn.classList.remove('saved');
+      }, 2200);
     });
 
     searchInput.addEventListener('input', (e) => {
