@@ -1,0 +1,56 @@
+{
+  "categories": [
+    {
+      "id": "professions",
+      "title": "المهن",
+      "icon": "💼",
+      "items": [
+        { "id": "accounting", "label": "محاسبة", "icon": "📊" },
+        { "id": "engineering", "label": "هندسة", "icon": "📐" },
+        { "id": "pharmacy", "label": "صيدلة", "icon": "💊" },
+        { "id": "programming", "label": "برمجة وتقنية", "icon": "💻" },
+        { "id": "design_arts", "label": "تصميم وفنون", "icon": "🎨" }
+      ]
+    },
+    {
+      "id": "study",
+      "title": "الدراسة",
+      "icon": "🎓",
+      "items": [
+        { "id": "medicine", "label": "طب", "icon": "🩺" },
+        { "id": "law", "label": "حقوق", "icon": "⚖️" },
+        { "id": "graduation", "label": "تخرج", "icon": "🎉" }
+      ]
+    },
+    {
+      "id": "sports",
+      "title": "الرياضات",
+      "icon": "⚽",
+      "items": [
+        { "id": "football", "label": "كرة قدم", "icon": "⚽" },
+        { "id": "real_madrid", "label": "ريال مدريد", "icon": "👑" },
+        { "id": "barcelona", "label": "برشلونة", "icon": "🔵" }
+      ]
+    },
+    {
+      "id": "occasions",
+      "title": "الأعياد والمناسبات",
+      "icon": "🎁",
+      "items": [
+        { "id": "birthday", "label": "عيد ميلاد", "icon": "🎂" },
+        { "id": "mothers_day", "label": "عيد الأم", "icon": "💐" },
+        { "id": "eid", "label": "أعياد", "icon": "✨" }
+      ]
+    },
+    {
+      "id": "vibes",
+      "title": "المزاج والهوايات",
+      "icon": "☕",
+      "items": [
+        { "id": "coffee", "label": "قهوة ومزاج", "icon": "☕" },
+        { "id": "gaming", "label": "جيمنج", "icon": "🎮" },
+        { "id": "quotes", "label": "اقتباسات", "icon": "💬" }
+      ]
+    }
+  ]
+}
