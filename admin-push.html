@@ -251,7 +251,6 @@
     const sendAllBtn = document.getElementById('sendAllBtn');
     const resultBox = document.getElementById('resultBox');
 
-    // حفظ كلمة السر مؤقتاً طوال الجلسة المفتوحة فقط
     const savedSessionSecret = sessionStorage.getItem('aura_admin_secret');
     if (savedSessionSecret) {
       secretInput.value = savedSessionSecret;
@@ -302,13 +301,18 @@
         </div>
 
         <div class="field-group">
+          <label>رابط مخصص عند الضغط (اختياري — مثلاً /game.html أو /index.html)</label>
+          <input type="text" class="input field-url" placeholder="مثال: /game.html أو اتركه فارغاً للرئيسية" />
+        </div>
+
+        <div class="field-group">
           <label>عنوان الإشعار</label>
-          <input type="text" class="input field-title" placeholder="مثال: تصميم جديد للمحاسبين 📊" />
+          <input type="text" class="input field-title" placeholder="مثال: مسابقة جديدة أو لعبة أورا 🎮" />
         </div>
 
         <div class="field-group">
           <label>نص الرسالة</label>
-          <textarea class="textarea field-body" placeholder="اكتب جملة لطيفة وجذابة تشجع الزبون على مشاهدة التصميم..."></textarea>
+          <textarea class="textarea field-body" placeholder="اكتب جملة لطيفة وجذابة تشجع الزبون على الدخول..."></textarea>
         </div>
       `;
 
@@ -341,6 +345,7 @@
       for (const card of cards) {
         const interest = card.querySelector('.field-interest').value;
         const code = card.querySelector('.field-code').value.trim();
+        const customUrl = card.querySelector('.field-url').value.trim();
         const title = card.querySelector('.field-title').value.trim();
         const body = card.querySelector('.field-body').value.trim();
 
@@ -350,9 +355,12 @@
           return;
         }
 
-        const url = code
-          ? `/${GALLERY_PAGE}?code=${encodeURIComponent(code)}`
-          : `/${GALLERY_PAGE}`;
+        let url = '/index.html';
+        if (customUrl) {
+          url = customUrl;
+        } else if (code) {
+          url = `/${GALLERY_PAGE}?code=${encodeURIComponent(code)}`;
+        }
 
         const tag = code
           ? `aura-design-${code}`
