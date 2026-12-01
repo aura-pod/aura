@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>لوحة إرسال رادار أورا</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --teal: #05D1CE;
+      --orange: #FF6B01;
+      --bg: #F4F8F8;
+      --card: #FFFFFF;
+      --text: #16202A;
+      --muted: #5C6B7A;
+      --border: #DCE6E6;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Cairo', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 20px 14px 90px;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .header-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 6px 20px rgba(5, 209, 206, 0.08);
+    }
+
+    .header-card h1 {
+      margin: 0 0 6px;
+      font-size: 1.35rem;
+      font-weight: 800;
+    }
+
+    .header-card p {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .field-group {
+      margin-bottom: 12px;
+    }
+
+    .field-group label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.88rem;
+      margin-bottom: 5px;
+    }
+
+    .input,
+    .select,
+    .textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--text);
+      outline: none;
+    }
+
+    .input:focus,
+    .select:focus,
+    .textarea:focus {
+      border-color: var(--teal);
+    }
+
+    .textarea {
+      resize: vertical;
+      min-height: 76px;
+    }
+
+    .notif-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 14px;
+      position: relative;
+    }
+
+    .notif-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .notif-badge {
+      background: rgba(5, 209, 206, 0.16);
+      color: #083335;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .btn-remove {
+      background: #FEE2E2;
+      color: #B91C1C;
+      border: none;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 520px) {
+      .row-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    .btn-add {
+      flex: 1;
+      min-width: 180px;
+      background: #FFFFFF;
+      color: var(--text);
+      border: 2px dashed var(--teal);
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-send {
+      flex: 2;
+      min-width: 200px;
+      background: var(--orange);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 14px;
+      padding: 14px 20px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #C85100;
+      transition: transform 0.12s ease;
+    }
+
+    .btn-send:active {
+      transform: translateY(3px);
+    }
+
+    .btn-send:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+
+    .result-box {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      display: none;
+      line-height: 1.6;
+    }
+
+    .result-box.success {
+      display: block;
+      background: #DCFCE7;
+      border: 1px solid #86EFAC;
+      color: #14532D;
+    }
+
+    .result-box.error {
+      display: block;
+      background: #FEE2E2;
+      border: 1px solid #FCA5A5;
+      color: #7F1D1D;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header-card">
+      <h1>📡 لوحة إرسال رادار أورا</h1>
+      <p>أرسل إشعاراً واحداً أو جهّز عدة إشعارات لمجالات وفئات مختلفة وأرسلها دفعة واحدة.</p>
+
+      <div class="field-group">
+        <label for="secretInput">كلمة السر الخاصة بالإرسال (ADMIN_SECRET)</label>
+        <input type="password" id="secretInput" class="input" placeholder="أدخل كلمة السر هنا..." autocomplete="off" />
+      </div>
+    </div>
+
+    <div id="cardsContainer"></div>
+
+    <div class="actions">
+      <button type="button" class="btn-add" id="addCardBtn">+ إضافة إشعار آخر للقائمة</button>
+      <button type="button" class="btn-send" id="sendAllBtn">إرسال الإشعارات الآن 🚀</button>
+    </div>
+
+    <div id="resultBox" class="result-box"></div>
+  </div>
+
+  <script>
+    const WORKER_URL = 'https://aura-push-worker.aura-pod.workers.dev';
+    const GALLERY_PAGE = 'gallery.html'; // عدّله إذا كان اسم صفحة المعرض عندك مختلفاً
+
+    let interestOptionsHtml = '<option value="ALL">📢 الجميع (كل المشتركين)</option>';
+    let cardCounter = 0;
+
+    const secretInput = document.getElementById('secretInput');
+    const cardsContainer = document.getElementById('cardsContainer');
+    const addCardBtn = document.getElementById('addCardBtn');
+    const sendAllBtn = document.getElementById('sendAllBtn');
+    const resultBox = document.getElementById('resultBox');
+
+    // حفظ كلمة السر مؤقتاً طوال الجلسة المفتوحة فقط
+    const savedSessionSecret = sessionStorage.getItem('aura_admin_secret');
+    if (savedSessionSecret) {
+      secretInput.value = savedSessionSecret;
+    }
+
+    secretInput.addEventListener('input', () => {
+      sessionStorage.setItem('aura_admin_secret', secretInput.value);
+    });
+
+    async function loadInterestsDropdown() {
+      try {
+        const res = await fetch('interests.json');
+        const data = await res.json();
+        let html = '<option value="ALL">📢 الجميع (كل المشتركين)</option>';
+        (data.categories || []).forEach(cat => {
+          html += `<optgroup label="${cat.icon || ''} ${cat.title}">`;
+          (cat.items || []).forEach(item => {
+            html += `<option value="${item.id}">${item.icon || ''} ${item.label}</option>`;
+          });
+          html += '</optgroup>';
+        });
+        interestOptionsHtml = html;
+      } catch (e) {
+        console.warn('تعذر تحميل interests.json');
+      }
+      addNotificationCard();
+    }
+
+    function addNotificationCard() {
+      cardCounter++;
+      const card = document.createElement('div');
+      card.className = 'notif-card';
+      card.innerHTML = `
+        <div class="notif-head">
+          <span class="notif-badge">إشعار #${cardCounter}</span>
+          ${cardCounter > 1 ? '<button type="button" class="btn-remove">حذف</button>' : ''}
+        </div>
+
+        <div class="row-2">
+          <div class="field-group">
+            <label>الفئة المستهدفة</label>
+            <select class="select field-interest">${interestOptionsHtml}</select>
+          </div>
+          <div class="field-group">
+            <label>كود التصميم (اختياري)</label>
+            <input type="text" class="input field-code" placeholder="مثال: AUR-105" />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label>عنوان الإشعار</label>
+          <input type="text" class="input field-title" placeholder="مثال: تصميم جديد للمحاسبين 📊" />
+        </div>
+
+        <div class="field-group">
+          <label>نص الرسالة</label>
+          <textarea class="textarea field-body" placeholder="اكتب جملة لطيفة وجذابة تشجع الزبون على مشاهدة التصميم..."></textarea>
+        </div>
+      `;
+
+      const removeBtn = card.querySelector('.btn-remove');
+      if (removeBtn) {
+        removeBtn.addEventListener('click', () => {
+          card.remove();
+        });
+      }
+
+      cardsContainer.appendChild(card);
+    }
+
+    addCardBtn.addEventListener('click', addNotificationCard);
+
+    sendAllBtn.addEventListener('click', async () => {
+      resultBox.className = 'result-box';
+      resultBox.style.display = 'none';
+
+      const secret = secretInput.value.trim();
+      if (!secret) {
+        resultBox.textContent = '⚠️ يرجى إدخال كلمة السر أولاً.';
+        resultBox.className = 'result-box error';
+        return;
+      }
+
+      const cards = Array.from(document.querySelectorAll('.notif-card'));
+      const notifications = [];
+
+      for (const card of cards) {
+        const interest = card.querySelector('.field-interest').value;
+        const code = card.querySelector('.field-code').value.trim();
+        const title = card.querySelector('.field-title').value.trim();
+        const body = card.querySelector('.field-body').value.trim();
+
+        if (!title || !body) {
+          resultBox.textContent = '⚠️ يرجى تعبئة العنوان ونص الرسالة لكل إشعار في القائمة.';
+          resultBox.className = 'result-box error';
+          return;
+        }
+
+        const url = code
+          ? `/${GALLERY_PAGE}?code=${encodeURIComponent(code)}`
+          : `/${GALLERY_PAGE}`;
+
+        const tag = code
+          ? `aura-design-${code}`
+          : `aura-news-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+
+        notifications.push({ interest, title, body, url, tag });
+      }
+
+      sendAllBtn.disabled = true;
+      sendAllBtn.textContent = 'جارٍ الإرسال... ⏳';
+
+      try {
+        const res = await fetch(`${WORKER_URL}/send`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ secret, notifications })
+        });
+
+        const data = await res.json();
+
+        if (!res.ok || !data.ok) {
+          throw new Error(data.error || 'فشل إرسال الإشعارات');
+        }
+
+        resultBox.innerHTML = `✅ تم الإرسال بنجاح!<br>عدد الإشعارات التي وصلت للأجهزة: <strong>${data.sent}</strong>` +
+          (data.cleanedExpired ? `<br>(تم تنظيف ${data.cleanedExpired} اشتراك قديم منتهي الصلاحية)` : '');
+        resultBox.className = 'result-box success';
+      } catch (err) {
+        resultBox.textContent = `❌ خطأ: ${err.message}`;
+        resultBox.className = 'result-box error';
+      } finally {
+        sendAllBtn.disabled = false;
+        sendAllBtn.textContent = 'إرسال الإشعارات الآن 🚀';
+      }
+    });
+
+    loadInterestsDropdown();
+  </script>
+</body>
+</html>
