@@ -260,12 +260,17 @@
       cursor: pointer;
       box-shadow: 0 3px 0 #C85100;
       transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.25s ease;
-      min-width: 155px;
+      min-width: 165px;
     }
 
     .btn-save:active {
       transform: translateY(3px) scale(0.98);
       box-shadow: 0 0 0 #C85100;
+    }
+
+    .btn-save:disabled {
+      opacity: 0.7;
+      cursor: wait;
     }
 
     .btn-save.saved {
@@ -311,7 +316,7 @@
     <section class="hero">
       <div class="hero-top">
         <div>
-          <h1>🛰 رادار الاهتمامات </h1>
+          <h1>🎯 رادار اهتمامات أورا</h1>
           <p>اختر المجالات والفئات التي تهمك ليصلك إشعار فقط عند إضافة تصاميم تناسب ذوقك.</p>
         </div>
         <label class="switch-box">
@@ -344,6 +349,9 @@
   </div>
 
   <script>
+    const WORKER_URL = 'https://aura-push-worker.aura-pod.workers.dev';
+    const VAPID_PUBLIC_KEY = 'BJmQbcNtrI4jw6MUL1Mr2-qL7Q8O44ag73WhenyAWYgLqAu-HR_nvkuyNi3PuRkrk1Hxlf0HZ_fNC_x3kL3I_ho';
+
     const STORAGE_KEYS = {
       interests: 'aura_selected_interests',
       enabled: 'aura_push_enabled'
@@ -363,13 +371,24 @@
     const iosTip = document.getElementById('iosTip');
     const toastEl = document.getElementById('toast');
 
+    function urlBase64ToUint8Array(base64String) {
+      const padding = '='.repeat((4 - (base64String.length % 4)) % 4);
+      const base64 = (base64String + padding).replace(/-/g, '+').replace(/_/g, '/');
+      const rawData = window.atob(base64);
+      const outputArray = new Uint8Array(rawData.length);
+      for (let i = 0; i < rawData.length; ++i) {
+        outputArray[i] = rawData.charCodeAt(i);
+      }
+      return outputArray;
+    }
+
     function showToast(text) {
       toastEl.textContent = text;
       toastEl.classList.add('show');
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => {
         toastEl.classList.remove('show');
-      }, 2600);
+      }, 2800);
     }
 
     function isIosNotStandalone() {
@@ -445,7 +464,55 @@
       }
     }
 
-    pushToggle.checked = localStorage.getItem(STORAGE_KEYS.enabled) === 'true';
+    async function getOrCreatePushSubscription() {
+      if (!('serviceWorker' in navigator) || !('PushManager' in window)) {
+        throw new Error('المتصفح لا يدعم إشعارات Push');
+      }
+      const registration = await navigator.serviceWorker.ready;
+      let subscription = await registration.pushManager.getSubscription();
+      if (!subscription) {
+        subscription = await registration.pushManager.subscribe({
+          userVisibleOnly: true,
+          applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC_KEY)
+        });
+      }
+      return subscription;
+    }
+
+    async function syncSubscriptionWithServer(enabled) {
+      const list = Array.from(selectedInterests);
+      localStorage.setItem(STORAGE_KEYS.interests, JSON.stringify(list));
+
+      if (!enabled) {
+        const registration = await navigator.serviceWorker?.ready;
+        const sub = await registration?.pushManager?.getSubscription();
+        if (sub) {
+          await fetch(`${WORKER_URL}/subscribe`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ subscription: sub.toJSON(), enabled: false })
+          });
+        }
+        return;
+      }
+
+      const subscription = await getOrCreatePushSubscription();
+      const res = await fetch(`${WORKER_URL}/subscribe`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          subscription: subscription.toJSON(),
+          interests: list,
+          enabled: true
+        })
+      });
+
+      if (!res.ok) {
+        throw new Error('فشل الحفظ على السيرفر');
+      }
+    }
+
+    pushToggle.checked = localStorage.getItem(STORAGE_KEYS.enabled) === 'true' && Notification.permission === 'granted';
     toggleLabel.textContent = pushToggle.checked ? 'مفعّل' : 'إيقاف';
 
     pushToggle.addEventListener('change', async () => {
@@ -459,10 +526,18 @@
         }
         const permission = await Notification.requestPermission();
         if (permission === 'granted') {
-          localStorage.setItem(STORAGE_KEYS.enabled, 'true');
-          toggleLabel.textContent = 'مفعّل';
-          statusMsg.textContent = 'تم تفعيل الإشعارات! اختر اهتماماتك ثم اضغط حفظ.';
-          showToast('تم تفعيل الإشعارات بنجاح 🔔');
+          try {
+            await syncSubscriptionWithServer(true);
+            localStorage.setItem(STORAGE_KEYS.enabled, 'true');
+            toggleLabel.textContent = 'مفعّل';
+            statusMsg.textContent = 'تم تفعيل الإشعارات وربط جهازك بنجاح! اختر اهتماماتك ثم اضغط حفظ.';
+            showToast('تم تفعيل الإشعارات بنجاح 🔔');
+          } catch (err) {
+            pushToggle.checked = false;
+            toggleLabel.textContent = 'إيقاف';
+            statusMsg.textContent = 'حدث خطأ أثناء ربط الجهاز: ' + err.message;
+            showToast('تعذر تفعيل الاشتراك حالياً');
+          }
         } else {
           pushToggle.checked = false;
           toggleLabel.textContent = 'إيقاف';
@@ -470,6 +545,9 @@
           showToast('لم يتم منح إذن الإشعارات');
         }
       } else {
+        try {
+          await syncSubscriptionWithServer(false);
+        } catch (e) {}
         localStorage.setItem(STORAGE_KEYS.enabled, 'false');
         toggleLabel.textContent = 'إيقاف';
         statusMsg.textContent = 'تم إيقاف التنبيهات.';
@@ -477,19 +555,49 @@
       }
     });
 
-    saveBtn.addEventListener('click', () => {
-      const list = Array.from(selectedInterests);
-      localStorage.setItem(STORAGE_KEYS.interests, JSON.stringify(list));
+    saveBtn.addEventListener('click', async () => {
+      saveBtn.disabled = true;
+      saveBtn.textContent = 'جارٍ الحفظ...';
 
-      saveBtn.textContent = 'تم الحفظ بنجاح ✓';
-      saveBtn.classList.add('saved');
-      statusMsg.textContent = `تم حفظ ${list.length} اهتمام بنجاح ✅`;
-      showToast(`تم حفظ ${list.length} اهتمام بنجاح ✅`);
+      try {
+        if (Notification.permission !== 'granted') {
+          const perm = await Notification.requestPermission();
+          if (perm !== 'granted') {
+            localStorage.setItem(STORAGE_KEYS.interests, JSON.stringify(Array.from(selectedInterests)));
+            statusMsg.textContent = 'تم حفظ اختيارك محلياً، لكن يرجى السماح بالإشعارات ليصلك التنبيه.';
+            showToast('تم الحفظ محلياً (يرجى تفعيل الإشعارات)');
+            saveBtn.disabled = false;
+            saveBtn.textContent = 'حفظ الاهتمامات';
+            return;
+          }
+          pushToggle.checked = true;
+          toggleLabel.textContent = 'مفعّل';
+          localStorage.setItem(STORAGE_KEYS.enabled, 'true');
+        } else if (!pushToggle.checked) {
+          pushToggle.checked = true;
+          toggleLabel.textContent = 'مفعّل';
+          localStorage.setItem(STORAGE_KEYS.enabled, 'true');
+        }
 
-      setTimeout(() => {
+        await syncSubscriptionWithServer(true);
+
+        const count = selectedInterests.size;
+        saveBtn.textContent = 'تم الحفظ بنجاح ✓';
+        saveBtn.classList.add('saved');
+        statusMsg.textContent = `تم حفظ ومزامنة ${count} اهتمام بنجاح ✅`;
+        showToast(`تم حفظ ${count} اهتمام بنجاح ✅`);
+
+        setTimeout(() => {
+          saveBtn.textContent = 'حفظ الاهتمامات';
+          saveBtn.classList.remove('saved');
+        }, 2400);
+      } catch (err) {
+        statusMsg.textContent = 'تعذر الحفظ على السيرفر: ' + err.message;
+        showToast('حدث خطأ أثناء الحفظ ❌');
         saveBtn.textContent = 'حفظ الاهتمامات';
-        saveBtn.classList.remove('saved');
-      }, 2200);
+      } finally {
+        saveBtn.disabled = false;
+      }
     });
 
     searchInput.addEventListener('input', (e) => {
