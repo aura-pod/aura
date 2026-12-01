@@ -416,6 +416,121 @@
             transform: scale(0.9); 
         }
 
+        /* ==========================================
+           تنسيقات زر إشعارات أورا المتوسط المميز
+           ========================================== */
+        .aura-notif-fab-wrapper {
+            display: none;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin: 4px auto;
+            width: fit-content;
+            max-width: 100%;
+            cursor: pointer;
+            opacity: 0;
+            animation: auraSlideRightToLeft 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.50s forwards;
+            will-change: transform, opacity;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        @keyframes auraSlideRightToLeft {
+            0% {
+                opacity: 0;
+                transform: translateX(36px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .aura-notif-fab {
+            width: 58px;
+            height: 58px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--mauve-primary) 0%, #039c9a 100%);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 23px;
+            box-shadow: 0 10px 24px rgba(5, 209, 206, 0.42), 0 0 0 4px rgba(255, 255, 255, 0.9);
+            border: 2px solid var(--white);
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .aura-notif-fab i {
+            animation: auraBellRing 3.5s infinite ease-in-out;
+            transform-origin: top center;
+        }
+
+        .aura-notif-dot {
+            position: absolute;
+            top: 2px;
+            right: 2px;
+            width: 14px;
+            height: 14px;
+            background: var(--orange-color);
+            border: 2.5px solid var(--white);
+            border-radius: 50%;
+            box-shadow: 0 0 0 0 rgba(255, 107, 1, 0.7);
+            animation: auraPulseDot 2s infinite;
+        }
+
+        .aura-notif-label {
+            background: var(--white);
+            color: var(--text-main);
+            border: 1.5px solid rgba(5, 209, 206, 0.35);
+            padding: 6px 13px;
+            border-radius: 14px;
+            font-size: 12px;
+            font-weight: 700;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: var(--transition);
+        }
+
+        .aura-notif-label span {
+            color: var(--orange-color);
+        }
+
+        .aura-notif-fab-wrapper:hover .aura-notif-fab {
+            transform: translateY(-4px) scale(1.06);
+            background: linear-gradient(135deg, var(--orange-color) 0%, #e05a00 100%);
+            box-shadow: 0 12px 26px rgba(255, 107, 1, 0.45), 0 0 0 4px rgba(255, 255, 255, 0.95);
+        }
+
+        .aura-notif-fab-wrapper:hover .aura-notif-label {
+            border-color: var(--orange-color);
+            transform: translateX(3px);
+        }
+
+        .aura-notif-fab-wrapper:active .aura-notif-fab {
+            transform: scale(0.92);
+        }
+
+        @keyframes auraBellRing {
+            0%, 100% { transform: rotate(0deg); }
+            5% { transform: rotate(16deg); }
+            10% { transform: rotate(-14deg); }
+            15% { transform: rotate(10deg); }
+            20% { transform: rotate(-8deg); }
+            25% { transform: rotate(4deg); }
+            30% { transform: rotate(0deg); }
+        }
+
+        @keyframes auraPulseDot {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 107, 1, 0.75); }
+            70% { transform: scale(1.05); box-shadow: 0 0 0 9px rgba(255, 107, 1, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 107, 1, 0); }
+        }
+
         body::-webkit-scrollbar { display: none; }
         body {
             -ms-overflow-style: none;  
@@ -471,6 +586,17 @@
             <div class="button-content" style="display: flex; flex-direction: column; align-items: flex-start; text-align: right;">
                 <span style="font-weight: 600; font-size: 17px;">دليل أورا</span>
                 <small style="display: block; font-size: 11px; color: #FF6B01; margin-top: 2px;">حول أورا • كيفية الطلب • سياسات • استفسارات</small>
+            </div>
+        </div>
+
+        <!-- زر إشعارات أورا المتوسط المميز بين دليل أورا وطلب شراء -->
+        <div id="notifications-btn" onclick="window.location.href='notifications.html'" class="aura-notif-fab-wrapper" title="إشعارات أورا" aria-label="إشعارات أورا">
+            <div class="aura-notif-fab">
+                <i class="fas fa-bell"></i>
+                <span class="aura-notif-dot"></span>
+            </div>
+            <div class="aura-notif-label">
+                <span>•</span> تفعيل إشعارات اهتماماتك وكل جديد
             </div>
         </div>
 
@@ -626,7 +752,7 @@
     // لوحة التحكم بالمتغيرات والنصوص
     // ==========================================
     
-    const customAnnouncementText = "شحن مجاني للطلبات فوق 50$ 🚚"; 
+    const customAnnouncementText = "شحن مجاني للطلبات فوق 50$"; 
     
     const showShopAwning = true;      
     const showNewsTicker = true;      
@@ -648,6 +774,7 @@
     const showReviewsBtn = true;      
     const showAiBtn = true;           
     const showDirectoryBtn = true;    
+    const showNotificationsBtn = true; // 💡 إظهار أو إخفاء زر إشعارات أورا العائم
 
     // ==========================================
     // دالة إعداد نص الشريط المتحرك بناءً على الوقت والخيارات واسم المستخدم
@@ -736,9 +863,10 @@
     if (showReviewsBtn) document.getElementById('reviews-btn').style.display = 'flex';
     if (showAiBtn) document.getElementById('ai-btn').style.display = 'flex';
     if (showDirectoryBtn) document.getElementById('directory-btn').style.display = 'flex';
+    if (showNotificationsBtn) document.getElementById('notifications-btn').style.display = 'flex';
 
     // جافاسكربت لمنع القائمة المنبثقة (Context Menu) عند الضغط المطول
-    document.querySelectorAll('.btn-item, .brand-logo-custom').forEach(element => {
+    document.querySelectorAll('.btn-item, .brand-logo-custom, .aura-notif-fab-wrapper').forEach(element => {
         element.addEventListener('contextmenu', function(e) {
             e.preventDefault();
             e.stopPropagation();
