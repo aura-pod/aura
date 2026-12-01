@@ -1,7 +1,8 @@
-const CACHE_NAME = 'ora-pwa-v2';
+const CACHE_NAME = 'ora-pwa-v3';
 const urlsToCache = [
   '/',
-  '/index.html'
+  '/index.html',
+  '/aura-192.png'
 ];
 
 self.addEventListener('install', event => {
@@ -12,7 +13,13 @@ self.addEventListener('install', event => {
 });
 
 self.addEventListener('activate', event => {
-  event.waitUntil(self.clients.claim());
+  event.waitUntil(
+    caches.keys().then(keys =>
+      Promise.all(
+        keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key))
+      )
+    ).then(() => self.clients.claim())
+  );
 });
 
 self.addEventListener('fetch', event => {
@@ -39,7 +46,6 @@ self.addEventListener('fetch', event => {
   );
 });
 
-
 // استقبال الإشعار وعرضه على شاشة الموبايل
 self.addEventListener('push', (event) => {
   let data = {
@@ -59,8 +65,8 @@ self.addEventListener('push', (event) => {
 
   const options = {
     body: data.body,
-    icon: '/icon-192.png', // تأكد من مسار أيقونة تطبيقك
-    badge: '/icon-192.png',
+    icon: '/aura-192.png',
+    badge: '/aura-192.png',
     tag: data.tag, // tag فريد لكل تصميم حتى تظهر الإشعارات تحت بعضها ولا يمسح الجديد القديم
     renotify: true,
     data: { url: data.url || '/index.html' }
