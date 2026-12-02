@@ -38,23 +38,24 @@
       color: var(--text);
       padding-bottom: 110px;
       user-select: none;
+      overflow-x: hidden;
     }
 
-    @keyframes softSlideDown {
+    @keyframes slideFromRight {
       from {
-        transform: translateY(-14px);
+        transform: translateX(34px);
       }
       to {
-        transform: translateY(0);
+        transform: translateX(0);
       }
     }
 
-    @keyframes softSlideUp {
+    @keyframes slideFromLeft {
       from {
-        transform: translateY(16px);
+        transform: translateX(-34px);
       }
       to {
-        transform: translateY(0);
+        transform: translateX(0);
       }
     }
 
@@ -71,7 +72,7 @@
       padding: 20px;
       box-shadow: 0 8px 24px rgba(5, 209, 206, 0.08);
       margin-bottom: 16px;
-      animation: softSlideDown 0.4s ease-out;
+      animation: slideFromRight 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     .hero-top {
@@ -172,7 +173,7 @@
       font-size: 0.95rem;
       margin-bottom: 16px;
       user-select: text;
-      animation: softSlideUp 0.4s ease-out;
+      animation: slideFromLeft 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     .search-input:focus {
@@ -186,7 +187,7 @@
       border-radius: 18px;
       padding: 16px;
       margin-bottom: 14px;
-      animation: softSlideUp 0.42s ease-out;
+      animation: slideFromLeft 0.58s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     .category-title {
