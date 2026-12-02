@@ -260,6 +260,20 @@
       sessionStorage.setItem('aura_admin_secret', secretInput.value);
     });
 
+    function normalizeInternalUrl(rawUrl) {
+      const cleaned = (rawUrl || '').trim();
+      if (!cleaned) return '/index.html';
+      if (/^https?:\/\//i.test(cleaned)) {
+        try {
+          const parsed = new URL(cleaned);
+          return parsed.pathname + parsed.search + parsed.hash;
+        } catch (e) {
+          return '/index.html';
+        }
+      }
+      return cleaned.startsWith('/') ? cleaned : `/${cleaned}`;
+    }
+
     async function loadInterestsDropdown() {
       try {
         const res = await fetch('interests.json');
@@ -357,9 +371,9 @@
 
         let url = '/index.html';
         if (customUrl) {
-          url = customUrl;
+          url = normalizeInternalUrl(customUrl);
         } else if (code) {
-          url = `/${GALLERY_PAGE}?code=${encodeURIComponent(code)}`;
+          url = normalizeInternalUrl(`/${GALLERY_PAGE}?code=${encodeURIComponent(code)}`);
         }
 
         const tag = code
