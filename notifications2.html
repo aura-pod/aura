@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>رادار الاهتمامات | أورا</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --teal: #05D1CE;
+      --orange: #FF6B01;
+      --bg: #F7FAFA;
+      --card: #FFFFFF;
+      --text: #16202A;
+      --muted: #5C6B7A;
+      --border: #E3ECEC;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button,
+    input,
+    label,
+    a {
+      outline: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Cairo', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 110px;
+      user-select: none;
+    }
+
+    @keyframes softSlideDown {
+      from {
+        transform: translateY(-14px);
+      }
+      to {
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes softSlideUp {
+      from {
+        transform: translateY(16px);
+      }
+      to {
+        transform: translateY(0);
+      }
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 20px 16px;
+    }
+
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 8px 24px rgba(5, 209, 206, 0.08);
+      margin-bottom: 16px;
+      animation: softSlideDown 0.4s ease-out;
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: 1.45rem;
+      font-weight: 800;
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    .switch-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg);
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .switch {
+      position: relative;
+      width: 48px;
+      height: 26px;
+      display: inline-block;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      inset: 0;
+      background: #CBD5E1;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: 0.25s;
+    }
+
+    .slider::before {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      left: 3px;
+      bottom: 3px;
+      background: #fff;
+      border-radius: 50%;
+      transition: 0.25s;
+    }
+
+    input:checked + .slider {
+      background: var(--teal);
+    }
+
+    input:checked + .slider::before {
+      transform: translateX(22px);
+    }
+
+    .ios-tip {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(255, 107, 1, 0.09);
+      border: 1px solid rgba(255, 107, 1, 0.35);
+      color: #7C2D12;
+      font-size: 0.88rem;
+      line-height: 1.6;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      font-family: inherit;
+      font-size: 0.95rem;
+      margin-bottom: 16px;
+      user-select: text;
+      animation: softSlideUp 0.4s ease-out;
+    }
+
+    .search-input:focus {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(5, 209, 206, 0.16);
+    }
+
+    .category-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 14px;
+      animation: softSlideUp 0.42s ease-out;
+    }
+
+    .category-title {
+      font-weight: 800;
+      font-size: 1.05rem;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .chip {
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+      color: var(--text);
+      padding: 9px 15px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 2px 0 var(--border);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .chip:hover {
+      border-color: var(--teal);
+    }
+
+    .chip:active {
+      transform: translateY(2px) scale(0.97);
+      box-shadow: 0 0 0 var(--border);
+    }
+
+    .chip.active {
+      background: var(--teal);
+      border-color: #04B7B4;
+      color: #082022;
+      box-shadow: 0 2px 0 #04B7B4;
+    }
+
+    .chip.active:active {
+      transform: translateY(2px) scale(0.97);
+      box-shadow: 0 0 0 #04B7B4;
+    }
+
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border);
+      padding: 12px 16px;
+      z-index: 900;
+    }
+
+    .bottom-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .count-text {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .btn-save {
+      background: var(--orange);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 24px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #C85100;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.25s ease;
+      min-width: 165px;
+    }
+
+    .btn-save:active {
+      transform: translateY(3px) scale(0.98);
+      box-shadow: 0 0 0 #C85100;
+    }
+
+    .btn-save:disabled {
+      opacity: 0.7;
+      cursor: wait;
+    }
+
+    .btn-save.saved {
+      background: #0F766E;
+      box-shadow: 0 3px 0 #094D47;
+    }
+
+    .status-msg {
+      margin-top: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #0F766E;
+      min-height: 20px;
+      line-height: 1.5;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 82px;
+      left: 50%;
+      transform: translateX(-50%) translateY(18px);
+      background: #16202A;
+      color: #FFFFFF;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.22);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 1000;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero,
+      .search-input,
+      .category-card {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <section class="hero">
+      <div class="hero-top">
+        <div>
+          <h1>🎯 رادار اهتمامات أورا</h1>
+          <p>اختر المجالات والفئات التي تهمك ليصلك إشعار فقط عند إضافة تصاميم تناسب ذوقك.</p>
+        </div>
+        <label class="switch-box">
+          <span id="toggleLabel">إيقاف</span>
+          <span class="switch">
+            <input type="checkbox" id="pushToggle" />
+            <span class="slider"></span>
+          </span>
+        </label>
+      </div>
+
+      <div id="iosTip" class="ios-tip">
+        💡 على أجهزة آيفون (iOS)، لضمان وصول الإشعارات: افتح الصفحة في Safari، اضغط زر المشاركة ثم اختر <strong>«إضافة إلى الشاشة الرئيسية»</strong> ثم فعّل التنبيهات من التطبيق المثبّت.
+      </div>
+      <div id="statusMsg" class="status-msg"></div>
+    </section>
+
+    <input type="search" id="searchInput" class="search-input" placeholder="ابحث عن مهنة، دراسة، رياضة أو مناسبة..." />
+
+    <div id="categoriesContainer"></div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <div class="bottom-bar">
+    <div class="bottom-inner">
+      <div class="count-text" id="selectedCount">تم اختيار 0 فئة</div>
+      <button type="button" class="btn-save" id="saveBtn">حفظ الاهتمامات</button>
+    </div>
+  </div>
+
+  <script>
+    const WORKER_URL = 'https://aura-push-worker.aura-pod.workers.dev';
+    const VAPID_PUBLIC_KEY = 'BJmQbcNtrI4jw6MUL1Mr2-qL7Q8O44ag73WhenyAWYgLqAu-HR_nvkuyNi3PuRkrk1Hxlf0HZ_fNC_x3kL3I_ho';
+    const REQUEST_TIMEOUT_MS = 8000;
+
+    const STORAGE_KEYS = {
+      interests: 'aura_selected_interests',
+      enabled: 'aura_push_enabled'
+    };
+
+    let selectedInterests = new Set(JSON.parse(localStorage.getItem(STORAGE_KEYS.interests) || '[]'));
+    let allCategories = [];
+    let toastTimer;
+
+    const container = document.getElementById('categoriesContainer');
+    const searchInput = document.getElementById('searchInput');
+    const selectedCountEl = document.getElementById('selectedCount');
+    const saveBtn = document.getElementById('saveBtn');
+    const pushToggle = document.getElementById('pushToggle');
+    const toggleLabel = document.getElementById('toggleLabel');
+    const statusMsg = document.getElementById('statusMsg');
+    const iosTip = document.getElementById('iosTip');
+    const toastEl = document.getElementById('toast');
+
+    function withTimeout(promise, ms = REQUEST_TIMEOUT_MS, label = 'انتهت مهلة الانتظار') {
+      return Promise.race([
+        promise,
+        new Promise((_, reject) => setTimeout(() => reject(new Error(label)), ms))
+      ]);
+    }
+
+    function urlBase64ToUint8Array(base64String) {
+      const padding = '='.repeat((4 - (base64String.length % 4)) % 4);
+      const base64 = (base64String + padding).replace(/-/g, '+').replace(/_/g, '/');
+      const rawData = window.atob(base64);
+      const outputArray = new Uint8Array(rawData.length);
+      for (let i = 0; i < rawData.length; ++i) {
+        outputArray[i] = rawData.charCodeAt(i);
+      }
+      return outputArray;
+    }
+
+    function showToast(text) {
+      toastEl.textContent = text;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.remove('show');
+      }, 2800);
+    }
+
+    function isIosNotStandalone() {
+      const ua = navigator.userAgent.toLowerCase();
+      const isIos = /iphone|ipad|ipod/.test(ua);
+      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+      return isIos && !isStandalone;
+    }
+
+    if (isIosNotStandalone()) {
+      iosTip.style.display = 'block';
+    }
+
+    function updateCount() {
+      selectedCountEl.textContent = `تم اختيار ${selectedInterests.size} فئة`;
+    }
+
+    function renderCategories(filterText = '') {
+      const q = filterText.trim().toLowerCase();
+      container.innerHTML = '';
+
+      allCategories.forEach(cat => {
+        const matchingItems = cat.items.filter(item =>
+          !q || item.label.toLowerCase().includes(q) || cat.title.toLowerCase().includes(q)
+        );
+        if (!matchingItems.length) return;
+
+        const card = document.createElement('div');
+        card.className = 'category-card';
+
+        const title = document.createElement('div');
+        title.className = 'category-title';
+        title.textContent = `${cat.icon || ''} ${cat.title}`;
+
+        const chips = document.createElement('div');
+        chips.className = 'chips';
+
+        matchingItems.forEach(item => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          const isActive = selectedInterests.has(item.id);
+          btn.className = `chip ${isActive ? 'active' : ''}`;
+          btn.textContent = `${item.icon || ''} ${item.label}`;
+          btn.addEventListener('click', () => {
+            if (selectedInterests.has(item.id)) {
+              selectedInterests.delete(item.id);
+              btn.classList.remove('active');
+            } else {
+              selectedInterests.add(item.id);
+              btn.classList.add('active');
+            }
+            updateCount();
+          });
+          chips.appendChild(btn);
+        });
+
+        card.appendChild(title);
+        card.appendChild(chips);
+        container.appendChild(card);
+      });
+
+      updateCount();
+    }
+
+    async function loadInterests() {
+      try {
+        const res = await fetch('interests.json');
+        const data = await res.json();
+        allCategories = data.categories || [];
+        renderCategories();
+      } catch (err) {
+        statusMsg.textContent = 'تعذر تحميل قائمة الاهتمامات حالياً.';
+      }
+    }
+
+    async function getOrCreatePushSubscription() {
+      if (!('serviceWorker' in navigator) || !('PushManager' in window)) {
+        throw new Error('المتصفح لا يدعم إشعارات Push');
+      }
+      const registration = await withTimeout(
+        navigator.serviceWorker.ready,
+        REQUEST_TIMEOUT_MS,
+        'تأخر تفعيل Service Worker على المتصفح'
+      );
+      let subscription = await registration.pushManager.getSubscription();
+      if (!subscription) {
+        subscription = await withTimeout(
+          registration.pushManager.subscribe({
+            userVisibleOnly: true,
+            applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC_KEY)
+          }),
+          REQUEST_TIMEOUT_MS,
+          'تعذر إنشاء اشتراك Push من المتصفح (قد تكون خدمة الإشعارات مقيدة في المتصفح أو الشبكة)'
+        );
+      }
+      return subscription;
+    }
+
+    async function syncSubscriptionWithServer(enabled) {
+      const list = Array.from(selectedInterests);
+      localStorage.setItem(STORAGE_KEYS.interests, JSON.stringify(list));
+
+      if (!enabled) {
+        const registration = await navigator.serviceWorker?.ready;
+        const sub = await registration?.pushManager?.getSubscription();
+        if (sub) {
+          await withTimeout(
+            fetch(`${WORKER_URL}/subscribe`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ subscription: sub.toJSON(), enabled: false })
+            }),
+            REQUEST_TIMEOUT_MS,
+            'تعذر التواصل مع السيرفر'
+          );
+        }
+        return;
+      }
+
+      const subscription = await getOrCreatePushSubscription();
+      const res = await withTimeout(
+        fetch(`${WORKER_URL}/subscribe`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            subscription: subscription.toJSON(),
+            interests: list,
+            enabled: true
+          })
+        }),
+        REQUEST_TIMEOUT_MS,
+        'تعذر إرسال البيانات إلى السيرفر'
+      );
+
+      if (!res.ok) {
+        throw new Error('فشل الحفظ على السيرفر');
+      }
+    }
+
+    pushToggle.checked = localStorage.getItem(STORAGE_KEYS.enabled) === 'true' && Notification.permission === 'granted';
+    toggleLabel.textContent = pushToggle.checked ? 'مفعّل' : 'إيقاف';
+
+    pushToggle.addEventListener('change', async () => {
+      if (pushToggle.checked) {
+        if (!('Notification' in window)) {
+          statusMsg.textContent = 'هذا المتصفح لا يدعم إشعارات الويب المباشرة.';
+          showToast('هذا المتصفح لا يدعم الإشعارات المباشرة');
+          pushToggle.checked = false;
+          toggleLabel.textContent = 'إيقاف';
+          return;
+        }
+        const permission = await Notification.requestPermission();
+        if (permission === 'granted') {
+          try {
+            await syncSubscriptionWithServer(true);
+            localStorage.setItem(STORAGE_KEYS.enabled, 'true');
+            toggleLabel.textContent = 'مفعّل';
+            statusMsg.textContent = 'تم تفعيل الإشعارات وربط جهازك بنجاح! اختر اهتماماتك ثم اضغط حفظ.';
+            showToast('تم تفعيل الإشعارات بنجاح 🔔');
+          } catch (err) {
+            pushToggle.checked = false;
+            toggleLabel.textContent = 'إيقاف';
+            statusMsg.textContent = 'تم حفظ اختيارك محلياً، لكن تعذر إتمام ربط Push: ' + err.message;
+            showToast('تعذر إتمام ربط Push على هذا المتصفح');
+          }
+        } else {
+          pushToggle.checked = false;
+          toggleLabel.textContent = 'إيقاف';
+          statusMsg.textContent = 'لم يتم منح إذن الإشعارات من المتصفح.';
+          showToast('لم يتم منح إذن الإشعارات');
+        }
+      } else {
+        try {
+          await syncSubscriptionWithServer(false);
+        } catch (e) {}
+        localStorage.setItem(STORAGE_KEYS.enabled, 'false');
+        toggleLabel.textContent = 'إيقاف';
+        statusMsg.textContent = 'تم إيقاف التنبيهات.';
+        showToast('تم إيقاف التنبيهات');
+      }
+    });
+
+    saveBtn.addEventListener('click', async () => {
+      saveBtn.disabled = true;
+      saveBtn.textContent = 'جارٍ الحفظ...';
+      localStorage.setItem(STORAGE_KEYS.interests, JSON.stringify(Array.from(selectedInterests)));
+
+      try {
+        if (Notification.permission !== 'granted') {
+          const perm = await Notification.requestPermission();
+          if (perm !== 'granted') {
+            statusMsg.textContent = 'تم حفظ اختيارك محلياً، لكن يرجى السماح بالإشعارات ليصلك التنبيه.';
+            showToast('تم الحفظ محلياً (يرجى تفعيل الإشعارات)');
+            saveBtn.disabled = false;
+            saveBtn.textContent = 'حفظ الاهتمامات';
+            return;
+          }
+          pushToggle.checked = true;
+          toggleLabel.textContent = 'مفعّل';
+          localStorage.setItem(STORAGE_KEYS.enabled, 'true');
+        } else if (!pushToggle.checked) {
+          pushToggle.checked = true;
+          toggleLabel.textContent = 'مفعّل';
+          localStorage.setItem(STORAGE_KEYS.enabled, 'true');
+        }
+
+        await syncSubscriptionWithServer(true);
+
+        const count = selectedInterests.size;
+        saveBtn.textContent = 'تم الحفظ بنجاح ✓';
+        saveBtn.classList.add('saved');
+        statusMsg.textContent = `تم حفظ ومزامنة ${count} اهتمام بنجاح ✅`;
+        showToast(`تم حفظ ${count} اهتمام بنجاح ✅`);
+
+        setTimeout(() => {
+          saveBtn.textContent = 'حفظ الاهتمامات';
+          saveBtn.classList.remove('saved');
+        }, 2400);
+      } catch (err) {
+        statusMsg.textContent = `تم حفظ اهتماماتك محلياً، لكن لم يتم تسجيل اشتراك Push على هذا المتصفح (${err.message}).`;
+        showToast('تعذر مزامنة Push على هذا المتصفح');
+        saveBtn.textContent = 'حفظ الاهتمامات';
+      } finally {
+        saveBtn.disabled = false;
+      }
+    });
+
+    searchInput.addEventListener('input', (e) => {
+      renderCategories(e.target.value);
+    });
+
+    loadInterests();
+  </script>
+</body>
+</html>
