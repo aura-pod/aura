@@ -38,28 +38,17 @@
       color: var(--text);
       padding-bottom: 110px;
       user-select: none;
-      overflow-anchor: none;
+      overflow-x: hidden;
     }
 
-    @keyframes enterFromRight {
-      0% {
+    @keyframes heroSlideIn {
+      from {
         opacity: 0;
-        transform: translate3d(24px, 0, 0);
+        transform: translateX(28px);
       }
-      100% {
+      to {
         opacity: 1;
-        transform: translate3d(0, 0, 0);
-      }
-    }
-
-    @keyframes enterFromLeft {
-      0% {
-        opacity: 0;
-        transform: translate3d(-24px, 0, 0);
-      }
-      100% {
-        opacity: 1;
-        transform: translate3d(0, 0, 0);
+        transform: translateX(0);
       }
     }
 
@@ -76,8 +65,7 @@
       padding: 20px;
       box-shadow: 0 8px 24px rgba(5, 209, 206, 0.08);
       margin-bottom: 16px;
-      will-change: transform, opacity;
-      animation: enterFromRight 0.42s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+      animation: heroSlideIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     .hero-top {
@@ -178,8 +166,6 @@
       font-size: 0.95rem;
       margin-bottom: 16px;
       user-select: text;
-      will-change: transform, opacity;
-      animation: enterFromLeft 0.42s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
     }
 
     .search-input:focus {
@@ -193,8 +179,6 @@
       border-radius: 18px;
       padding: 16px;
       margin-bottom: 14px;
-      will-change: transform, opacity;
-      animation: enterFromLeft 0.45s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
     }
 
     .category-title {
@@ -341,12 +325,8 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .hero,
-      .search-input,
-      .category-card {
+      .hero {
         animation: none !important;
-        opacity: 1 !important;
-        transform: none !important;
       }
     }
   </style>
@@ -456,7 +436,7 @@
 
     function renderCategories(filterText = '') {
       const q = filterText.trim().toLowerCase();
-      const fragment = document.createDocumentFragment();
+      container.innerHTML = '';
 
       allCategories.forEach(cat => {
         const matchingItems = cat.items.filter(item =>
@@ -495,10 +475,9 @@
 
         card.appendChild(title);
         card.appendChild(chips);
-        fragment.appendChild(card);
+        container.appendChild(card);
       });
 
-      container.replaceChildren(fragment);
       updateCount();
     }
 
