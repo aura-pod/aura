@@ -66,7 +66,7 @@ self.addEventListener('push', (event) => {
   const options = {
     body: data.body,
     icon: '/aura-192.png',
-    badge: '/aura-192.png',
+    badge: '/aura-badge-128.png',
     tag: data.tag, // tag فريد لكل تصميم حتى تظهر الإشعارات تحت بعضها ولا يمسح الجديد القديم
     renotify: true,
     data: { url: data.url || '/index.html' }
