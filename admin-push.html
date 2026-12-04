@@ -201,6 +201,13 @@
       line-height: 1.6;
     }
 
+    .result-box.progress {
+      display: block;
+      background: #E0F7F7;
+      border: 1px solid #67E8F9;
+      color: #083344;
+    }
+
     .result-box.success {
       display: block;
       background: #DCFCE7;
@@ -241,6 +248,7 @@
   <script>
     const WORKER_URL = 'https://aura-push-worker.aura-pod.workers.dev';
     const GALLERY_PAGE = 'gallery.html'; // عدّله إذا كان اسم صفحة المعرض عندك مختلفاً
+    const BATCH_SIZE = 40; // حجم الدفعة الآمن للبقاء ضمن حدود Subrequests في الخطة المجانية
 
     let interestOptionsHtml = '<option value="ALL">📢 الجميع (كل المشتركين)</option>';
     let cardCounter = 0;
@@ -342,6 +350,25 @@
 
     addCardBtn.addEventListener('click', addNotificationCard);
 
+    async function sendBatchRequest(secret, notification, offset, limit) {
+      const res = await fetch(`${WORKER_URL}/send`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          secret,
+          notifications: [notification],
+          offset,
+          limit
+        })
+      });
+
+      const data = await res.json();
+      if (!res.ok || !data.ok) {
+        throw new Error(data.error || 'فشل إرسال الإشعارات');
+      }
+      return data;
+    }
+
     sendAllBtn.addEventListener('click', async () => {
       resultBox.className = 'result-box';
       resultBox.style.display = 'none';
@@ -386,24 +413,45 @@
       sendAllBtn.disabled = true;
       sendAllBtn.textContent = 'جارٍ الإرسال... ⏳';
 
+      let totalSent = 0;
+      let totalFailed = 0;
+      let totalCleaned = 0;
+
       try {
-        const res = await fetch(`${WORKER_URL}/send`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ secret, notifications })
-        });
+        for (let i = 0; i < notifications.length; i++) {
+          const notif = notifications[i];
+          let offset = 0;
+          let hasMore = true;
+          let batchIndex = 0;
 
-        const data = await res.json();
+          while (hasMore) {
+            batchIndex++;
+            resultBox.className = 'result-box progress';
+            resultBox.innerHTML =
+              `⏳ جارٍ الإرسال عبر Loop...<br>` +
+              `الإشعار <strong>#${i + 1}</strong> من <strong>${notifications.length}</strong> — الدفعة <strong>#${batchIndex}</strong><br>` +
+              `تم إيصال <strong>${totalSent}</strong> حتى الآن`;
 
-        if (!res.ok || !data.ok) {
-          throw new Error(data.error || 'فشل إرسال الإشعارات');
+            const data = await sendBatchRequest(secret, notif, offset, BATCH_SIZE);
+            totalSent += Number(data.sent || 0);
+            totalFailed += Number(data.failed || 0);
+            totalCleaned += Number(data.cleanedExpired || 0);
+
+            hasMore = Boolean(data.hasMore);
+            offset = Number(data.nextOffset ?? (offset + BATCH_SIZE));
+          }
         }
 
-        resultBox.innerHTML = `✅ تم الإرسال بنجاح!<br>عدد الإشعارات التي وصلت للأجهزة: <strong>${data.sent}</strong>` +
-          (data.cleanedExpired ? `<br>(تم تنظيف ${data.cleanedExpired} اشتراك قديم منتهي الصلاحية)` : '');
+        resultBox.innerHTML =
+          `✅ تم الإرسال بنجاح!<br>` +
+          `عدد الإشعارات التي وصلت للأجهزة: <strong>${totalSent}</strong>` +
+          (totalFailed ? `<br>عدد الإشعارات التي لم تكتمل: <strong>${totalFailed}</strong>` : '') +
+          (totalCleaned ? `<br>(تم تنظيف ${totalCleaned} اشتراك قديم منتهي الصلاحية)` : '');
         resultBox.className = 'result-box success';
       } catch (err) {
-        resultBox.textContent = `❌ خطأ: ${err.message}`;
+        resultBox.innerHTML =
+          `❌ خطأ: ${err.message}` +
+          (totalSent > 0 ? `<br>(ملاحظة: تم إيصال <strong>${totalSent}</strong> إشعار قبل توقف العملية)` : '');
         resultBox.className = 'result-box error';
       } finally {
         sendAllBtn.disabled = false;
