@@ -1,0 +1,30 @@
+[
+  {
+    "id": 1,
+    "code": "AURA-001",
+    "category": "anime",
+    "keywords": "أنمي مقاتل ليل أزرق نيون ياباني",
+    "imagePath": "designs/anime/AURA-001.webp"
+  },
+  {
+    "id": 2,
+    "code": "AURA-002",
+    "category": "quotes",
+    "keywords": "اقتباس عربي خط عربي طموح شغف",
+    "imagePath": "designs/quotes/AURA-002.webp"
+  },
+  {
+    "id": 3,
+    "code": "AURA-003",
+    "category": "patterns",
+    "keywords": "نقوش وزخارف هندسية إسلامية حديثة",
+    "imagePath": "designs/patterns/AURA-003.webp"
+  },
+  {
+    "id": 4,
+    "code": "AURA-004",
+    "category": "gaming",
+    "keywords": "ألعاب جيمينغ تحكم نيون برتقالي",
+    "imagePath": "designs/gaming/AURA-004.webp"
+  }
+]
