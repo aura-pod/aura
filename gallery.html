@@ -96,7 +96,26 @@
         /* شبكة المعرض والبطاقات */
         .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 15px; padding: 15px; }
 
-        .card { background: var(--card-bg); border-radius: 16px; overflow: hidden; box-shadow: var(--shadow); border: 1px solid rgba(5, 209, 206, 0.1); display: flex; flex-direction: column; position: relative; }
+        .card { background: var(--card-bg); border-radius: 16px; overflow: hidden; box-shadow: var(--shadow); border: 1px solid rgba(5, 209, 206, 0.1); display: flex; flex-direction: column; position: relative; transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease; }
+
+        /* توهج وتركيز بصري للتصميم القادم من رابط الإشعار */
+        .card.design-spotlight {
+            border: 2px solid var(--secondary);
+            z-index: 25;
+            animation: spotlightPulse 1.3s ease-in-out 3;
+        }
+
+        @keyframes spotlightPulse {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(255, 107, 1, 0.55), 0 0 22px rgba(5, 209, 206, 0.45);
+            }
+            50% {
+                transform: scale(1.03);
+                box-shadow: 0 0 0 8px rgba(255, 107, 1, 0), 0 0 32px rgba(255, 107, 1, 0.75);
+            }
+        }
+
         .card-img-container { width: 100%; aspect-ratio: 1 / 1; position: relative; background: #f1f2f6; overflow: hidden; cursor: pointer; }
         .card-img-container img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
 
@@ -316,6 +335,8 @@
         let currentIndex = 0;
         const itemsPerLoad = 15;
         let activeCategory = 'all';
+        let targetCodeFromUrl = new URLSearchParams(window.location.search).get('code')?.trim().toLowerCase() || '';
+        let spotlightHandled = false;
         
         let favorites = new Set(JSON.parse(localStorage.getItem('aura_favorites') || '[]'));
         let clipboardItems = JSON.parse(localStorage.getItem('aura_clipboard') || '[]');
@@ -362,6 +383,7 @@
 
             const card = document.createElement('div');
             card.className = 'card';
+            card.dataset.code = code.toLowerCase();
 
             const heartBtn = document.createElement('button');
             heartBtn.className = `card-heart-btn ${isFav ? 'active' : ''}`;
@@ -431,6 +453,41 @@
             }
         }
 
+        function focusTargetDesignIfPresent() {
+            if (!targetCodeFromUrl || spotlightHandled) return;
+
+            const matchedIndex = filteredData.findIndex(
+                item => String(item.code || '').trim().toLowerCase() === targetCodeFromUrl
+            );
+            if (matchedIndex === -1) return;
+
+            // إذا كان التصميم بعد البطاقات المحمّلة حالياً، نحمّل الدفعات حتى يظهر
+            while (currentIndex <= matchedIndex && currentIndex < filteredData.length) {
+                const fragment = document.createDocumentFragment();
+                const endIndex = Math.min(currentIndex + itemsPerLoad, filteredData.length);
+                for (let i = currentIndex; i < endIndex; i++) {
+                    fragment.appendChild(createCard(filteredData[i]));
+                }
+                galleryGrid.appendChild(fragment);
+                currentIndex = endIndex;
+                sentinel.style.display = currentIndex >= filteredData.length ? 'none' : 'block';
+            }
+
+            const targetCard = galleryGrid.querySelector(`.card[data-code="${CSS.escape(targetCodeFromUrl)}"]`);
+            if (!targetCard) return;
+
+            spotlightHandled = true;
+            setTimeout(() => {
+                targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                targetCard.classList.add('design-spotlight');
+                triggerHaptic('impact', 'medium');
+
+                setTimeout(() => {
+                    targetCard.classList.remove('design-spotlight');
+                }, 4200);
+            }, 250);
+        }
+
         function loadMoreItems() {
             const fragment = document.createDocumentFragment();
             const endIndex = Math.min(currentIndex + itemsPerLoad, filteredData.length);
@@ -440,6 +497,7 @@
             galleryGrid.appendChild(fragment);
             currentIndex = endIndex;
             sentinel.style.display = currentIndex >= filteredData.length ? 'none' : 'block';
+            focusTargetDesignIfPresent();
         }
 
         const observer = new IntersectionObserver((entries) => {
