@@ -8,25 +8,32 @@
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
     <style>
         /* الحماية ومنع التحديد إلا للحقول */
-        /* الحماية ومنع التحديد وإزالة تأثير الضغط الأزرق */
         * { 
             -webkit-user-select: none; 
             user-select: none; 
             box-sizing: border-box; 
             outline: none; 
             -webkit-tap-highlight-color: transparent;
-            font-family: 'Cairo', sans-serif; /* هذا السطر سيجبر كل العناصر بلا استثناء على استخدام كايرو */
+            font-family: 'Cairo', sans-serif; 
         }
 
-        /* تأثير الضغط الاحترافي لجميع العناصر التفاعلية */
-        .btn:active, .box-label:active, .color-circle:active, .gift-box-label:active {
+        input[type="text"], input[type="tel"], input[type="number"], textarea {
+            -webkit-user-select: text;
+            user-select: text;
+        }
+
+        .btn:active, .box-label:active, .color-circle:active, .gift-box-label:active, .header-btn:active, .clip-item-copy:active, .clip-item-remove:active, .qty-step-btn:active {
             transform: scale(0.96);
             transition: 0.1s ease;
         }
 
         :root {
-            --primary: #05D1CE; --bg: #f8fafc; --card: #ffffff;
-            --text: #1e293b; --border: #e2e8f0;
+            --primary: #05D1CE; 
+            --secondary: #FF6B01;
+            --bg: #f8fafc; 
+            --card: #ffffff;
+            --text: #1e293b; 
+            --border: #e2e8f0;
             --shadow-sm: 0 4px 6px -1px rgba(0,0,0,0.05);
             --shadow-md: 0 10px 15px -3px rgba(0,0,0,0.1);
             --shadow-lg: 0 20px 25px -5px rgba(0,0,0,0.1);
@@ -57,6 +64,49 @@
         }
         .input-field:focus { border-color: var(--primary); box-shadow: 0 0 0 5px rgba(5, 209, 205, 0.1); transform: scale(1.01); }
 
+        /* تنسيق حقل الكمية مع أسهم زيادة وتخفيض */
+        .qty-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .qty-wrapper .input-field {
+            flex: 1;
+            text-align: center;
+            font-weight: 800;
+            font-size: 1.1rem;
+        }
+        .qty-arrows {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .qty-step-btn {
+            width: 44px;
+            height: 26px;
+            border-radius: 10px;
+            border: 2px solid var(--border);
+            background: #fff;
+            color: var(--primary);
+            font-size: 0.8rem;
+            font-weight: 900;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1;
+            transition: 0.2s ease;
+        }
+        .qty-step-btn:hover {
+            border-color: var(--primary);
+            background: rgba(5, 209, 205, 0.08);
+        }
+        .qty-step-btn.down:hover {
+            border-color: var(--secondary);
+            color: var(--secondary);
+            background: rgba(255, 107, 1, 0.08);
+        }
+
         .grid-options { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 12px; margin-top: 5px; }
         .box-label {
             display: flex; align-items: center; justify-content: center; padding: 14px;
@@ -65,7 +115,6 @@
         }
         input[type="radio"]:checked + .box-label { background: var(--primary); color: white; border-color: var(--primary); box-shadow: 0 8px 15px rgba(5, 209, 205, 0.25); }
 
-        /* تنسيق شبكة المحافظات المصغرة داخل الهدية */
         .gift-grid-options { display: grid; grid-template-columns: repeat(auto-fill, minmax(85px, 1fr)); gap: 8px; margin-top: 5px; }
         .gift-box-label {
             display: flex; align-items: center; justify-content: center; padding: 10px;
@@ -96,7 +145,7 @@
         .btn-wa:hover { background: #16a34a; transform: translateY(-3px); }
 
         .team-box { background: #fffbeb; border: 2px dashed #f59e0b; padding: 30px; border-radius: 28px; text-align: center; margin-top: 60px; }
-        .thanks-card { text-align: center; padding: 40px 20px; background: linear-gradient(145deg, #ffffff, #f1f5f9); border-radius: 30px; margin-top: 50px; border: 2px solid #e2e8f0; }
+        .thanks-card { text-align: center; padding: 40px 20px; background: linear-gradient(145deg, #ffffff, #f1f5f9); border-radius: 30px; margin-top: 50px; border: 2px solid #e2e8f0; margin-bottom: 30px;}
 
         .print-options-box { background: #f1f5f9; padding: 20px; border-radius: 20px; border: 1px solid #cbd5e1; margin-top: 20px; animation: fadeInDown 0.5s ease; }
 
@@ -111,6 +160,37 @@
 
         #customAlert { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 9999; display: none; align-items: center; justify-content: center; backdrop-filter: blur(5px); }
         .alert-box { background: #fff; border-radius: 25px; padding: 30px; max-width: 400px; width: 90%; text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,0.2); animation: slideIn 0.3s ease; }
+
+        #floating-clipboard {
+            position: fixed; width: 90%; max-width: 320px;
+            background: var(--card); border-radius: 12px; box-shadow: 0 10px 40px rgba(0,0,0,0.25);
+            border: 2px solid var(--primary); z-index: 999; display: flex; flex-direction: column; overflow: hidden;
+            transition: opacity 0.2s;
+            left: 20px; top: calc(100vh - 350px);
+        }
+        #floating-clipboard.hidden { opacity: 0; pointer-events: none; display: none; }
+
+        .clipboard-header { background: var(--primary); color: white; padding: 10px; font-weight: 700; font-size: 13px; display: flex; justify-content: space-between; align-items: center; cursor: grab; }
+        .clipboard-header:active { cursor: grabbing; }
+
+        .header-actions { display: flex; gap: 5px; }
+        .header-btn { background: rgba(255,255,255,0.2); outline: none; border: none; color: white; border-radius: 50%; width: 26px; height: 26px; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 14px; }
+
+        .clipboard-list { padding: 10px; display: flex; flex-direction: column; gap: 8px; max-height: 200px; overflow-y: auto; scrollbar-width: none; }
+        .clipboard-list::-webkit-scrollbar { display: none; }
+
+        .clip-item { display: flex; justify-content: space-between; align-items: center; background: var(--bg); padding: 6px; border-radius: 8px; border: 1px solid var(--border); gap: 8px;}
+        .clip-item-thumb { width: 40px; height: 40px; border-radius: 6px; object-fit: cover; background: #ddd; pointer-events: none;}
+        .clip-item-info { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+        .clip-item-code { font-weight: 700; font-size: 12px; color: var(--text); }
+
+        .clip-item-actions { display: flex; gap: 5px; align-items: center; }
+        .clip-item-copy { background: var(--primary); outline: none; color: white; border: none; padding: 5px 8px; border-radius: 6px; font-size: 11px; cursor: pointer; font-weight: bold;}
+        .clip-item-remove { background: var(--secondary); outline: none; color: white; border: none; width: 24px; height: 24px; border-radius: 6px; font-size: 12px; cursor: pointer; font-weight: bold; display: flex; align-items: center; justify-content: center;}
+
+        #mini-clipboard-btn { position: fixed; bottom: 20px; left: 20px; background: var(--primary); color: white; outline: none; border: none; border-radius: 50px; padding: 10px 20px; font-weight: 700; font-size: 14px; box-shadow: 0 5px 15px rgba(5, 209, 206, 0.4); display: flex; align-items: center; gap: 8px; z-index: 998; cursor: pointer; transition: all 0.3s; }
+        #mini-clipboard-btn.hidden { opacity: 0; pointer-events: none; transform: scale(0.8); }
+        .mini-badge { background: var(--secondary); color: white; border-radius: 50%; width: 20px; height: 20px; display: flex; justify-content: center; align-items: center; font-size: 11px; }
 
     </style>
 </head>
@@ -173,7 +253,7 @@
 
         <div id="d_code_area" class="form-group hidden">
             <label class="form-label">كود الموديل <span style="color:#FF6B01">* إلزامي</span>:</label>
-            <input type="text" id="d_code_val" class="input-field" placeholder="أدخل كود التصميم.." oncontextmenu="event.stopPropagation();">
+            <input type="text" id="d_code_val" class="input-field" placeholder="أدخل الكود، أو انسخه من الحافظة والصقه هنا.." oncontextmenu="event.stopPropagation();">
         </div>
 
         <div class="form-group">
@@ -202,7 +282,13 @@
 
         <div class="form-group">
             <label class="form-label">الكمية:</label>
-            <input type="number" id="p_qty" class="input-field" value="1" min="1" oncontextmenu="event.stopPropagation();">
+            <div class="qty-wrapper">
+                <input type="number" id="p_qty" class="input-field" value="1" min="1" step="1" inputmode="numeric" onkeypress="if(event.key==='.'||event.key===','||event.key==='-'||event.key==='e'||event.key==='E'||event.key==='+')event.preventDefault();" oninput="handleQtyInput(this)" onblur="finalizeQtyInput(this)" oncontextmenu="event.stopPropagation();">
+                <div class="qty-arrows">
+                    <button type="button" class="qty-step-btn up" onclick="stepQty(1)" title="زيادة الكمية">▲</button>
+                    <button type="button" class="qty-step-btn down" onclick="stepQty(-1)" title="تنقيص الكمية">▼</button>
+                </div>
+            </div>
         </div>
 
         <div class="form-group">
@@ -247,15 +333,15 @@
         <div id="pay_other_area" class="form-group hidden" style="margin-top:15px">
             <input type="text" id="pay_other_val" class="input-field" placeholder="حدد الطريقة.." oncontextmenu="event.stopPropagation();">
         </div>
-        <div style="margin-top: 30px; border-top: 2px solid #f1f5f9; padding-top: 20px;">
+        <div id="points_section" style="margin-top: 30px; border-top: 2px solid #f1f5f9; padding-top: 20px;">
             <label class="form-label">✨ هل لديك نقاط للاستبدال بخصم؟</label>
             <input type="text" id="disc_code" class="input-field" placeholder="أدخل عدد النقاط هنا .." oncontextmenu="event.stopPropagation();">
         </div>
     </div>
 
-    <div id="shipping_ui" style="text-align: center; font-weight: 700; margin-bottom: 15px; font-size: 1.1rem; color: #475569;">📦 تكلفة الشحن: 0 $</div>
+    <div id="shipping_ui" style="text-align: center; font-weight: 700; margin-bottom: 15px; font-size: 1.1rem; color: #475569;">📦 تكلفة الشحن: 0 ل.س</div>
     
-    <div id="total_ui" class="total-banner">المجموع الإجمالي: 0 $</div>
+    <div id="total_ui" class="total-banner">المجموع الإجمالي: 0 ل.س</div>
     <button class="btn btn-wa" onclick="send()">إتمام وإرسال الطلب (واتساب) 🚀</button>
 
     <div class="team-box" id="team_section">
@@ -269,22 +355,94 @@
     </div>
 </div>
 
+<div id="floating-clipboard" class="hidden">
+    <div class="clipboard-header" id="clipboardHeader">
+        <span>حافظة الأكواد (<span id="clipCount">0</span>)</span>
+        <div class="header-actions">
+            <button class="header-btn" onclick="toggleClipboard('minimize')" title="تصغير">_</button>
+            <button class="header-btn" style="background:var(--secondary);" onclick="toggleClipboard('close')" title="إغلاق تام">&times;</button>
+        </div>
+    </div>
+    <div class="clipboard-list" id="clipboardList"></div>
+    </div>
+
+<div id="mini-clipboard-btn" class="hidden" onclick="toggleClipboard('open')">
+    📋 الحافظة <span class="mini-badge" id="miniClipCount">0</span>
+</div>
 <script>
-// التأكد من أن مكتبة تيليجرام جاهزة
 const tg = window.Telegram.WebApp;
+
+// 💱 إعدادات سعر الصرف والعملة
+const exchangeRate = 150; // سعر الصرف
+const useExchangeRate = true; // اجعلها true للظهور بالليرة السورية مع الضرب بسعر الصرف، أو false للظهور بالدولار ($) بدون عملية الضرب
+
+// دالة مساعدة لتنسيق العملة والسعر حسب الخاصية True/False
+function formatPrice(amount) {
+    if (useExchangeRate) {
+        return (amount * exchangeRate) + " ل.س";
+    } else {
+        return "$" + amount.toFixed(2);
+    }
+}
+
+// --- ضبط حقل الكمية: عدد صحيح فقط بدون فواصل وبحد أدنى 1 ---
+function normalizeIntegerString(raw) {
+    if (raw === null || raw === undefined) return "";
+    const arabicDigits = '٠١٢٣٤٥٦٧٨٩';
+    const persianDigits = '۰۱۲۳۴۵۶۷۸۹';
+    let str = String(raw)
+        .replace(/[٠-٩]/g, d => String(arabicDigits.indexOf(d)))
+        .replace(/[۰-۹]/g, d => String(persianDigits.indexOf(d)))
+        .replace(/[^0-9]/g, '');
+    return str;
+}
+
+function handleQtyInput(el) {
+    if (!el) return;
+    const cleaned = normalizeIntegerString(el.value);
+    if (el.value !== cleaned) {
+        el.value = cleaned;
+    }
+    if (cleaned !== "") {
+        const parsed = parseInt(cleaned, 10);
+        if (!isNaN(parsed) && parsed < 1) {
+            el.value = "1";
+        }
+    }
+}
+
+function finalizeQtyInput(el) {
+    if (!el) return;
+    const cleaned = normalizeIntegerString(el.value);
+    const parsed = parseInt(cleaned, 10);
+    el.value = (!isNaN(parsed) && parsed >= 1) ? String(parsed) : "1";
+}
+
+function stepQty(delta) {
+    const el = document.getElementById('p_qty');
+    if (!el) return;
+    const current = parseInt(normalizeIntegerString(el.value), 10);
+    const base = (!isNaN(current) && current >= 1) ? current : 1;
+    const next = Math.max(1, base + delta);
+    el.value = String(next);
+}
+
 
 // --- إعدادات التحكم بالظهور ---
 const showGroupOrders = false; // اجعلها false لإخفاء قسم طلبات الفرق والجمعيات نهائياً
+const showPointsSystem = false; // اجعلها true لإظهار قسم النقاط، أو false لإخفائه مؤقتاً
 if (!showGroupOrders) document.getElementById('team_section').classList.add('hidden');
+if (!showPointsSystem) document.getElementById('points_section').classList.add('hidden');
 // ------------------------------------------
 
-tg.BackButton.show();
-tg.BackButton.onClick(function() {
-    window.location.href = "index.html";
-});
+if(tg.BackButton) {
+    tg.BackButton.show();
+    tg.BackButton.onClick(function() {
+        window.location.href = "index.html";
+    });
+}
 tg.ready();
 
-    // --- دوال حفظ واسترجاع بيانات الزبون الأساسية ---
     function saveUserData() {
         const cityNode = document.querySelector('input[name="city"]:checked');
         const userData = {
@@ -308,7 +466,7 @@ tg.ready();
                     const cityRadio = document.querySelector(`input[name="city"][value="${userData.city}"]`);
                     if (cityRadio) {
                         cityRadio.checked = true;
-                        render(); // تحديث الشحن في حال وجود منتجات مسبقة
+                        render();
                     }
                 }
             } catch (e) {
@@ -316,15 +474,11 @@ tg.ready();
             }
         }
     }
-    // ------------------------------------------------
 
     const _num = 'OTYzOTU5NTIxMTYx';
     const MAX_ITEMS = 10;
-
-    // 💰 حد الشحن المجاني (يمكنك تعديله لاحقاً)
     const FREE_SHIPPING_THRESHOLD = 50; 
 
-    // 💡 تم إضافة حقل الوزن w بالغرام لكل منتج لتعديله بسهولة
     const db = { 
         'تيشرت': { s: ['ولادي', 'S','M','L','XL','2XL'], p: 10, w: 100, show: true }, 
         'هودي': { s: ['ولادي', 'S','M','L','XL','2XL'], p: 20, w: 400, show: true }, 
@@ -336,7 +490,6 @@ tg.ready();
         'طاقية': { s: ['موحد'], p: 3, w: 80, show: false } 
     };
 
-    // 📍 أسعار الشحن الافتراضية للكيلو الواحد حسب كل محافظة (يمكنك تعديل الأرقام لاحقاً)
     const shippingRates = {
         'دمشق': 1.0,
         'ريف دمشق': 1.0,
@@ -376,12 +529,10 @@ tg.ready();
     }
     function closeAlert() { document.getElementById('customAlert').style.display = 'none'; }
 
-    // جلب المحافظات لصاحب الطلب - تم إضافة saveUserData() عند التغيير
     document.getElementById('city_grid').innerHTML = Object.keys(shippingRates).map(c => 
         `<label><input type="radio" name="city" value="${c}" onchange="render(); saveUserData();"><span class="box-label">${c}</span></label>`
     ).join('');
 
-    // جلب المحافظات لقسم الهدية (أزرار مصغرة باللون البرتقالي)
     document.getElementById('gift_city_grid').innerHTML = Object.keys(shippingRates).map(c => 
         `<label><input type="radio" name="gift_city" value="${c}"><span class="gift-box-label">${c}</span></label>`
     ).join('');
@@ -390,7 +541,6 @@ tg.ready();
         .filter(p => db[p].show !== false)
         .map(p => `<label><input type="radio" name="prod" value="${p}" onchange="upP()"><span class="box-label">${p}</span></label>`).join('');
 
-    // استدعاء دالة جلب البيانات المحفوظة بعد تحميل عناصر الصفحة
     loadUserData();
 
     function toggleD() { document.getElementById('d_code_area').classList.toggle('hidden', document.querySelector('input[name="d_type"]:checked').value !== 'كود'); }
@@ -403,7 +553,6 @@ tg.ready();
         const p = pNode.value;
         const isClothing = (p === 'تيشرت' || p === 'هودي' || p === 'توت باغ' || p === 'بارباتوز');
 
-        // إظهار/إخفاء ملاحظة الشحن لحمص
         const shippingNote = document.getElementById('shipping_note');
         if(p === 'ماغ' || p === 'تامبلر') {
             shippingNote.classList.remove('hidden');
@@ -412,7 +561,7 @@ tg.ready();
         }
 
         document.getElementById('size_grid').innerHTML = db[p].s.map((s,i) => {
-            let costText = extraCosts.size[s] > 0 ? `<br><small style="color:#10b981">(+${extraCosts.size[s]}$)</small>` : '';
+            let costText = extraCosts.size[s] > 0 ? `<br><small style="color:#10b981">(+${formatPrice(extraCosts.size[s])})</small>` : '';
             return `<label><input type="radio" name="size" value="${s}" onchange="upSizeOptions()"><span class="box-label">${s} ${costText}</span></label>`;
         }).join('');
         
@@ -422,7 +571,7 @@ tg.ready();
             document.getElementById('print_options_area').classList.remove('hidden');
             const locs = ['صدر/أمام فقط', 'ظهر/خلف فقط', 'صدر/أمام + ظهر/خلف', 'مخصص (التوضيح والتسعير عند الطلب)'];
             document.getElementById('p_loc_grid').innerHTML = locs.map(l => {
-                let costText = extraCosts.p_loc[l] > 0 ? `<br><small style="color:#10b981">(+${extraCosts.p_loc[l]}$)</small>` : '';
+                let costText = extraCosts.p_loc[l] > 0 ? `<br><small style="color:#10b981">(+${formatPrice(extraCosts.p_loc[l])})</small>` : '';
                 return `<label><input type="radio" name="p_loc" value="${l}"><span class="box-label">${l} ${costText}</span></label>`;
             }).join('');
             upSizeOptions();
@@ -437,9 +586,8 @@ tg.ready();
         const sNode = document.querySelector('input[name="size"]:checked');
         const s = sNode ? sNode.value : '';
 
-        // --- التحكم في ظهور ملاحظة المقاس الصغير ---
-        const smallSizes = ['ولادي']; // يمكنك إضافة مقاسات صغيرة مستقبلية هنا
-        const smallProducts = ['بارباتوز']; // يمكنك إضافة منتجات صغيرة مستقبلية هنا
+        const smallSizes = ['ولادي'];
+        const smallProducts = ['بارباتوز'];
 
         const isSmall = smallProducts.includes(pNode.value) || smallSizes.includes(s);
         const noteEl = document.getElementById('small_size_note');
@@ -450,11 +598,10 @@ tg.ready();
                 noteEl.classList.add('hidden');
             }
         }
-        // ------------------------------------------
 
         let printSizes = (s === 'Babies') ? ['حجم مناسب لألبسة الB B'] : ['أقل او تساوي A4', 'بين A4 وA3', 'مخصص (التوضيح والتسعير عند الطلب)'];
         document.getElementById('p_size_grid').innerHTML = printSizes.map((pz,i) => {
-            let costText = extraCosts.p_size[pz] > 0 ? `<br><small style="color:#10b981">(+${extraCosts.p_size[pz]}$)</small>` : '';
+            let costText = extraCosts.p_size[pz] > 0 ? `<br><small style="color:#10b981">(+${formatPrice(extraCosts.p_size[pz])})</small>` : '';
             return `<label><input type="radio" name="p_size" value="${pz}"><span class="box-label">${pz} ${costText}</span></label>`;
         }).join('');
     }
@@ -487,7 +634,9 @@ tg.ready();
             return showAlert("لإرسال هدية، يجب تعبئة كافة بيانات المستلم (الاسم، الموبايل، محافظة المستلم، والعنوان بالتفصيل).");
         }
 
-        const q = parseInt(document.getElementById('p_qty').value);
+        const qtyInput = document.getElementById('p_qty');
+        finalizeQtyInput(qtyInput);
+        const q = parseInt(qtyInput.value, 10);
         
         const sNode = document.querySelector('input[name="size"]:checked');
         const cNode = document.querySelector('input[name="color"]:checked');
@@ -527,7 +676,6 @@ tg.ready();
         document.getElementById('small_size_note').classList.add('hidden');
         document.getElementById('p_qty').value = "1";
         document.getElementById('notes').value = "";
-        // تفريغ حقول الهدية بعد الإضافة وإلغاء التحديد
         document.getElementById('is_gift').checked = false;
         document.getElementById('g_n').value = "";
         document.getElementById('g_p').value = "";
@@ -546,7 +694,7 @@ tg.ready();
                     ${item.pLoc ? `<br><small>📍 الطباعة: ${item.pLoc} (${item.pSize})</small>` : ''}
                     ${item.gift ? `<br><span style="color:#e11d48; font-size:0.8rem; font-weight:bold;">🎁 هدية لـ: ${item.gift.n} (${item.gift.city})</span>` : ''}
                 </div>
-                <div style="font-weight:900">${item.totalPrice}$</div>
+                <div style="font-weight:900">${formatPrice(item.totalPrice)}</div>
                 <button class="del-btn" onclick="_cart.splice(${i},1);render()">✕</button>
             </div>`).join('');
 
@@ -554,21 +702,19 @@ tg.ready();
 
         const selectedCityNode = document.querySelector('input[name="city"]:checked');
         let shippingCost = 0;
-        let shippingText = "0 $";
+        let shippingText = formatPrice(0);
 
         if (selectedCityNode) {
             if (_cart.length === 0) {
-                shippingText = "0 $";
+                shippingText = formatPrice(0);
             } else if (subtotal >= FREE_SHIPPING_THRESHOLD) {
                 shippingCost = 0;
                 shippingText = "شحن مجاني 🎁";
             } else {
-                // حساب الشحن بناءً على وجهة كل منتج (صاحب الطلب أو مستلم الهدية)
                 let weightsByCity = {};
 
                 _cart.forEach(item => {
                     let itemWeight = (db[item.name] ? db[item.name].w : 0) * item.qty;
-                    // تحديد المحافظة المستهدفة لهذا المنتج بالذات
                     let targetCity = item.gift ? item.gift.city : selectedCityNode.value;
 
                     if (!weightsByCity[targetCity]) {
@@ -577,7 +723,6 @@ tg.ready();
                     weightsByCity[targetCity] += itemWeight;
                 });
 
-                // حساب التكلفة بناءً على الأوزان المستقلة لكل محافظة
                 let totalWeightKg = 0;
                 for (let city in weightsByCity) {
                     let weightKg = Math.ceil(weightsByCity[city] / 1000);
@@ -586,15 +731,15 @@ tg.ready();
                     totalWeightKg += (weightsByCity[city] / 1000);
                 }
                 
-                shippingText = shippingCost + " $ (الوزن الكلي: " + totalWeightKg.toFixed(2) + " كغ)";
+                shippingText = formatPrice(shippingCost) + " (الوزن الكلي~ " + totalWeightKg.toFixed(2) + " كغ)";
             }
         } else {
-            shippingText = _cart.length > 0 ? "يرجى اختيار المحافظة الأساسية أولاً لحساب الشحن" : "0 $";
+            shippingText = _cart.length > 0 ? "يرجى اختيار المحافظة الأساسية أولاً لحساب الشحن" : formatPrice(0);
         }
 
         document.getElementById('shipping_ui').innerHTML = `📦 تكلفة الشحن: <span style="color: #FF6B01; font-weight: 800;">${shippingText}</span>`;
         let finalTotal = subtotal + shippingCost;
-        document.getElementById('total_ui').innerText = "المجموع الإجمالي: " + finalTotal + " $";
+        document.getElementById('total_ui').innerText = "المجموع الإجمالي: " + formatPrice(finalTotal);
     }
 
     function send() {
@@ -613,12 +758,12 @@ tg.ready();
             m += `   🔢 *الكمية:* ${item.qty}\n`;
             if(item.gift) m += `   🎁 *نوع الطلب: هدية*\n   👤 *المستلم:* ${item.gift.n}\n   📱 *موبايل المستلم:* ${item.gift.p}\n   📍 *محافظة المستلم:* ${item.gift.city}\n   🏠 *العنوان بالتفصيل:* ${item.gift.a}\n`;
             if(item.note) m += `   📝 *ملاحظة:* ${item.note}\n`;
-            m += `   💰 *السعر:* ${item.totalPrice} $\n`;
+            m += `   💰 *السعر:* ${formatPrice(item.totalPrice)}\n`;
         });
 
         let subtotal = _cart.reduce((a, b) => a + b.totalPrice, 0);
         let shippingCost = 0;
-        let shippingStr = "0 $";
+        let shippingStr = formatPrice(0);
 
         if (subtotal >= FREE_SHIPPING_THRESHOLD) {
             shippingCost = 0;
@@ -639,7 +784,7 @@ tg.ready();
                 shippingCost += weightKg * (shippingRates[city] || 0);
                 totalWeightKg += (weightsByCity[city] / 1000);
             }
-            shippingStr = `${shippingCost} $ (الوزن الكلي: ${totalWeightKg.toFixed(2)} كغ)`;
+            shippingStr = `${formatPrice(shippingCost)} (الوزن الكلي: ${totalWeightKg.toFixed(2)} كغ)`;
         }
 
         let finalTotal = subtotal + shippingCost;
@@ -647,8 +792,134 @@ tg.ready();
         m += `\n--------------------------\n💳 *طريقة الدفع:* ${pyMethod}\n`;
         if(document.getElementById('disc_code').value) m += `🎟️ *نقاط للاستبدال:* ${document.getElementById('disc_code').value}\n`;
         m += `📦 *كلفة الشحن:* ${shippingStr}\n`;
-        m += `💵 *المجموع الكلي:* ${finalTotal} $\n\n✨ شكراً لتعاملكم مع *أورا* ✨`;
+        m += `💵 *المجموع الكلي:* ${formatPrice(finalTotal)}\n\n✨ شكراً لتعاملكم مع *أورا* ✨`;
         window.open(`https://api.whatsapp.com/send?phone=${atob(_num)}&text=${encodeURIComponent(m)}`, '_blank');
+    }
+
+    let clipboardItems = JSON.parse(localStorage.getItem('aura_clipboard') || '[]');
+    let clipboardState = 'closed';
+    const clipboardUI = document.getElementById('floating-clipboard');
+    const miniClipboardBtn = document.getElementById('mini-clipboard-btn');
+    const clipboardList = document.getElementById('clipboardList');
+    const clipCount = document.getElementById('clipCount');
+    const miniClipCount = document.getElementById('miniClipCount');
+
+    function updateClipboardUI() {
+        clipCount.innerText = clipboardItems.length;
+        miniClipCount.innerText = clipboardItems.length;
+        
+        clipboardList.innerHTML = '';
+        [...clipboardItems].reverse().forEach((item) => {
+            const row = document.createElement('div');
+            row.className = 'clip-item';
+            row.innerHTML = `
+                <img src="${item.img}" class="clip-item-thumb">
+                <div class="clip-item-info">
+                    <span class="clip-item-code">${item.code}</span>
+                </div>
+                <div class="clip-item-actions">
+                    <button class="clip-item-copy" onclick="copyToRealClipboard('${item.code}', this)">نسخ</button>
+                    <button class="clip-item-remove" onclick="removeFromClipboard('${item.code}')">&times;</button>
+                </div>
+            `;
+            clipboardList.appendChild(row);
+        });
+        
+        if(clipboardState === 'minimized' && clipboardItems.length > 0) {
+            miniClipboardBtn.classList.remove('hidden');
+        }
+    }
+
+    window.removeFromClipboard = function(code) {
+        clipboardItems = clipboardItems.filter(item => item.code !== code);
+        localStorage.setItem('aura_clipboard', JSON.stringify(clipboardItems));
+        updateClipboardUI();
+        if (clipboardItems.length === 0) {
+            toggleClipboard('close');
+        }
+    }
+
+    window.toggleClipboard = function(action) {
+        if (action === 'open') {
+            if (clipboardItems.length > 0) {
+                clipboardUI.style.display = 'flex';
+                setTimeout(() => { clipboardUI.classList.remove('hidden'); }, 10);
+                miniClipboardBtn.classList.add('hidden');
+                clipboardState = 'open';
+            }
+        } else if (action === 'minimize') {
+            clipboardUI.classList.add('hidden');
+            setTimeout(() => { clipboardUI.style.display = 'none'; }, 200);
+            if (clipboardItems.length > 0) miniClipboardBtn.classList.remove('hidden');
+            clipboardState = 'minimized';
+        } else if (action === 'close') {
+            clipboardUI.classList.add('hidden');
+            setTimeout(() => { clipboardUI.style.display = 'none'; }, 200);
+            miniClipboardBtn.classList.add('hidden');
+            clipboardState = 'closed';
+        }
+    }
+
+    window.copyToRealClipboard = function(code, btnElement) {
+        navigator.clipboard.writeText(code).then(() => {
+            const originalText = btnElement.innerText;
+            btnElement.innerText = 'تم!';
+            btnElement.style.background = '#2ecc71';
+            
+            const dCodeInput = document.getElementById('d_code_val');
+            if(document.getElementById('d_code_area').classList.contains('hidden') === false) {
+                dCodeInput.value = code;
+            }
+
+            if(tg && tg.HapticFeedback) tg.HapticFeedback.selectionChanged();
+            setTimeout(() => { btnElement.innerText = originalText; btnElement.style.background = 'var(--primary)'; }, 1500);
+        });
+    }
+
+    const header = document.getElementById('clipboardHeader');
+    let isDragging = false, startX, startY, initialLeft, initialTop;
+
+    function dragStart(e) {
+        if (e.target !== header && e.target.parentNode !== header) return;
+        isDragging = true;
+        startX = e.type.includes('mouse') ? e.clientX : e.touches[0].clientX;
+        startY = e.type.includes('mouse') ? e.clientY : e.touches[0].clientY;
+        const rect = clipboardUI.getBoundingClientRect();
+        initialLeft = rect.left;
+        initialTop = rect.top;
+    }
+
+    function drag(e) {
+        if (isDragging) {
+            e.preventDefault();
+            let currentX = e.type.includes('mouse') ? e.clientX : e.touches[0].clientX;
+            let currentY = e.type.includes('mouse') ? e.clientY : e.touches[0].clientY;
+            let newLeft = initialLeft + (currentX - startX);
+            let newTop = initialTop + (currentY - startY);
+
+            const maxLeft = window.innerWidth - clipboardUI.offsetWidth;
+            const maxTop = window.innerHeight - clipboardUI.offsetHeight;
+
+            newLeft = Math.max(0, Math.min(newLeft, maxLeft));
+            newTop = Math.max(0, Math.min(newTop, maxTop));
+
+            clipboardUI.style.left = `${newLeft}px`;
+            clipboardUI.style.top = `${newTop}px`;
+        }
+    }
+
+    function dragEnd() { isDragging = false; }
+
+    header.addEventListener("touchstart", dragStart, {passive: false});
+    header.addEventListener("touchend", dragEnd, {passive: false});
+    header.addEventListener("touchmove", drag, {passive: false});
+    header.addEventListener("mousedown", dragStart);
+    window.addEventListener("mouseup", dragEnd);
+    window.addEventListener("mousemove", drag);
+
+    if(clipboardItems.length > 0) {
+        updateClipboardUI();
+        toggleClipboard('minimize'); 
     }
 </script>
 </body>
