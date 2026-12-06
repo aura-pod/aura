@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#05D1CE">
+    <title>معرض أورا | متجر أورا</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+    <style>
+        :root {
+            --primary: #05D1CE;
+            --secondary: #FF6B01;
+            --bg-color: #f8f9fa;
+            --card-bg: #ffffff;
+            --text-dark: #2d3436;
+            --text-light: #636e72;
+            --shadow: 0 4px 15px rgba(0,0,0,0.05);
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            outline: none;
+            user-select: none;
+        }
+
+        input, textarea {
+            user-select: text;
+            -webkit-user-select: text;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            padding-bottom: 80px;
+            overflow-x: hidden;
+            -webkit-touch-callout: none;
+        }
+
+        /* العناوين والشرح */
+        .page-header-container { text-align: center; padding: 20px 15px 10px; }
+        .page-title { font-size: 30px; font-weight: 900; color: var(--primary); margin-bottom: 10px; opacity: 0; transform: translateY(-20px); animation: slideDownFade 0.8s forwards; }
+        .page-title span { color: var(--primary); }
+        .page-description { font-size: 14px; color: var(--text-light); line-height: 1.6; opacity: 0; animation: fadeIn 1s 0.3s forwards; }
+
+        @keyframes slideDownFade { to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeIn { to { opacity: 1; } }
+
+        /* قسم الفلترة */
+        .header-filters {
+            position: sticky; top: 0; background: var(--card-bg); padding: 15px 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05); z-index: 100;
+            display: flex; flex-direction: column; gap: 15px;
+        }
+
+        .search-box { padding: 0 15px; }
+        .search-box input { width: 100%; padding: 12px 15px; border: 2px solid #eee; border-radius: 12px; font-size: 14px; outline: none; transition: var(--transition); }
+        .search-box input:focus { border-color: var(--primary); }
+
+        .filter-section-title { font-size: 13px; font-weight: 700; color: var(--text-light); margin-bottom: -5px; padding: 0 15px; }
+
+        .filter-row { display: flex; gap: 10px; align-items: center; padding: 0 15px; }
+
+        .categories-strip {
+            display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none;
+            padding: 5px 5px 10px 5px; flex: 1; align-items: center;
+        }
+        .categories-strip::-webkit-scrollbar { display: none; }
+
+        .cat-btn {
+            background: var(--card-bg); color: var(--text-light); border: 1px solid #ddd;
+            padding: 8px 16px; border-radius: 20px; font-size: 13px; font-weight: 700;
+            white-space: nowrap; cursor: pointer; transition: var(--transition);
+        }
+        .cat-btn.active, .cat-btn:hover { background: var(--primary); color: white; border-color: var(--primary); box-shadow: 0 3px 5px rgba(5, 209, 206, 0.3); }
+
+        .fav-filter-btn {
+            background: #fff; border: 1px solid var(--primary);
+            width: 38px; height: 38px; border-radius: 50%; display: flex; justify-content: center; align-items: center;
+            cursor: pointer; transition: var(--transition); flex-shrink: 0;
+            margin-bottom: 5px;
+        }
+        .fav-filter-btn.active { background: var(--primary); }
+        .fav-filter-btn svg { width: 20px; height: 20px; fill: var(--primary); animation: pulseHeart 1.5s infinite; }
+        .fav-filter-btn.active svg { fill: white; }
+
+        @keyframes pulseHeart { 0% { transform: scale(1); } 50% { transform: scale(1.15); } 100% { transform: scale(1); } }
+
+        /* شبكة المعرض والبطاقات */
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 15px; padding: 15px; }
+
+        .card { background: var(--card-bg); border-radius: 16px; overflow: hidden; box-shadow: var(--shadow); border: 1px solid rgba(5, 209, 206, 0.1); display: flex; flex-direction: column; position: relative; }
+        .card-img-container { width: 100%; aspect-ratio: 1 / 1; position: relative; background: #f1f2f6; overflow: hidden; cursor: pointer; }
+        .card-img-container img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+
+        .card-heart-btn { position: absolute; top: 10px; right: 10px; background: rgba(255, 255, 255, 0.9); border: none; width: 32px; height: 32px; border-radius: 50%; display: flex; justify-content: center; align-items: center; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.1); transition: transform 0.2s; z-index: 10; }
+        .card-heart-btn:active { transform: scale(0.8); }
+        .card-heart-btn svg { width: 18px; height: 18px; stroke: var(--primary); stroke-width: 2; fill: none; transition: var(--transition); }
+        .card-heart-btn.active svg { fill: var(--primary); }
+
+        .love-pop-anim {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0);
+            background: rgba(255,255,255,0.8); color: var(--secondary); font-weight: 700; font-size: 16px;
+            padding: 8px 16px; border-radius: 20px; pointer-events: none; z-index: 20; opacity: 0;
+            border: 1px solid var(--secondary); box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        .love-pop-anim.active { animation: lovePop 1s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+        @keyframes lovePop {
+            0% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+            30% { transform: translate(-50%, -50%) scale(1.1); opacity: 1; }
+            50% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+            100% { transform: translate(-50%, -50%) scale(1.2); opacity: 0; }
+        }
+
+        .card-content { padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+        .keywords { font-size: 11px; color: var(--text-light); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .action-row { display: flex; justify-content: space-between; align-items: center; background: rgba(5, 209, 206, 0.05); padding: 8px; border-radius: 8px; }
+        .design-code { font-weight: 700; font-size: 13px; color: var(--primary); }
+        .copy-btn { background: var(--secondary); color: white; border: none; padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: 700; cursor: pointer; transition: transform 0.1s ease; }
+        .copy-btn:active { transform: scale(0.9); }
+
+        /* نافذة تكبير الصورة */
+        .image-modal {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.85); z-index: 2000;
+            display: flex; justify-content: center; align-items: center;
+            opacity: 0; pointer-events: none; transition: opacity 0.3s;
+        }
+        .image-modal.active { opacity: 1; pointer-events: all; }
+        .image-modal img { max-width: 90%; max-height: 85%; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); transform: scale(0.8); transition: transform 0.3s; pointer-events: none;}
+        .image-modal.active img { transform: scale(1); }
+        .image-modal-close { position: absolute; top: 20px; right: 20px; background: var(--secondary); color: white; border: none; width: 40px; height: 40px; border-radius: 50%; font-size: 20px; font-weight: bold; cursor: pointer; }
+
+        /* الحافظة الطافية المحدثة */
+        #floating-clipboard {
+            position: fixed; width: 90%; max-width: 320px;
+            background: var(--card-bg); border-radius: 12px; box-shadow: 0 10px 40px rgba(0,0,0,0.25);
+            border: 2px solid var(--primary); z-index: 999; display: flex; flex-direction: column; overflow: hidden;
+            transition: opacity 0.2s;
+            left: 20px; top: calc(100vh - 350px);
+        }
+        #floating-clipboard.hidden { opacity: 0; pointer-events: none; display: none; }
+
+        .clipboard-header { background: var(--primary); color: white; padding: 10px; font-weight: 700; font-size: 13px; display: flex; justify-content: space-between; align-items: center; cursor: grab; }
+        .clipboard-header:active { cursor: grabbing; }
+        
+        .header-actions { display: flex; gap: 5px; }
+        .header-btn { background: rgba(255,255,255,0.2); border: none; color: white; border-radius: 50%; width: 26px; height: 26px; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 14px; }
+        
+        .clipboard-list { padding: 10px; display: flex; flex-direction: column; gap: 8px; max-height: 155px; overflow-y: auto; scrollbar-width: none; }
+        .clipboard-list::-webkit-scrollbar { display: none; }
+
+        .clip-item { display: flex; justify-content: space-between; align-items: center; background: var(--bg-color); padding: 6px; border-radius: 8px; border: 1px solid #eee; gap: 8px;}
+        .clip-item-thumb { width: 40px; height: 40px; border-radius: 6px; object-fit: cover; background: #ddd; pointer-events: none;}
+        .clip-item-info { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+        .clip-item-code { font-weight: 700; font-size: 12px; color: var(--text-dark); }
+        
+        .clip-item-actions { display: flex; gap: 5px; align-items: center; }
+        .clip-item-copy { background: var(--primary); color: white; border: none; padding: 5px 8px; border-radius: 6px; font-size: 11px; cursor: pointer; font-weight: bold;}
+        .clip-item-remove { background: var(--secondary); color: white; border: none; width: 24px; height: 24px; border-radius: 6px; font-size: 12px; cursor: pointer; font-weight: bold; display: flex; align-items: center; justify-content: center;}
+
+        .clipboard-footer { padding: 10px; background: #fff; border-top: 1px solid #eee; }
+        .order-action-btn { width: 100%; background: var(--secondary); color: white; border: none; padding: 10px; border-radius: 8px; font-weight: 800; font-size: 14px; cursor: pointer; box-shadow: 0 4px 10px rgba(255, 107, 1, 0.3); }
+        .order-action-btn:active { transform: scale(0.98); }
+
+        #mini-clipboard-btn { position: fixed; bottom: 20px; left: 20px; background: var(--primary); color: white; border-radius: 50px; padding: 10px 20px; font-weight: 700; font-size: 14px; box-shadow: 0 5px 15px rgba(5, 209, 206, 0.4); display: flex; align-items: center; gap: 8px; z-index: 998; cursor: pointer; transition: all 0.3s; }
+        #mini-clipboard-btn.hidden { opacity: 0; pointer-events: none; transform: scale(0.8); }
+        .mini-badge { background: var(--secondary); color: white; border-radius: 50%; width: 20px; height: 20px; display: flex; justify-content: center; align-items: center; font-size: 11px; }
+
+        /* نوافذ التنبيهات المخصصة */
+        .custom-alert { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.6); z-index: 3000; display: flex; justify-content: center; align-items: center; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+        .custom-alert.active { opacity: 1; pointer-events: all; }
+        .alert-box { background: white; padding: 25px; border-radius: 16px; text-align: center; width: 80%; max-width: 320px; box-shadow: 0 10px 40px rgba(0,0,0,0.2); transform: scale(0.8); transition: transform 0.3s; }
+        .custom-alert.active .alert-box { transform: scale(1); }
+        .alert-icon { font-size: 40px; margin-bottom: 10px; }
+        .alert-text { font-size: 15px; font-weight: 700; color: var(--text-dark); margin-bottom: 20px; line-height: 1.6; }
+        .alert-btn { background: var(--primary); color: white; border: none; padding: 10px 25px; border-radius: 8px; font-weight: 700; font-size: 14px; width: 100%; cursor: pointer;}
+        
+        /* أزرار نافذة التأكيد */
+        .alert-buttons-row { display: flex; gap: 10px; }
+        .alert-btn-yes { background: var(--secondary); color: white; border: none; padding: 10px; border-radius: 8px; font-weight: 700; font-size: 14px; flex: 1; cursor: pointer; transition: transform 0.1s;}
+        .alert-btn-yes:active { transform: scale(0.95); }
+        .alert-btn-no { background: var(--primary); color: white; border: none; padding: 10px; border-radius: 8px; font-weight: 700; font-size: 14px; flex: 1; cursor: pointer; transition: transform 0.1s;}
+        .alert-btn-no:active { transform: scale(0.95); }
+
+        #loading-sentinel { text-align: center; padding: 20px; color: var(--primary); font-weight: bold; display: none; }
+    </style>
+</head>
+<body>
+
+    <div class="page-header-container">
+        <h1 class="page-title">معرض <span>أورا</span></h1>
+        <p class="page-description">تصفح أحدث التصاميم، اختر فئتك المفضلة من الشريط أدناه. قم بإضافة أكواد التصاميم التي تعجبك للحافظة لنسخها ولصقها في طلب الشراء الخاص بك بكل سهولة.</p>
+    </div>
+
+    <div class="header-filters">
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="ابحث بالكلمات المفتاحية، أو الكود (مثال: AURA-001)">
+        </div>
+        
+        <div class="filter-section-title">فئات التصاميم:</div>
+        
+        <div class="filter-row">
+            <div class="categories-strip" id="categoryStrip">
+                <button class="cat-btn active" data-category="all">الكل</button>
+                <button class="cat-btn" data-category="anime">أنمي</button>
+                <button class="cat-btn" data-category="quotes">اقتباسات عربية</button>
+                <button class="cat-btn" data-category="patterns">نقوش وزخارف</button>
+                <button class="cat-btn" data-category="gaming">ألعاب</button>
+            </div>
+            
+            <button id="favFilterBtn" class="fav-filter-btn" title="تصفية المفضلة">
+                <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+            </button>
+        </div>
+    </div>
+
+    <div class="gallery-grid" id="galleryGrid"></div>
+    <div id="loading-sentinel">جاري تحميل المزيد...</div>
+
+    <div id="floating-clipboard" class="hidden">
+        <div class="clipboard-header" id="clipboardHeader">
+            <span>حافظة الأكواد (<span id="clipCount">0</span>/<span id="maxClipDisplay"></span>)</span>
+            <div class="header-actions">
+                <button class="header-btn" onclick="toggleClipboard('minimize')" title="تصغير">_</button>
+                <button class="header-btn" style="background:var(--secondary);" onclick="toggleClipboard('close')" title="إغلاق تام">&times;</button>
+            </div>
+        </div>
+        <div class="clipboard-list" id="clipboardList"></div>
+        <div class="clipboard-footer">
+            <button class="order-action-btn" id="goToOrderBtn">طلب الشراء</button>
+        </div>
+    </div>
+
+    <div id="mini-clipboard-btn" class="hidden" onclick="toggleClipboard('open')">
+        📋 الحافظة <span class="mini-badge" id="miniClipCount">0</span>
+    </div>
+
+    <div class="image-modal" id="imageModal" onclick="closeImageModal(event)">
+        <button class="image-modal-close" onclick="closeImageModal(event)">&times;</button>
+        <img id="modalImg" src="" alt="معاينة التصميم">
+    </div>
+
+    <!-- رسالة الحد الأقصى -->
+    <div class="custom-alert" id="customAlert">
+        <div class="alert-box">
+            <div class="alert-icon">⚠️</div>
+            <div class="alert-text">عذراً، يمكنك إضافة <span id="maxAlertDisplay"></span> تصاميم فقط للحافظة كحد أقصى!</div>
+            <button class="alert-btn" onclick="closeAlert()">تمام</button>
+        </div>
+    </div>
+
+    <!-- رسالة تأكيد إغلاق الحافظة -->
+    <div class="custom-alert" id="confirmAlert">
+        <div class="alert-box">
+            <div class="alert-icon">🗑️</div>
+            <div class="alert-text">هل انتهيت من استخدام الحافظة وتريد إغلاقها؟<br><span style="font-size: 13px; color: var(--text-light); font-weight: normal;">علماً أنه سيتم مسح كافة أكواد التصاميم منها وتفريغها تماماً!</span></div>
+            <div class="alert-buttons-row">
+                <button class="alert-btn-yes" onclick="confirmCloseClipboard()">نعم</button>
+                <button class="alert-btn-no" onclick="cancelCloseClipboard()">لا</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const ENABLE_FAV_ANIMATION = true; 
+        const MAX_CLIPBOARD_ITEMS = 5; 
+
+        // عدّل GITHUB_USER و GITHUB_REPO و BRANCH لمستودعك على GitHub
+        const GITHUB_USER = "aura-pod";
+        const GITHUB_REPO = "aura";
+        const GITHUB_BRANCH = "main";
+
+        // رابط CDN للصور من مستودع GitHub لسرعة التحميل
+        const cdnBaseUrl = `https://cdn.jsdelivr.net/gh/${GITHUB_USER}/${GITHUB_REPO}@${GITHUB_BRANCH}/`;
+
+        // مسار ملف JSON (مُستضاف عبر Cloudflare Pages / الموقع)
+        const jsonFileUrl = "designs.json";
+
+        // صفحة طلب الشراء
+        const orderPageUrl = "order.html";
+
+        document.getElementById('maxClipDisplay').innerText = MAX_CLIPBOARD_ITEMS;
+        document.getElementById('maxAlertDisplay').innerText = MAX_CLIPBOARD_ITEMS;
+
+        document.addEventListener('contextmenu', event => event.preventDefault());
+
+        // تهيئة آمنة لبيئة تيليغرام (تعمل أيضاً على المتصفح العادي و PWA بدون أخطاء)
+        const tg = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
+        if (tg) {
+            try { tg.expand(); } catch (e) {}
+        }
+
+        function triggerHaptic(type, style) {
+            if (!tg || !tg.HapticFeedback) return;
+            try {
+                if (type === 'selection') tg.HapticFeedback.selectionChanged();
+                else if (type === 'impact') tg.HapticFeedback.impactOccurred(style || 'light');
+                else if (type === 'notification') tg.HapticFeedback.notificationOccurred(style || 'error');
+            } catch (e) {}
+        }
+
+        document.getElementById('goToOrderBtn').addEventListener('click', () => {
+            window.location.href = orderPageUrl;
+        });
+
+        let galleryData = [];
+        let filteredData = [];
+        let currentIndex = 0;
+        const itemsPerLoad = 15;
+        let activeCategory = 'all';
+        
+        let favorites = new Set(JSON.parse(localStorage.getItem('aura_favorites') || '[]'));
+        let clipboardItems = JSON.parse(localStorage.getItem('aura_clipboard') || '[]');
+
+        const galleryGrid = document.getElementById('galleryGrid');
+        const sentinel = document.getElementById('loading-sentinel');
+        const searchInput = document.getElementById('searchInput');
+        const favFilterBtn = document.getElementById('favFilterBtn');
+        const catButtons = document.querySelectorAll('.cat-btn');
+        let showOnlyFavorites = false;
+
+        function resolveImageUrl(item) {
+            const rawPath = item.imagePath || item.image || item.url || "";
+            if (!rawPath) return "";
+            if (/^https?:\/\//i.test(rawPath)) return rawPath;
+            return cdnBaseUrl + rawPath.replace(/^\/+/, '');
+        }
+
+        // جلب البيانات من ملف JSON
+        async function loadGalleryData() {
+            try {
+                sentinel.style.display = 'block';
+                sentinel.innerText = 'جاري تحميل التصاميم...';
+                
+                const response = await fetch(jsonFileUrl, { cache: 'no-store' }); 
+                if (!response.ok) throw new Error('فشل الوصول لملف البيانات');
+                
+                const data = await response.json();
+                galleryData = Array.isArray(data) ? data : (data.designs || []);
+                sentinel.innerText = 'جاري تحميل المزيد...';
+                applyFilters();
+            } catch (error) {
+                console.error("خطأ في تحميل ملف JSON:", error);
+                galleryGrid.innerHTML = '<div style="grid-column: 1/-1; text-align: center; padding: 20px; color: var(--secondary); font-weight: bold;">عذراً، حدث خطأ أثناء محاولة جلب التصاميم. يرجى التأكد من مسار ملف البيانات.</div>';
+                sentinel.style.display = 'none';
+            }
+        }
+        
+        function createCard(item) {
+            const isFav = favorites.has(item.id);
+            const finalImageUrl = resolveImageUrl(item);
+            const code = String(item.code || '');
+            const keywords = String(item.keywords || '');
+
+            const card = document.createElement('div');
+            card.className = 'card';
+
+            const heartBtn = document.createElement('button');
+            heartBtn.className = `card-heart-btn ${isFav ? 'active' : ''}`;
+            heartBtn.innerHTML = `<svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>`;
+            heartBtn.addEventListener('click', (e) => toggleFavorite(item.id, heartBtn, e));
+
+            const imgContainer = document.createElement('div');
+            imgContainer.className = 'card-img-container';
+            imgContainer.addEventListener('click', () => openImageModal(finalImageUrl));
+
+            const img = document.createElement('img');
+            img.src = finalImageUrl;
+            img.loading = 'lazy';
+            img.alt = code;
+
+            const lovePop = document.createElement('div');
+            lovePop.id = `fav-anim-${item.id}`;
+            lovePop.className = 'love-pop-anim';
+            lovePop.textContent = 'حبيييت';
+
+            imgContainer.appendChild(img);
+            imgContainer.appendChild(lovePop);
+
+            const content = document.createElement('div');
+            content.className = 'card-content';
+
+            const kwDiv = document.createElement('div');
+            kwDiv.className = 'keywords';
+            kwDiv.textContent = keywords;
+
+            const actionRow = document.createElement('div');
+            actionRow.className = 'action-row';
+
+            const codeSpan = document.createElement('span');
+            codeSpan.className = 'design-code';
+            codeSpan.textContent = code;
+
+            const copyBtn = document.createElement('button');
+            copyBtn.className = 'copy-btn';
+            copyBtn.textContent = 'إضافة';
+            copyBtn.addEventListener('click', () => addToClipboard(code, finalImageUrl, copyBtn));
+
+            actionRow.appendChild(codeSpan);
+            actionRow.appendChild(copyBtn);
+
+            content.appendChild(kwDiv);
+            content.appendChild(actionRow);
+
+            card.appendChild(heartBtn);
+            card.appendChild(imgContainer);
+            card.appendChild(content);
+
+            return card;
+        }
+
+        const imageModal = document.getElementById('imageModal');
+        const modalImg = document.getElementById('modalImg');
+        
+        window.openImageModal = function(src) {
+            modalImg.src = src;
+            imageModal.classList.add('active');
+        }
+        
+        window.closeImageModal = function(e) {
+            if(e.target === imageModal || e.target.classList.contains('image-modal-close')) {
+                imageModal.classList.remove('active');
+            }
+        }
+
+        function loadMoreItems() {
+            const fragment = document.createDocumentFragment();
+            const endIndex = Math.min(currentIndex + itemsPerLoad, filteredData.length);
+            for (let i = currentIndex; i < endIndex; i++) {
+                fragment.appendChild(createCard(filteredData[i]));
+            }
+            galleryGrid.appendChild(fragment);
+            currentIndex = endIndex;
+            sentinel.style.display = currentIndex >= filteredData.length ? 'none' : 'block';
+        }
+
+        const observer = new IntersectionObserver((entries) => {
+            if (entries[0].isIntersecting && currentIndex < filteredData.length) {
+                setTimeout(loadMoreItems, 200);
+            }
+        }, { rootMargin: '100px' });
+        observer.observe(sentinel);
+
+        function applyFilters() {
+            const searchTerm = searchInput.value.toLowerCase().trim();
+            filteredData = galleryData.filter(item => {
+                const codeStr = String(item.code || '').toLowerCase();
+                const kwStr = String(item.keywords || '').toLowerCase();
+                const matchSearch = !searchTerm || codeStr.includes(searchTerm) || kwStr.includes(searchTerm);
+                const matchCat = activeCategory === 'all' || item.category === activeCategory;
+                const matchFav = showOnlyFavorites ? favorites.has(item.id) : true;
+                return matchSearch && matchCat && matchFav;
+            });
+            galleryGrid.innerHTML = '';
+            currentIndex = 0;
+            loadMoreItems();
+        }
+
+        searchInput.addEventListener('input', applyFilters);
+        
+        catButtons.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                catButtons.forEach(b => b.classList.remove('active'));
+                e.currentTarget.classList.add('active');
+                activeCategory = e.currentTarget.getAttribute('data-category');
+                applyFilters();
+                triggerHaptic('selection');
+            });
+        });
+
+        favFilterBtn.addEventListener('click', () => {
+            showOnlyFavorites = !showOnlyFavorites;
+            favFilterBtn.classList.toggle('active');
+            applyFilters();
+            triggerHaptic('impact', 'medium');
+        });
+
+        window.toggleFavorite = function(id, btnElement, event) {
+            if (event) event.stopPropagation();
+            if (favorites.has(id)) {
+                favorites.delete(id);
+                btnElement.classList.remove('active');
+            } else {
+                favorites.add(id);
+                btnElement.classList.add('active');
+                triggerHaptic('impact', 'light');
+                if (ENABLE_FAV_ANIMATION) {
+                    const animText = document.getElementById(`fav-anim-${id}`);
+                    if (animText) {
+                        animText.classList.remove('active');
+                        void animText.offsetWidth;
+                        animText.classList.add('active');
+                    }
+                }
+            }
+            localStorage.setItem('aura_favorites', JSON.stringify([...favorites]));
+            if(showOnlyFavorites) applyFilters();
+        }
+
+        const clipboardUI = document.getElementById('floating-clipboard');
+        const miniClipboardBtn = document.getElementById('mini-clipboard-btn');
+        const clipboardList = document.getElementById('clipboardList');
+        const clipCount = document.getElementById('clipCount');
+        const miniClipCount = document.getElementById('miniClipCount');
+        
+        let clipboardState = 'closed'; 
+
+        window.addToClipboard = function(code, imgUrl, btnElement) {
+            if (clipboardItems.some(item => item.code === code)) {
+                toggleClipboard('open');
+                return;
+            }
+
+            if (clipboardItems.length >= MAX_CLIPBOARD_ITEMS) {
+                showAlert();
+                toggleClipboard('open'); 
+                triggerHaptic('notification', 'error');
+                return;
+            }
+
+            clipboardItems.push({code: code, img: imgUrl});
+            localStorage.setItem('aura_clipboard', JSON.stringify(clipboardItems));
+            
+            updateClipboardUI();
+            toggleClipboard('open'); 
+            
+            if (btnElement) {
+                const originalText = btnElement.innerText;
+                btnElement.innerText = 'تم ✔';
+                btnElement.style.background = '#2ecc71';
+                setTimeout(() => { btnElement.innerText = originalText; btnElement.style.background = ''; }, 1000);
+            }
+            triggerHaptic('impact', 'heavy');
+        }
+
+        window.removeFromClipboard = function(code) {
+            clipboardItems = clipboardItems.filter(item => item.code !== code);
+            localStorage.setItem('aura_clipboard', JSON.stringify(clipboardItems));
+            
+            updateClipboardUI();
+            
+            if (clipboardItems.length === 0) {
+                clipboardUI.classList.add('hidden');
+                setTimeout(() => { clipboardUI.style.display = 'none'; }, 200);
+                miniClipboardBtn.classList.add('hidden');
+                clipboardState = 'closed';
+            }
+        }
+
+        function updateClipboardUI() {
+            clipCount.innerText = clipboardItems.length;
+            miniClipCount.innerText = clipboardItems.length;
+            
+            clipboardList.innerHTML = '';
+            [...clipboardItems].reverse().forEach((item) => {
+                const row = document.createElement('div');
+                row.className = 'clip-item';
+                row.innerHTML = `
+                    <img src="${item.img}" class="clip-item-thumb" alt="${item.code}">
+                    <div class="clip-item-info">
+                        <span class="clip-item-code">${item.code}</span>
+                    </div>
+                    <div class="clip-item-actions">
+                        <button class="clip-item-copy" onclick="copyToRealClipboard('${item.code}', this)">نسخ</button>
+                        <button class="clip-item-remove" onclick="removeFromClipboard('${item.code}')">&times;</button>
+                    </div>
+                `;
+                clipboardList.appendChild(row);
+            });
+            
+            if(clipboardState === 'minimized' && clipboardItems.length > 0) {
+                miniClipboardBtn.classList.remove('hidden');
+            }
+        }
+
+        window.toggleClipboard = function(action) {
+            if (action === 'open') {
+                if (clipboardItems.length > 0) {
+                    clipboardUI.style.display = 'flex';
+                    setTimeout(() => { clipboardUI.classList.remove('hidden'); }, 10);
+                    miniClipboardBtn.classList.add('hidden');
+                    clipboardState = 'open';
+                }
+            } else if (action === 'minimize') {
+                clipboardUI.classList.add('hidden');
+                setTimeout(() => { clipboardUI.style.display = 'none'; }, 200);
+                if (clipboardItems.length > 0) miniClipboardBtn.classList.remove('hidden');
+                clipboardState = 'minimized';
+            } else if (action === 'close') {
+                if(clipboardItems.length > 0) {
+                    document.getElementById('confirmAlert').classList.add('active');
+                } else {
+                    clipboardUI.classList.add('hidden');
+                    setTimeout(() => { clipboardUI.style.display = 'none'; }, 200);
+                    miniClipboardBtn.classList.add('hidden');
+                    clipboardState = 'closed';
+                }
+            }
+        }
+
+        window.confirmCloseClipboard = function() {
+            clipboardItems = [];
+            localStorage.setItem('aura_clipboard', JSON.stringify(clipboardItems));
+            updateClipboardUI();
+            
+            clipboardUI.classList.add('hidden');
+            setTimeout(() => { clipboardUI.style.display = 'none'; }, 200);
+            miniClipboardBtn.classList.add('hidden');
+            clipboardState = 'closed';
+            
+            document.getElementById('confirmAlert').classList.remove('active');
+        }
+
+        window.cancelCloseClipboard = function() {
+            document.getElementById('confirmAlert').classList.remove('active');
+        }
+
+        window.copyToRealClipboard = function(code, btnElement) {
+            const finishCopy = () => {
+                const originalText = btnElement.innerText;
+                btnElement.innerText = 'تم!';
+                btnElement.style.background = '#2ecc71';
+                triggerHaptic('selection');
+                setTimeout(() => { btnElement.innerText = originalText; btnElement.style.background = 'var(--primary)'; }, 1500);
+            };
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(code).then(finishCopy).catch(() => fallbackCopy(code, finishCopy));
+            } else {
+                fallbackCopy(code, finishCopy);
+            }
+        }
+
+        function fallbackCopy(text, callback) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); } catch (e) {}
+            document.body.removeChild(ta);
+            if (callback) callback();
+        }
+
+        const header = document.getElementById('clipboardHeader');
+        let isDragging = false, startX, startY, initialLeft, initialTop;
+
+        function dragStart(e) {
+            if (!e.target.closest('#clipboardHeader') || e.target.closest('.header-btn')) return;
+            isDragging = true;
+            startX = e.type.includes('mouse') ? e.clientX : e.touches[0].clientX;
+            startY = e.type.includes('mouse') ? e.clientY : e.touches[0].clientY;
+            const rect = clipboardUI.getBoundingClientRect();
+            initialLeft = rect.left;
+            initialTop = rect.top;
+        }
+
+        function drag(e) {
+            if (isDragging) {
+                e.preventDefault();
+                let currentX = e.type.includes('mouse') ? e.clientX : e.touches[0].clientX;
+                let currentY = e.type.includes('mouse') ? e.clientY : e.touches[0].clientY;
+                let newLeft = initialLeft + (currentX - startX);
+                let newTop = initialTop + (currentY - startY);
+
+                const maxLeft = window.innerWidth - clipboardUI.offsetWidth;
+                const maxTop = window.innerHeight - clipboardUI.offsetHeight;
+
+                newLeft = Math.max(0, Math.min(newLeft, maxLeft));
+                newTop = Math.max(0, Math.min(newTop, maxTop));
+
+                clipboardUI.style.left = `${newLeft}px`;
+                clipboardUI.style.top = `${newTop}px`;
+            }
+        }
+
+        function dragEnd() { isDragging = false; }
+
+        header.addEventListener("touchstart", dragStart, {passive: false});
+        header.addEventListener("touchend", dragEnd, {passive: false});
+        header.addEventListener("touchmove", drag, {passive: false});
+        header.addEventListener("mousedown", dragStart);
+        window.addEventListener("mouseup", dragEnd);
+        window.addEventListener("mousemove", drag);
+
+        const customAlert = document.getElementById('customAlert');
+        window.showAlert = function() { customAlert.classList.add('active'); }
+        window.closeAlert = function() { customAlert.classList.remove('active'); }
+
+        if(clipboardItems.length > 0) {
+            updateClipboardUI();
+            toggleClipboard('minimize');
+        }
+
+        loadGalleryData();
+    </script>
+</body>
+</html>
