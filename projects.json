@@ -1,0 +1,410 @@
+[
+  {
+    "id": 1,
+    "name": "ياسمين الشام للهدايا",
+    "category": "أشغال يدوية",
+    "province": "دمشق",
+    "desc": "صناعة وتنسيق صناديق هدايا خشبية يدوية وتطريز مخصص للمناسبات السعيدة بجودة عالية.",
+    "locationText": "دمشق، الشعلان",
+    "logoImg": "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=100&auto=format&fit=crop&q=60",
+    "coverImg": "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=600&auto=format&fit=crop&q=80",
+    "fallbackIcon": "fa-regular fa-address-card",
+    "followers": 49999,
+    "showFollowersBadge": true,
+    "isNewSmallProject": false,
+    "services": {
+      "hasShipping": true,
+      "hasDelivery": false,
+      "isRemote": false,
+      "requiresBooking": true,
+      "isFreelancer": false,
+      "hasConsultation": false,
+      "hasSupport": false,
+      "hasHomeService": false,
+      "hasIndividualSessions": true,
+      "hasParking": false
+    },
+    "workingHours": {
+      "السبت - الخميس": "10:00 صباحاً - 8:00 مساءً",
+      "الجمعة": "مغلق (عطلة رسمية)"
+    },
+    "contacts": {
+      "phone": "+963933111222",
+      "facebook": "https://facebook.com",
+      "instagram": "https://instagram.com",
+      "whatsapp": "https://whatsapp.com",
+      "telegram": "https://t.me"
+    }
+  },
+  {
+    "id": 2,
+    "name": "إبداع ديجيتال",
+    "category": "خدمات رقمية",
+    "province": "حلب",
+    "desc": "تصميم هويات بصرية وعروض تقديمة ومساعدة الطلاب في صياغة السير الذاتية باحترافية.",
+    "locationText": "حلب، العزيزية",
+    "logoImg": null,
+    "coverImg": "https://img.magnific.com/free-photo/3d-modern-technology-background-with-plexus-design_1048-16714.jpg?semt=ais_hybrid&w=740&q=80",
+    "fallbackIcon": "fa-solid fa-laptop-code",
+    "followers": 1000,
+    "showFollowersBadge": true,
+    "isNewSmallProject": true,
+    "services": {
+      "hasShipping": false,
+      "hasDelivery": false,
+      "isRemote": true,
+      "requiresBooking": false,
+      "isFreelancer": true,
+      "hasConsultation": true,
+      "hasSupport": true,
+      "hasHomeService": false,
+      "hasIndividualSessions": false,
+      "hasParking": false
+    },
+    "workingHours": {
+      "أيام الأسبوع": "متاح 24/7 أونلاين"
+    },
+    "contacts": {
+      "phone": "+963955444333",
+      "instagram": "https://instagram.com",
+      "telegram": "https://t.me"
+    }
+  },
+  {
+    "id": 3,
+    "name": "Raghed Cakes",
+    "category": "مأكولات",
+    "province": "حمص",
+    "desc": "صناعة الحلويات الغربية والشرقية والمجففات المنزلية الطبيعية 100% بحسب الطلب.",
+    "locationText": "حمص، فيروزة",
+    "logoImg": "https://images.unsplash.com/photo-1551024601-bec78aea704b?w=100&auto=format&fit=crop&q=60",
+    "coverImg": "https://images.unsplash.com/photo-1551024601-bec78aea704b?w=600&auto=format&fit=crop&q=80",
+    "fallbackIcon": "fa-solid fa-cake-candles",
+    "followers": 52000,
+    "showFollowersBadge": true,
+    "isNewSmallProject": false,
+    "services": {
+      "hasShipping": false,
+      "hasDelivery": true,
+      "isRemote": false,
+      "requiresBooking": true,
+      "isFreelancer": false,
+      "hasConsultation": false,
+      "hasSupport": false,
+      "hasHomeService": true,
+      "hasIndividualSessions": false,
+      "hasParking": true
+    },
+    "workingHours": null,
+    "contacts": {
+      "phone": "+963988777666",
+      "whatsapp": "https://whatsapp.com"
+    }
+  },
+  {
+    "id": 4,
+    "name": "ياسمين الشام للهدايا",
+    "category": "أشغال يدوية",
+    "province": "اللاذقية",
+    "desc": "صناعة وتنسيق صناديق هدايا خشبية يدوية وتطريز مخصص للمناسبات السعيدة بجودة عالية.",
+    "locationText": "دمشق، الشعلان",
+    "logoImg": "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=100&auto=format&fit=crop&q=60",
+    "coverImg": "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=600&auto=format&fit=crop&q=80",
+    "fallbackIcon": "fa-regular fa-address-card",
+    "followers": 49999,
+    "showFollowersBadge": true,
+    "isNewSmallProject": false,
+    "services": {
+      "hasShipping": true,
+      "hasDelivery": false,
+      "isRemote": false,
+      "requiresBooking": true,
+      "isFreelancer": false,
+      "hasConsultation": false,
+      "hasSupport": false,
+      "hasHomeService": false,
+      "hasIndividualSessions": true,
+      "hasParking": false
+    },
+    "workingHours": {
+      "السبت - الخميس": "10:00 صباحاً - 8:00 مساءً",
+      "الجمعة": "مغلق (عطلة رسمية)"
+    },
+    "contacts": {
+      "phone": "+963933111222",
+      "facebook": "https://facebook.com",
+      "instagram": "https://instagram.com",
+      "whatsapp": "https://whatsapp.com",
+      "telegram": "https://t.me"
+    }
+  },
+  {
+    "id": 5,
+    "name": "إبداع ديجيتال",
+    "category": "خدمات رقمية",
+    "province": "طرطوس",
+    "desc": "تصميم هويات بصرية وعروض تقديمة ومساعدة الطلاب في صياغة السير الذاتية باحترافية.",
+    "locationText": "حلب، العزيزية",
+    "logoImg": null,
+    "coverImg": "https://img.magnific.com/free-photo/3d-modern-technology-background-with-plexus-design_1048-16714.jpg?semt=ais_hybrid&w=740&q=80",
+    "fallbackIcon": "fa-solid fa-laptop-code",
+    "followers": 1000,
+    "showFollowersBadge": true,
+    "isNewSmallProject": true,
+    "services": {
+      "hasShipping": false,
+      "hasDelivery": false,
+      "isRemote": true,
+      "requiresBooking": false,
+      "isFreelancer": true,
+      "hasConsultation": true,
+      "hasSupport": true,
+      "hasHomeService": false,
+      "hasIndividualSessions": false,
+      "hasParking": false
+    },
+    "workingHours": {
+      "أيام الأسبوع": "متاح 24/7 أونلاين"
+    },
+    "contacts": {
+      "phone": "+963955444333",
+      "instagram": "https://instagram.com",
+      "telegram": "https://t.me"
+    }
+  },
+  {
+    "id": 6,
+    "name": "Raghed Cakes",
+    "category": "مأكولات",
+    "province": "حمص",
+    "desc": "صناعة الحلويات الغربية والشرقية والمجففات المنزلية الطبيعية 100% بحسب الطلب.",
+    "locationText": "حمص، فيروزة",
+    "logoImg": "https://images.unsplash.com/photo-1551024601-bec78aea704b?w=100&auto=format&fit=crop&q=60",
+    "coverImg": "https://images.unsplash.com/photo-1551024601-bec78aea704b?w=600&auto=format&fit=crop&q=80",
+    "fallbackIcon": "fa-solid fa-cake-candles",
+    "followers": 52000,
+    "showFollowersBadge": true,
+    "isNewSmallProject": false,
+    "services": {
+      "hasShipping": false,
+      "hasDelivery": true,
+      "isRemote": false,
+      "requiresBooking": true,
+      "isFreelancer": false,
+      "hasConsultation": false,
+      "hasSupport": false,
+      "hasHomeService": true,
+      "hasIndividualSessions": false,
+      "hasParking": true
+    },
+    "workingHours": null,
+    "contacts": {
+      "phone": "+963988777666",
+      "whatsapp": "https://whatsapp.com"
+    }
+  },
+  {
+    "id": 7,
+    "name": "ياسمين الشام للهدايا",
+    "category": "أشغال يدوية",
+    "province": "إدلب",
+    "desc": "صناعة وتنسيق صناديق هدايا خشبية يدوية وتطريز مخصص للمناسبات السعيدة بجودة عالية.",
+    "locationText": "دمشق، الشعلان",
+    "logoImg": "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=100&auto=format&fit=crop&q=60",
+    "coverImg": "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=600&auto=format&fit=crop&q=80",
+    "fallbackIcon": "fa-regular fa-address-card",
+    "followers": 49999,
+    "showFollowersBadge": true,
+    "isNewSmallProject": false,
+    "services": {
+      "hasShipping": true,
+      "hasDelivery": false,
+      "isRemote": false,
+      "requiresBooking": true,
+      "isFreelancer": false,
+      "hasConsultation": false,
+      "hasSupport": false,
+      "hasHomeService": false,
+      "hasIndividualSessions": true,
+      "hasParking": false
+    },
+    "workingHours": {
+      "السبت - الخميس": "10:00 صباحاً - 8:00 مساءً",
+      "الجمعة": "مغلق (عطلة رسمية)"
+    },
+    "contacts": {
+      "phone": "+963933111222",
+      "facebook": "https://facebook.com",
+      "instagram": "https://instagram.com",
+      "whatsapp": "https://whatsapp.com",
+      "telegram": "https://t.me"
+    }
+  },
+  {
+    "id": 8,
+    "name": "إبداع ديجيتال",
+    "category": "خدمات رقمية",
+    "province": "حلب",
+    "desc": "تصميم هويات بصرية وعروض تقديمة ومساعدة الطلاب في صياغة السير الذاتية باحترافية.",
+    "locationText": "حلب، العزيزية",
+    "logoImg": null,
+    "coverImg": "https://img.magnific.com/free-photo/3d-modern-technology-background-with-plexus-design_1048-16714.jpg?semt=ais_hybrid&w=740&q=80",
+    "fallbackIcon": "fa-solid fa-laptop-code",
+    "followers": 1000,
+    "showFollowersBadge": true,
+    "isNewSmallProject": true,
+    "services": {
+      "hasShipping": false,
+      "hasDelivery": false,
+      "isRemote": true,
+      "requiresBooking": false,
+      "isFreelancer": true,
+      "hasConsultation": true,
+      "hasSupport": true,
+      "hasHomeService": false,
+      "hasIndividualSessions": false,
+      "hasParking": false
+    },
+    "workingHours": {
+      "أيام الأسبوع": "متاح 24/7 أونلاين"
+    },
+    "contacts": {
+      "phone": "+963955444333",
+      "instagram": "https://instagram.com",
+      "telegram": "https://t.me"
+    }
+  },
+  {
+    "id": 9,
+    "name": "Raghed Cakes",
+    "category": "مأكولات",
+    "province": "حمص",
+    "desc": "صناعة الحلويات الغربية والشرقية والمجففات المنزلية الطبيعية 100% بحسب الطلب.",
+    "locationText": "حمص، فيروزة",
+    "logoImg": "https://images.unsplash.com/photo-1551024601-bec78aea704b?w=100&auto=format&fit=crop&q=60",
+    "coverImg": "https://images.unsplash.com/photo-1551024601-bec78aea704b?w=600&auto=format&fit=crop&q=80",
+    "fallbackIcon": "fa-solid fa-cake-candles",
+    "followers": 52000,
+    "showFollowersBadge": true,
+    "isNewSmallProject": false,
+    "services": {
+      "hasShipping": false,
+      "hasDelivery": true,
+      "isRemote": false,
+      "requiresBooking": true,
+      "isFreelancer": false,
+      "hasConsultation": false,
+      "hasSupport": false,
+      "hasHomeService": true,
+      "hasIndividualSessions": false,
+      "hasParking": true
+    },
+    "workingHours": null,
+    "contacts": {
+      "phone": "+963988777666",
+      "whatsapp": "https://whatsapp.com"
+    }
+  },
+  {
+    "id": 10,
+    "name": "ياسمين الشام للهدايا",
+    "category": "أشغال يدوية",
+    "province": "دمشق",
+    "desc": "صناعة وتنسيق صناديق هدايا خشبية يدوية وتطريز مخصص للمناسبات السعيدة بجودة عالية.",
+    "locationText": "دمشق، الشعلان",
+    "logoImg": "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=100&auto=format&fit=crop&q=60",
+    "coverImg": "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=600&auto=format&fit=crop&q=80",
+    "fallbackIcon": "fa-regular fa-address-card",
+    "followers": 49999,
+    "showFollowersBadge": true,
+    "isNewSmallProject": false,
+    "services": {
+      "hasShipping": true,
+      "hasDelivery": false,
+      "isRemote": false,
+      "requiresBooking": true,
+      "isFreelancer": false,
+      "hasConsultation": false,
+      "hasSupport": false,
+      "hasHomeService": false,
+      "hasIndividualSessions": true,
+      "hasParking": false
+    },
+    "workingHours": {
+      "السبت - الخميس": "10:00 صباحاً - 8:00 مساءً",
+      "الجمعة": "مغلق (عطلة رسمية)"
+    },
+    "contacts": {
+      "phone": "+963933111222",
+      "facebook": "https://facebook.com",
+      "instagram": "https://instagram.com",
+      "whatsapp": "https://whatsapp.com",
+      "telegram": "https://t.me"
+    }
+  },
+  {
+    "id": 11,
+    "name": "إبداع ديجيتال",
+    "category": "خدمات رقمية",
+    "province": "حلب",
+    "desc": "تصميم هويات بصرية وعروض تقديمة ومساعدة الطلاب في صياغة السير الذاتية باحترافية.",
+    "locationText": "حلب، العزيزية",
+    "logoImg": null,
+    "coverImg": "https://img.magnific.com/free-photo/3d-modern-technology-background-with-plexus-design_1048-16714.jpg?semt=ais_hybrid&w=740&q=80",
+    "fallbackIcon": "fa-solid fa-laptop-code",
+    "followers": 1000,
+    "showFollowersBadge": true,
+    "isNewSmallProject": true,
+    "services": {
+      "hasShipping": false,
+      "hasDelivery": false,
+      "isRemote": true,
+      "requiresBooking": false,
+      "isFreelancer": true,
+      "hasConsultation": true,
+      "hasSupport": true,
+      "hasHomeService": false,
+      "hasIndividualSessions": false,
+      "hasParking": false
+    },
+    "workingHours": {
+      "أيام الأسبوع": "متاح 24/7 أونلاين"
+    },
+    "contacts": {
+      "phone": "+963955444333",
+      "instagram": "https://instagram.com",
+      "telegram": "https://t.me"
+    }
+  },
+  {
+    "id": 12,
+    "name": "Raghed Cakes",
+    "category": "مأكولات",
+    "province": "حمص",
+    "desc": "صناعة الحلويات الغربية والشرقية والمجففات المنزلية الطبيعية 100% بحسب الطلب.",
+    "locationText": "حمص، فيروزة",
+    "logoImg": "https://images.unsplash.com/photo-1551024601-bec78aea704b?w=100&auto=format&fit=crop&q=60",
+    "coverImg": "https://images.unsplash.com/photo-1551024601-bec78aea704b?w=600&auto=format&fit=crop&q=80",
+    "fallbackIcon": "fa-solid fa-cake-candles",
+    "followers": 52000,
+    "showFollowersBadge": true,
+    "isNewSmallProject": false,
+    "services": {
+      "hasShipping": false,
+      "hasDelivery": true,
+      "isRemote": false,
+      "requiresBooking": true,
+      "isFreelancer": false,
+      "hasConsultation": false,
+      "hasSupport": false,
+      "hasHomeService": true,
+      "hasIndividualSessions": false,
+      "hasParking": true
+    },
+    "workingHours": null,
+    "contacts": {
+      "phone": "+963988777666",
+      "whatsapp": "https://whatsapp.com"
+    }
+  }
+]
