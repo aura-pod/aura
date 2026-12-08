@@ -518,263 +518,22 @@
             });
         });
 
-        // قاعدة البيانات مع الإضافات الجديدة داخل كائن services
-        const projectsDB = [
-            { 
-                id: 1, 
-                name: "ياسمين الشام للهدايا", 
-                category: "أشغال يدوية", 
-                province: "دمشق", 
-                desc: "صناعة وتنسيق صناديق هدايا خشبية يدوية وتطريز مخصص للمناسبات السعيدة بجودة عالية.", 
-                locationText: "دمشق، الشعلان", 
-                logoImg: "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=100&auto=format&fit=crop&q=60", 
-                coverImg: "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=600&auto=format&fit=crop&q=80", 
-                fallbackIcon: "fa-regular fa-address-card",
-                followers: 49999,
-                showFollowersBadge: true,
-                isNewSmallProject: false,
-                services: { 
-                    hasShipping: true, hasDelivery: false, isRemote: false, requiresBooking: true,
-                    isFreelancer: false, hasConsultation: false, hasSupport: false, hasHomeService: false, hasIndividualSessions: true, hasParking: false 
-                },
-                workingHours: { "السبت - الخميس": "10:00 صباحاً - 8:00 مساءً", "الجمعة": "مغلق (عطلة رسمية)" },
-                contacts: { phone: "+963933111222", facebook: "https://facebook.com", instagram: "https://instagram.com", whatsapp: "https://whatsapp.com", telegram: "https://t.me" } 
-            },
-            { 
-                id: 2, 
-                name: "إبداع ديجيتال", 
-                category: "خدمات رقمية", 
-                province: "حلب", 
-                desc: "تصميم هويات بصرية وعروض تقديمة ومساعدة الطلاب في صياغة السير الذاتية باحترافية.", 
-                locationText: "حلب، العزيزية", 
-                logoImg: null, 
-                coverImg: "https://img.magnific.com/free-photo/3d-modern-technology-background-with-plexus-design_1048-16714.jpg?semt=ais_hybrid&w=740&q=80", 
-                fallbackIcon: "fa-solid fa-laptop-code", 
-                followers: 1000, 
-                showFollowersBadge: true,
-                isNewSmallProject: true,
-                services: { 
-                    hasShipping: false, hasDelivery: false, isRemote: true, requiresBooking: false,
-                    isFreelancer: true, hasConsultation: true, hasSupport: true, hasHomeService: false, hasIndividualSessions: false, hasParking: false 
-                },
-                workingHours: { "أيام الأسبوع": "متاح 24/7 أونلاين" },
-                contacts: { phone: "+963955444333", instagram: "https://instagram.com", telegram: "https://t.me" } 
-            },
-            { 
-                id: 3, 
-                name: "Raghed Cakes", 
-                category: "مأكولات", 
-                province: "حمص", 
-                desc: "صناعة الحلويات الغربية والشرقية والمجففات المنزلية الطبيعية 100% بحسب الطلب.", 
-                locationText: "حمص، فيروزة", 
-                logoImg: "https://images.unsplash.com/photo-1551024601-bec78aea704b?w=100&auto=format&fit=crop&q=60", 
-                coverImg: "https://images.unsplash.com/photo-1551024601-bec78aea704b?w=600&auto=format&fit=crop&q=80",
-                fallbackIcon: "fa-solid fa-cake-candles", 
-                followers: 52000,
-                showFollowersBadge: true,
-                isNewSmallProject: false,
-                services: { 
-                    hasShipping: false, hasDelivery: true, isRemote: false, requiresBooking: true,
-                    isFreelancer: false, hasConsultation: false, hasSupport: false, hasHomeService: true, hasIndividualSessions: false, hasParking: true 
-                },
-                workingHours: null, 
-                contacts: { phone: "+963988777666", whatsapp: "https://whatsapp.com" } 
-            },
-    { 
-                id: 1, 
-                name: "ياسمين الشام للهدايا", 
-                category: "أشغال يدوية", 
-                province: "اللاذقية", 
-                desc: "صناعة وتنسيق صناديق هدايا خشبية يدوية وتطريز مخصص للمناسبات السعيدة بجودة عالية.", 
-                locationText: "دمشق، الشعلان", 
-                logoImg: "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=100&auto=format&fit=crop&q=60", 
-                coverImg: "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=600&auto=format&fit=crop&q=80", 
-                fallbackIcon: "fa-regular fa-address-card",
-                followers: 49999,
-                showFollowersBadge: true,
-                isNewSmallProject: false,
-                services: { 
-                    hasShipping: true, hasDelivery: false, isRemote: false, requiresBooking: true,
-                    isFreelancer: false, hasConsultation: false, hasSupport: false, hasHomeService: false, hasIndividualSessions: true, hasParking: false 
-                },
-                workingHours: { "السبت - الخميس": "10:00 صباحاً - 8:00 مساءً", "الجمعة": "مغلق (عطلة رسمية)" },
-                contacts: { phone: "+963933111222", facebook: "https://facebook.com", instagram: "https://instagram.com", whatsapp: "https://whatsapp.com", telegram: "https://t.me" } 
-            },
-            { 
-                id: 2, 
-                name: "إبداع ديجيتال", 
-                category: "خدمات رقمية", 
-                province: "طرطوس", 
-                desc: "تصميم هويات بصرية وعروض تقديمة ومساعدة الطلاب في صياغة السير الذاتية باحترافية.", 
-                locationText: "حلب، العزيزية", 
-                logoImg: null, 
-                coverImg: "https://img.magnific.com/free-photo/3d-modern-technology-background-with-plexus-design_1048-16714.jpg?semt=ais_hybrid&w=740&q=80", 
-                fallbackIcon: "fa-solid fa-laptop-code", 
-                followers: 1000, 
-                showFollowersBadge: true,
-                isNewSmallProject: true,
-                services: { 
-                    hasShipping: false, hasDelivery: false, isRemote: true, requiresBooking: false,
-                    isFreelancer: true, hasConsultation: true, hasSupport: true, hasHomeService: false, hasIndividualSessions: false, hasParking: false 
-                },
-                workingHours: { "أيام الأسبوع": "متاح 24/7 أونلاين" },
-                contacts: { phone: "+963955444333", instagram: "https://instagram.com", telegram: "https://t.me" } 
-            },
-            { 
-                id: 3, 
-                name: "Raghed Cakes", 
-                category: "مأكولات", 
-                province: "حمص", 
-                desc: "صناعة الحلويات الغربية والشرقية والمجففات المنزلية الطبيعية 100% بحسب الطلب.", 
-                locationText: "حمص، فيروزة", 
-                logoImg: "https://images.unsplash.com/photo-1551024601-bec78aea704b?w=100&auto=format&fit=crop&q=60", 
-                coverImg: "https://images.unsplash.com/photo-1551024601-bec78aea704b?w=600&auto=format&fit=crop&q=80",
-                fallbackIcon: "fa-solid fa-cake-candles", 
-                followers: 52000,
-                showFollowersBadge: true,
-                isNewSmallProject: false,
-                services: { 
-                    hasShipping: false, hasDelivery: true, isRemote: false, requiresBooking: true,
-                    isFreelancer: false, hasConsultation: false, hasSupport: false, hasHomeService: true, hasIndividualSessions: false, hasParking: true 
-                },
-                workingHours: null, 
-                contacts: { phone: "+963988777666", whatsapp: "https://whatsapp.com" } 
-            },
-    { 
-                id: 1, 
-                name: "ياسمين الشام للهدايا", 
-                category: "أشغال يدوية", 
-                province: "إدلب", 
-                desc: "صناعة وتنسيق صناديق هدايا خشبية يدوية وتطريز مخصص للمناسبات السعيدة بجودة عالية.", 
-                locationText: "دمشق، الشعلان", 
-                logoImg: "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=100&auto=format&fit=crop&q=60", 
-                coverImg: "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=600&auto=format&fit=crop&q=80", 
-                fallbackIcon: "fa-regular fa-address-card",
-                followers: 49999,
-                showFollowersBadge: true,
-                isNewSmallProject: false,
-                services: { 
-                    hasShipping: true, hasDelivery: false, isRemote: false, requiresBooking: true,
-                    isFreelancer: false, hasConsultation: false, hasSupport: false, hasHomeService: false, hasIndividualSessions: true, hasParking: false 
-                },
-                workingHours: { "السبت - الخميس": "10:00 صباحاً - 8:00 مساءً", "الجمعة": "مغلق (عطلة رسمية)" },
-                contacts: { phone: "+963933111222", facebook: "https://facebook.com", instagram: "https://instagram.com", whatsapp: "https://whatsapp.com", telegram: "https://t.me" } 
-            },
-            { 
-                id: 2, 
-                name: "إبداع ديجيتال", 
-                category: "خدمات رقمية", 
-                province: "حلب", 
-                desc: "تصميم هويات بصرية وعروض تقديمة ومساعدة الطلاب في صياغة السير الذاتية باحترافية.", 
-                locationText: "حلب، العزيزية", 
-                logoImg: null, 
-                coverImg: "https://img.magnific.com/free-photo/3d-modern-technology-background-with-plexus-design_1048-16714.jpg?semt=ais_hybrid&w=740&q=80", 
-                fallbackIcon: "fa-solid fa-laptop-code", 
-                followers: 1000, 
-                showFollowersBadge: true,
-                isNewSmallProject: true,
-                services: { 
-                    hasShipping: false, hasDelivery: false, isRemote: true, requiresBooking: false,
-                    isFreelancer: true, hasConsultation: true, hasSupport: true, hasHomeService: false, hasIndividualSessions: false, hasParking: false 
-                },
-                workingHours: { "أيام الأسبوع": "متاح 24/7 أونلاين" },
-                contacts: { phone: "+963955444333", instagram: "https://instagram.com", telegram: "https://t.me" } 
-            },
-            { 
-                id: 3, 
-                name: "Raghed Cakes", 
-                category: "مأكولات", 
-                province: "حمص", 
-                desc: "صناعة الحلويات الغربية والشرقية والمجففات المنزلية الطبيعية 100% بحسب الطلب.", 
-                locationText: "حمص، فيروزة", 
-                logoImg: "https://images.unsplash.com/photo-1551024601-bec78aea704b?w=100&auto=format&fit=crop&q=60", 
-                coverImg: "https://images.unsplash.com/photo-1551024601-bec78aea704b?w=600&auto=format&fit=crop&q=80",
-                fallbackIcon: "fa-solid fa-cake-candles", 
-                followers: 52000,
-                showFollowersBadge: true,
-                isNewSmallProject: false,
-                services: { 
-                    hasShipping: false, hasDelivery: true, isRemote: false, requiresBooking: true,
-                    isFreelancer: false, hasConsultation: false, hasSupport: false, hasHomeService: true, hasIndividualSessions: false, hasParking: true 
-                },
-                workingHours: null, 
-                contacts: { phone: "+963988777666", whatsapp: "https://whatsapp.com" } 
-            },
-    { 
-                id: 1, 
-                name: "ياسمين الشام للهدايا", 
-                category: "أشغال يدوية", 
-                province: "دمشق", 
-                desc: "صناعة وتنسيق صناديق هدايا خشبية يدوية وتطريز مخصص للمناسبات السعيدة بجودة عالية.", 
-                locationText: "دمشق، الشعلان", 
-                logoImg: "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=100&auto=format&fit=crop&q=60", 
-                coverImg: "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=600&auto=format&fit=crop&q=80", 
-                fallbackIcon: "fa-regular fa-address-card",
-                followers: 49999,
-                showFollowersBadge: true,
-                isNewSmallProject: false,
-                services: { 
-                    hasShipping: true, hasDelivery: false, isRemote: false, requiresBooking: true,
-                    isFreelancer: false, hasConsultation: false, hasSupport: false, hasHomeService: false, hasIndividualSessions: true, hasParking: false 
-                },
-                workingHours: { "السبت - الخميس": "10:00 صباحاً - 8:00 مساءً", "الجمعة": "مغلق (عطلة رسمية)" },
-                contacts: { phone: "+963933111222", facebook: "https://facebook.com", instagram: "https://instagram.com", whatsapp: "https://whatsapp.com", telegram: "https://t.me" } 
-            },
-            { 
-                id: 2, 
-                name: "إبداع ديجيتال", 
-                category: "خدمات رقمية", 
-                province: "حلب", 
-                desc: "تصميم هويات بصرية وعروض تقديمة ومساعدة الطلاب في صياغة السير الذاتية باحترافية.", 
-                locationText: "حلب، العزيزية", 
-                logoImg: null, 
-                coverImg: "https://img.magnific.com/free-photo/3d-modern-technology-background-with-plexus-design_1048-16714.jpg?semt=ais_hybrid&w=740&q=80", 
-                fallbackIcon: "fa-solid fa-laptop-code", 
-                followers: 1000, 
-                showFollowersBadge: true,
-                isNewSmallProject: true,
-                services: { 
-                    hasShipping: false, hasDelivery: false, isRemote: true, requiresBooking: false,
-                    isFreelancer: true, hasConsultation: true, hasSupport: true, hasHomeService: false, hasIndividualSessions: false, hasParking: false 
-                },
-                workingHours: { "أيام الأسبوع": "متاح 24/7 أونلاين" },
-                contacts: { phone: "+963955444333", instagram: "https://instagram.com", telegram: "https://t.me" } 
-            },
-            { 
-                id: 3, 
-                name: "Raghed Cakes", 
-                category: "مأكولات", 
-                province: "حمص", 
-                desc: "صناعة الحلويات الغربية والشرقية والمجففات المنزلية الطبيعية 100% بحسب الطلب.", 
-                locationText: "حمص، فيروزة", 
-                logoImg: "https://images.unsplash.com/photo-1551024601-bec78aea704b?w=100&auto=format&fit=crop&q=60", 
-                coverImg: "https://images.unsplash.com/photo-1551024601-bec78aea704b?w=600&auto=format&fit=crop&q=80",
-                fallbackIcon: "fa-solid fa-cake-candles", 
-                followers: 52000,
-                showFollowersBadge: true,
-                isNewSmallProject: false,
-                services: { 
-                    hasShipping: false, hasDelivery: true, isRemote: false, requiresBooking: true,
-                    isFreelancer: false, hasConsultation: false, hasSupport: false, hasHomeService: true, hasIndividualSessions: false, hasParking: true 
-                },
-                workingHours: null, 
-                contacts: { phone: "+963988777666", whatsapp: "https://whatsapp.com" } 
-            }
-        ];
+        // يتم تحميل البيانات من ملف projects.json
+        let projectsDB = [];
 
         const container = document.getElementById('projects-container');
         const noResultsMsg = document.getElementById('no-results-msg');
         const searchInput = document.getElementById('search-input');
         
-        let filteredProjects = [...projectsDB];
+        let filteredProjects = [];
         let currentLoadIndex = 0;
         const itemsPerLoad = 5;
         let activeProvince = 'all-provinces';
         let activeCategory = 'all-categories';
         let searchQuery = '';
 
-        window.openHoursModal = function(projectId) {
-            const project = projectsDB.find(p => p.id === projectId);
+        window.openHoursModal = function(projectIndex) {
+            const project = projectsDB[projectIndex];
             if(project && project.workingHours) {
                 const listContainer = document.getElementById('hours-list-container');
                 listContainer.innerHTML = '';
@@ -786,6 +545,7 @@
         };
 
         function createCardHTML(project) {
+            const dbIndex = projectsDB.indexOf(project);
             let coverHTML = project.coverImg ? `<div class="card-cover" style="background-image: url('${project.coverImg}')"></div>` : '';
             
             let badgeHTML = '';
@@ -838,15 +598,15 @@
             let servicesContainer = servicesHTML !== '' ? `<div class="services-wrapper">${servicesHTML}</div>` : '';
 
             let hoursBtnHTML = project.workingHours 
-                ? `<button class="btn-hours" onclick="openHoursModal(${project.id})"><i class="fa-regular fa-clock"></i> أوقات العمل</button>` 
+                ? `<button class="btn-hours" onclick="openHoursModal(${dbIndex})"><i class="fa-regular fa-clock"></i> أوقات العمل</button>` 
                 : '';
 
             let contactsHTML = '';
-            if(project.contacts.phone) contactsHTML += `<a onclick="window.location.href='tel:${project.contacts.phone}'" class="social-link-btn btn-phone" style="cursor:pointer;"><i class="fa-solid fa-phone"></i></a>`;
-            if(project.contacts.facebook) contactsHTML += `<a onclick="window.open('${project.contacts.facebook}', '_blank')" class="social-link-btn btn-facebook" style="cursor:pointer;"><i class="fa-brands fa-facebook-f"></i></a>`;
-            if(project.contacts.instagram) contactsHTML += `<a onclick="window.open('${project.contacts.instagram}', '_blank')" class="social-link-btn btn-instagram" style="cursor:pointer;"><i class="fa-brands fa-instagram"></i></a>`;
-            if(project.contacts.whatsapp) contactsHTML += `<a onclick="window.open('${project.contacts.whatsapp}', '_blank')" class="social-link-btn btn-whatsapp" style="cursor:pointer;"><i class="fa-brands fa-whatsapp"></i></a>`;
-            if(project.contacts.telegram) contactsHTML += `<a onclick="window.open('${project.contacts.telegram}', '_blank')" class="social-link-btn btn-telegram" style="cursor:pointer;"><i class="fa-brands fa-telegram"></i></a>`;
+            if(project.contacts && project.contacts.phone) contactsHTML += `<a href="tel:${project.contacts.phone}" class="social-link-btn btn-phone"><i class="fa-solid fa-phone"></i></a>`;
+            if(project.contacts && project.contacts.facebook) contactsHTML += `<a href="${project.contacts.facebook}" target="_blank" rel="noopener noreferrer" class="social-link-btn btn-facebook"><i class="fa-brands fa-facebook-f"></i></a>`;
+            if(project.contacts && project.contacts.instagram) contactsHTML += `<a href="${project.contacts.instagram}" target="_blank" rel="noopener noreferrer" class="social-link-btn btn-instagram"><i class="fa-brands fa-instagram"></i></a>`;
+            if(project.contacts && project.contacts.whatsapp) contactsHTML += `<a href="${project.contacts.whatsapp}" target="_blank" rel="noopener noreferrer" class="social-link-btn btn-whatsapp"><i class="fa-brands fa-whatsapp"></i></a>`;
+            if(project.contacts && project.contacts.telegram) contactsHTML += `<a href="${project.contacts.telegram}" target="_blank" rel="noopener noreferrer" class="social-link-btn btn-telegram"><i class="fa-brands fa-telegram"></i></a>`;
 
             return `
             <div class="project-card">
@@ -929,11 +689,23 @@
 
         const sentinel = document.getElementById('sentinel');
         const observer = new IntersectionObserver((entries) => {
-            if (entries[0].isIntersecting) { loadMoreProjects(); }
+            if (entries[0].isIntersecting && projectsDB.length > 0) { loadMoreProjects(); }
         }, { rootMargin: '100px' });
         observer.observe(sentinel);
 
-        processFilters();
+        fetch('./projects.json')
+            .then(response => {
+                if (!response.ok) throw new Error('فشل تحميل ملف البيانات');
+                return response.json();
+            })
+            .then(data => {
+                projectsDB = Array.isArray(data) ? data : [];
+                processFilters();
+            })
+            .catch(() => {
+                noResultsMsg.style.display = 'block';
+                noResultsMsg.innerHTML = `<i class="fa-regular fa-folder-open" style="font-size: 30px; color: var(--secondary-color); margin-bottom: 10px; display: block;"></i>تعذر تحميل بيانات الدليل حالياً.`;
+            });
 
     </script>
 </body>
