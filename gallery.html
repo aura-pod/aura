@@ -306,6 +306,9 @@
         // صفحة طلب الشراء
         const orderPageUrl = "order.html";
 
+        // صفحة الرجوع الرئيسية
+        const indexPageUrl = "index.html";
+
         document.getElementById('maxClipDisplay').innerText = MAX_CLIPBOARD_ITEMS;
         document.getElementById('maxAlertDisplay').innerText = MAX_CLIPBOARD_ITEMS;
 
@@ -317,6 +320,15 @@
             try { tg.expand(); } catch (e) {}
         }
 
+        const isTelegramMiniApp = Boolean(
+            tg &&
+            (
+                (typeof tg.initData === 'string' && tg.initData.length > 0) ||
+                (tg.initDataUnsafe && Object.keys(tg.initDataUnsafe).length > 0) ||
+                (tg.platform && tg.platform !== 'unknown')
+            )
+        );
+
         function triggerHaptic(type, style) {
             if (!tg || !tg.HapticFeedback) return;
             try {
@@ -324,6 +336,94 @@
                 else if (type === 'impact') tg.HapticFeedback.impactOccurred(style || 'light');
                 else if (type === 'notification') tg.HapticFeedback.notificationOccurred(style || 'error');
             } catch (e) {}
+        }
+
+        const imageModal = document.getElementById('imageModal');
+        const modalImg = document.getElementById('modalImg');
+        const customAlert = document.getElementById('customAlert');
+        const confirmAlert = document.getElementById('confirmAlert');
+
+        let isLeavingToIndex = false;
+
+        function closeAnyOpenModalFirst() {
+            if (imageModal && imageModal.classList.contains('active')) {
+                imageModal.classList.remove('active');
+                return true;
+            }
+            if (confirmAlert && confirmAlert.classList.contains('active')) {
+                confirmAlert.classList.remove('active');
+                return true;
+            }
+            if (customAlert && customAlert.classList.contains('active')) {
+                customAlert.classList.remove('active');
+                return true;
+            }
+            return false;
+        }
+
+        function navigateToIndex() {
+            if (isLeavingToIndex) return;
+            isLeavingToIndex = true;
+            try {
+                if (tg && tg.BackButton) tg.BackButton.hide();
+            } catch (e) {}
+            window.location.href = indexPageUrl;
+        }
+
+        function handleBackNavigation() {
+            if (closeAnyOpenModalFirst()) {
+                if (!isTelegramMiniApp && window.history && window.history.pushState) {
+                    try {
+                        window.history.pushState({ auraGalleryGuard: true }, '', window.location.href);
+                    } catch (e) {}
+                }
+                return;
+            }
+
+            // في الويب العادي و PWA: إذا كان هناك سجل داخلي من نفس الأصل (مثل index.html)، نرجع خطوة؛ وإلا نذهب مباشرة لـ index.html
+            if (!isTelegramMiniApp && document.referrer) {
+                try {
+                    const refUrl = new URL(document.referrer);
+                    if (refUrl.origin === window.location.origin && window.history.length > 1) {
+                        isLeavingToIndex = true;
+                        window.history.back();
+                        return;
+                    }
+                } catch (e) {}
+            }
+
+            navigateToIndex();
+        }
+
+        // ربط زر الرجوع المدمج في Telegram Mini App
+        if (tg && tg.BackButton) {
+            try {
+                tg.ready();
+                tg.BackButton.show();
+                tg.BackButton.onClick(handleBackNavigation);
+            } catch (e) {}
+
+            window.addEventListener('pagehide', () => {
+                try { tg.BackButton.hide(); } catch (e) {}
+            });
+        }
+
+        // ربط زر الرجوع في المتصفح العادي و PWA (أندرويد/سطح مكتب)
+        if (!isTelegramMiniApp && window.history && window.history.pushState) {
+            try {
+                window.history.pushState({ auraGalleryGuard: true }, '', window.location.href);
+            } catch (e) {}
+
+            window.addEventListener('popstate', () => {
+                if (isLeavingToIndex) return;
+                if (closeAnyOpenModalFirst()) {
+                    try {
+                        window.history.pushState({ auraGalleryGuard: true }, '', window.location.href);
+                    } catch (e) {}
+                    return;
+                }
+                navigateToIndex();
+            });
         }
 
         document.getElementById('goToOrderBtn').addEventListener('click', () => {
@@ -439,9 +539,6 @@
             return card;
         }
 
-        const imageModal = document.getElementById('imageModal');
-        const modalImg = document.getElementById('modalImg');
-        
         window.openImageModal = function(src) {
             modalImg.src = src;
             imageModal.classList.add('active');
@@ -654,7 +751,7 @@
                 clipboardState = 'minimized';
             } else if (action === 'close') {
                 if(clipboardItems.length > 0) {
-                    document.getElementById('confirmAlert').classList.add('active');
+                    confirmAlert.classList.add('active');
                 } else {
                     clipboardUI.classList.add('hidden');
                     setTimeout(() => { clipboardUI.style.display = 'none'; }, 200);
@@ -674,11 +771,11 @@
             miniClipboardBtn.classList.add('hidden');
             clipboardState = 'closed';
             
-            document.getElementById('confirmAlert').classList.remove('active');
+            confirmAlert.classList.remove('active');
         }
 
         window.cancelCloseClipboard = function() {
-            document.getElementById('confirmAlert').classList.remove('active');
+            confirmAlert.classList.remove('active');
         }
 
         window.copyToRealClipboard = function(code, btnElement) {
@@ -750,7 +847,6 @@
         window.addEventListener("mouseup", dragEnd);
         window.addEventListener("mousemove", drag);
 
-        const customAlert = document.getElementById('customAlert');
         window.showAlert = function() { customAlert.classList.add('active'); }
         window.closeAlert = function() { customAlert.classList.remove('active'); }
 
