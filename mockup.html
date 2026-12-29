@@ -30,7 +30,6 @@
             --radius-lg: 24px;
         }
 
-        /* منع تحديد النصوص وقائمة النقر المطول على كامل العناصر */
         * {
             box-sizing: border-box;
             -webkit-tap-highlight-color: transparent;
@@ -42,7 +41,6 @@
             -webkit-touch-callout: none;
         }
 
-        /* السماح بالكتابة والتحديد داخل حقل تعديل النص فقط */
         input[type="text"], textarea {
             user-select: text;
             -webkit-user-select: text;
@@ -61,16 +59,9 @@
             display: flex; flex-direction: column; height: 100dvh; overflow: hidden;
         }
 
-        /* نزول عنوان الصفحة بشكل انسيابي من الأعلى */
         @keyframes slideDownHeader {
-            0% {
-                transform: translateY(-100%);
-                opacity: 0;
-            }
-            100% {
-                transform: translateY(0);
-                opacity: 1;
-            }
+            0% { transform: translateY(-100%); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
         }
 
         .app-header {
@@ -100,7 +91,6 @@
 
         .main-wrapper { display: flex; flex-direction: column; flex: 1; overflow: hidden; }
 
-        /* ====== منطقة العرض التفاعلية ====== */
         .preview-section {
             flex: 0 0 47vh;
             min-height: 350px;
@@ -185,35 +175,34 @@
         }
 
         .aura-side-logo {
-    position: absolute;
-    left: 10px;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 44px;
-    height: auto;
-    object-fit: contain;
-    z-index: 50;
-    opacity: 0.85;
-    pointer-events: none;
-}
+            position: absolute;
+            left: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 44px;
+            height: auto;
+            object-fit: contain;
+            z-index: 50;
+            opacity: 0.85;
+            pointer-events: none;
+        }
 
-.aura-site-caption {
-    position: absolute;
-    bottom: 5px;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 50;
-    font-size: 11px;
-    font-weight: 800;
-    color: var(--text-muted);
-    opacity: 0.82;
-    pointer-events: none;
-    white-space: nowrap;
-}
+        .aura-site-caption {
+            position: absolute;
+            bottom: 5px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 50;
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--text-muted);
+            opacity: 0.82;
+            pointer-events: none;
+            white-space: nowrap;
+        }
 
         .aura-logo { width: 64px; height: auto; object-fit: contain; }
 
-        /* ====== مسرح الألبسة (العليقة + Flip + Swing) ====== */
         .hanger-stage {
             width: 100%;
             height: 100%;
@@ -234,14 +223,11 @@
             height: 36px;
             z-index: 40;
             pointer-events: none;
-            /* تدوير العليقة أفقياً بسلاسة */
             transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
             transform-origin: center center;
         }
 
-        .hanger-hook.flipped {
-            transform: translateX(-50%) scaleX(-1);
-        }
+        .hanger-hook.flipped { transform: translateX(-50%) scaleX(-1); }
 
         .garment-rotator {
             width: 90%;
@@ -266,7 +252,6 @@
         .swinging { animation: hangerSwing 1.1s ease-out; }
         .garment-rotator.flip-anim { transform: rotateY(180deg); opacity: 0.15; }
 
-        /* ====== مسرح 3D للإكسسوارات (Three.js) ====== */
         .three-stage {
             width: 100%;
             height: 100%;
@@ -277,7 +262,6 @@
         }
         .three-stage:active { cursor: grabbing; }
 
-        /* ====== الطبقات الأساسية ومنطقة الطباعة ====== */
         .capture-frame { width: 100%; height: 100%; position: relative; }
         .layer { position: absolute; width: 100%; height: 100%; pointer-events: none; top: 0; left: 0; }
         
@@ -316,7 +300,6 @@
         .text-design { font-weight: 800; white-space: nowrap; }
         .user-design.active { border: 2px dashed var(--accent); z-index: 25; }
 
-        /* ====== قسم التحكم ====== */
         .controls-section {
             flex: 1; background: var(--bg-body); padding: 14px 16px 24px;
             overflow-y: auto; display: flex; flex-direction: column; gap: 12px;
@@ -334,7 +317,7 @@
         .tab-btn { flex: 1; padding: 10px; border: none; background: transparent; font-weight: 800; border-radius: 10px; cursor: pointer; transition: 0.25s; color: var(--text-muted); font-size: 14px; }
         .tab-btn.active { background: var(--surface); color: var(--primary-dark); box-shadow: var(--shadow-sm); }
 
-        .options-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(85px, 1fr)); gap: 8px; }
+        .options-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; }
         .opt-btn {
             padding: 9px 6px; border: 1.5px solid var(--border); background: var(--surface);
             border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer; transition: 0.2s; color: var(--text-dark);
@@ -418,7 +401,6 @@
             background: #eff6ff;
             color: var(--accent);
         }
-
     </style>
 </head>
 <body>
@@ -429,7 +411,6 @@
     </div>
 
     <div class="main-wrapper">
-        <!-- منطقة المعاينة التفاعلية -->
         <div class="preview-section" id="interactive-area">
             <div class="preview-card-container" id="export-target">
                 <div id="watermark-size" class="watermark-label"></div>
@@ -437,11 +418,9 @@
 
                 <div class="aura-copyright">
                     <img src="aura-logo-watermark-mockup-1.png" class="aura-logo aura-side-logo" alt="AURA" onerror="this.style.display='none'">
-                <div class="aura-site-caption">aura-pod.com</div>
-
+                    <div class="aura-site-caption">aura-pod.com</div>
                 </div>
 
-                <!-- 1. مسرح الألبسة / التوت باغ / الطاقية (عليقة + Flip + Swing) -->
                 <div class="hanger-stage" id="hanger-stage">
                     <svg class="hanger-hook" id="hanger-hook" viewBox="0 0 60 60" fill="none">
                         <path d="M30 5 C21 5 18 13 24 19 C28 23 30 26 30 33" stroke="#64748b" stroke-width="3.5" stroke-linecap="round"/>
@@ -460,22 +439,17 @@
                     </div>
                 </div>
 
-                <!-- 2. مسرح 3D للإكسسوارات (Three.js) -->
                 <div class="three-stage" id="three-stage"></div>
 
-                <!-- زر تدوير سريع عائم -->
                 <button class="stage-quick-btn" id="quick-rotate-btn" onclick="quickNextView()">
                     <span>تدوير</span> 🔄
                 </button>
-              <!-- زر تدوير تلقائي للماغ والتامبلر 3D -->
-<button class="stage-quick-btn" id="auto-rotate-3d-btn" onclick="toggleAutoRotate3D()" style="display:none;">
-    <span>تدوير تلقائي</span> 🔄
-</button>
-
+                <button class="stage-quick-btn" id="auto-rotate-3d-btn" onclick="toggleAutoRotate3D()" style="display:none;">
+                    <span>تدوير تلقائي</span> 🔄
+                </button>
             </div>
         </div>
 
-        <!-- لوحة التحكم -->
         <div class="controls-section">
             <div class="tabs" id="category-tabs"></div>
 
@@ -508,7 +482,6 @@
                 </div>
 
                 <div class="layers-3d-bar" id="layers-3d-bar"></div>
-                <!-- لوحة التحكم بالتصميم المحدد (تبقى مفتوحة وفعالة للألبسة والإكسسوارات 3D) -->
                 <div class="active-panel" id="active-panel">
                     <div style="display:flex; justify-content:space-between; align-items:center;">
                         <span id="active-panel-title" style="font-weight:800; font-size:13px;">تعديل الحجم والموقع</span>
@@ -563,18 +536,21 @@
     </div>
 
     <script>
-        // منع النقر اليميني وقائمة السياق في كامل الصفحة (باستثناء حقل النص)
-        document.addEventListener('contextmenu', function (e) {
-            if (e.target.tagName !== 'INPUT' && e.target.tagName !== 'TEXTAREA') {
-                e.preventDefault();
-            }
-        });
+        // ============================================================
+        // ⚙️ إعدادات شفافية وضبابية المنتجات الزجاجية (فروست)
+        // ============================================================
+        const FROSTED_SETTINGS = {
+            canOpacity: 0.70,
+            masonOpacity: 0.72,
+            glassRoughness: 0.45,
+            canBaseColor: 0xf1f5f9
+        };
 
-        // منع سحب الصور بالماوس خارج الصفحة
+        document.addEventListener('contextmenu', function (e) {
+            if (e.target.tagName !== 'INPUT' && e.target.tagName !== 'TEXTAREA') e.preventDefault();
+        });
         document.addEventListener('dragstart', function (e) {
-            if (e.target.tagName === 'IMG' || e.target.tagName === 'A' || e.target.tagName === 'BUTTON') {
-                e.preventDefault();
-            }
+            if (e.target.tagName === 'IMG' || e.target.tagName === 'A' || e.target.tagName === 'BUTTON') e.preventDefault();
         });
 
         if (window.Telegram && window.Telegram.WebApp) {
@@ -587,12 +563,26 @@
         const colorPacks = {
             standard: ['#ffffff', '#000000', '#64748b', '#ef4444', '#2563eb', '#22c55e', '#eab308', '#6366f1'],
             white: ['#ffffff'],
-            tote: ['#ffffff', '#f5f5dc', '#000000']
+            tote: ['#ffffff', '#f5f5dc', '#000000'],
+            frostedColors: ['#f8fafc', '#f472b6', '#c084fc', '#fde047', '#4ade80', '#38bdf8', '#2563eb'],
+            // ألوان الماغ السيراميك (الداخل والمسكة ملونة، والخارج أبيض)
+            mugAccentColors: [
+                '#6b1d2f', // خمري
+                '#f3b6c6', // وردي فاتح
+                '#f97316', // برتقالي
+                '#a3e635', // أخضر ليموني
+                '#065f46', // أخضر غامق
+                '#dc2626', // أحمر
+                '#0284c7', // أزرق سماوي
+                '#facc15', // أصفر
+                '#18181b', // أسود
+                '#1e3a8a'  // كحلي
+            ]
         };
 
         const viewNames = { front: 'صدر', back: 'ظهر', sleeve: 'كم', full: 'لف كامل 360°', front_p: 'أمام', back_p: 'خلف' };
         const a3a4Group = ['tshirt', 'hoodie', 'tote'];
-        const threeProducts = ['mug', 'tumbler_c'];
+        const threeProducts = ['mug', 'color_mug', 'tumbler_c', 'frosted_can', 'frosted_mason', 'sport_bottle', 'cork_mug'];
 
         const appData = {
             clothing: {
@@ -603,7 +593,7 @@
                         showProduct: true, name: 'تيشرت', colors: colorPacks.standard, hasHanger: true,
                         views: {
                             front: { img: 'https://static.vecteezy.com/system/resources/previews/021/103/681/non_2x/white-t-shirt-mockup-free-png.png', w: 34, h: 48, t: 22, l: 33 },
-                            back:  { img: 'https://static.vecteezy.com/system/resources/thumbnails/056/168/511/small/white-short-sleeve-tshirt-back-view-mockup-png.png', w: 34, h: 48, t: 20, l: 33 },
+                            back:  { img: 'https://static.vecteezy.com/system/resources/thumbnails/046/813/474/small/a-white-t-shirt-on-a-transparent-background-png.png', w: 34, h: 48, t: 20, l: 33 },
                             sleeve:{ img: 'https://via.placeholder.com/400?text=Sleeve', w: 18, h: 22, t: 36, l: 41 }
                         }
                     },
@@ -638,9 +628,29 @@
                         showProduct: true, name: 'ماغ 11oz', colors: colorPacks.white, hasHanger: false,
                         views: { full: { img: '', w: 68, h: 46, t: 28, l: 16 } }
                     },
+                    color_mug: {
+                        showProduct: true, name: 'ماغ ملون داخلي', colors: colorPacks.mugAccentColors, hasHanger: false,
+                        views: { full: { img: '', w: 68, h: 46, t: 28, l: 16 } }
+                    },
+                    cork_mug: {
+                        showProduct: true, name: 'ماغ قاعدة فلين', colors: colorPacks.white, hasHanger: false,
+                        views: { full: { img: '', w: 68, h: 42, t: 24, l: 16 } }
+                    },
                     tumbler_c: {
                         showProduct: true, name: 'تامبلر Skinny', colors: colorPacks.white, hasHanger: false,
                         views: { full: { img: '', w: 58, h: 72, t: 14, l: 21 } }
+                    },
+                    sport_bottle: {
+                        showProduct: true, name: 'مطرة رياضية', colors: colorPacks.white, hasHanger: false,
+                        views: { full: { img: '', w: 56, h: 68, t: 18, l: 22 } }
+                    },
+                    frosted_can: {
+                        showProduct: true, name: 'فروست غطاء خشب', colors: colorPacks.white, hasHanger: false,
+                        views: { full: { img: '', w: 60, h: 66, t: 18, l: 20 } }
+                    },
+                    frosted_mason: {
+                        showProduct: true, name: 'فروست ميسون ملون', colors: colorPacks.frostedColors, hasHanger: false,
+                        views: { full: { img: '', w: 60, h: 62, t: 20, l: 20 } }
                     },
                     tote: {
                         showProduct: true, name: 'توت باغ', colors: colorPacks.tote, hasHanger: true,
@@ -654,6 +664,7 @@
         };
 
         let curCat = null, curProd = null, curView = 'front', activeEl = null, active3DKey = null;
+        let cur3DColor = '#ffffff';
         const designs3D = {};
 
         const mask = document.getElementById('product-mask');
@@ -666,7 +677,6 @@
         const threeStage = document.getElementById('three-stage');
         const quickRotateBtn = document.getElementById('quick-rotate-btn');
 
-        // ====== Three.js للماغ والتامبلر ======
         let scene, camera, renderer, controls, cupGroup, cupTexCanvas, cupTexCtx, cupTexture;
         let threeInitialized = false;
 
@@ -700,9 +710,9 @@
             controls.dampingFactor = 0.07;
             controls.enablePan = false;
             controls.minDistance = 3.0;
-            controls.maxDistance = 10.5;
+            controls.maxDistance = 11.0;
             controls.autoRotate = false;
-            controls.autoRotateSpeed = 2.5; // سرعة الدوران (فيك تزيدها أو تنقصها)
+            controls.autoRotateSpeed = 2.5;
 
             cupGroup = new THREE.Group();
             scene.add(cupGroup);
@@ -731,39 +741,232 @@
                 color: 0xffffff, roughness: 0.18, metalness: 0.02, clearcoat: 0.75, clearcoatRoughness: 0.12
             });
 
+            const accentCeramic = new THREE.MeshPhysicalMaterial({
+                color: new THREE.Color(cur3DColor), roughness: 0.18, metalness: 0.02, clearcoat: 0.78, clearcoatRoughness: 0.12
+            });
+
             const printMat = new THREE.MeshPhysicalMaterial({
                 map: cupTexture, roughness: 0.18, metalness: 0.03, clearcoat: 0.72, clearcoatRoughness: 0.12
             });
 
-            const stainlessSteel = new THREE.MeshStandardMaterial({
-                color: 0xd1d5db,
-                metalness: 0.4,
-                roughness: 0.7
+            const frostedCanMat = new THREE.MeshPhysicalMaterial({
+                map: cupTexture,
+                roughness: FROSTED_SETTINGS.glassRoughness,
+                metalness: 0.02,
+                clearcoat: 0.25,
+                transparent: true,
+                opacity: FROSTED_SETTINGS.canOpacity,
+                side: THREE.DoubleSide,
+                depthWrite: false
             });
 
-            if (curProd === 'mug') {
+            const frostedMasonMat = new THREE.MeshPhysicalMaterial({
+                map: cupTexture,
+                roughness: FROSTED_SETTINGS.glassRoughness,
+                metalness: 0.02,
+                clearcoat: 0.25,
+                transparent: true,
+                opacity: FROSTED_SETTINGS.masonOpacity,
+                side: THREE.DoubleSide,
+                depthWrite: false
+            });
+
+            const stainlessSteel = new THREE.MeshStandardMaterial({
+                color: 0xd1d5db, metalness: 0.65, roughness: 0.35
+            });
+
+            const bambooWood = new THREE.MeshStandardMaterial({
+                color: 0xc99c62, roughness: 0.72, metalness: 0.02
+            });
+
+            const corkBaseMat = new THREE.MeshStandardMaterial({
+                color: 0xb4622a, roughness: 0.95, metalness: 0.0
+            });
+
+            const blackPlastic = new THREE.MeshStandardMaterial({
+                color: 0x18181b, roughness: 0.38, metalness: 0.15
+            });
+
+            if (curProd === 'mug' || curProd === 'color_mug') {
+                const isColorMug = curProd === 'color_mug';
+                const trimMat = isColorMug ? accentCeramic : whiteCeramic;
+
                 const handleCurve = new THREE.CatmullRomCurve3([
                     new THREE.Vector3(1.06, 0.72, 0), new THREE.Vector3(1.62, 0.75, 0),
                     new THREE.Vector3(1.78, 0.0, 0), new THREE.Vector3(1.62, -0.75, 0),
                     new THREE.Vector3(1.06, -0.72, 0)
                 ]);
-                cupGroup.add(new THREE.Mesh(new THREE.TubeGeometry(handleCurve, 36, 0.13, 16, false), whiteCeramic));
-
+                cupGroup.add(new THREE.Mesh(new THREE.TubeGeometry(handleCurve, 36, 0.13, 16, false), trimMat));
                 cupGroup.add(new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.1, 2.32, 64, 1, true), whiteCeramic));
+
+                // نفس منطقة الطباعة للمنتج الأساسي: بالمنتصف وبعيدة عن المسكة
                 const wrapGeo = new THREE.CylinderGeometry(1.106, 1.106, 2.26, 64, 1, true, Math.PI * 0.12, Math.PI * 1.76);
                 wrapGeo.rotateY(Math.PI * 0.5);
                 cupGroup.add(new THREE.Mesh(wrapGeo, printMat));
 
-                const inner = new THREE.Mesh(new THREE.CylinderGeometry(1.0, 1.0, 2.22, 48, 1, true), new THREE.MeshStandardMaterial({ color: 0xf8fafc, side: THREE.BackSide, roughness: 0.25 }));
+                const inner = new THREE.Mesh(
+                    new THREE.CylinderGeometry(1.0, 1.0, 2.22, 48, 1, true),
+                    new THREE.MeshStandardMaterial({
+                        color: isColorMug ? new THREE.Color(cur3DColor) : 0xf8fafc,
+                        side: THREE.BackSide,
+                        roughness: 0.25
+                    })
+                );
                 inner.position.y = 0.05; cupGroup.add(inner);
 
-                const rim = new THREE.Mesh(new THREE.TorusGeometry(1.05, 0.055, 16, 48), whiteCeramic);
+                const rim = new THREE.Mesh(new THREE.TorusGeometry(1.05, 0.055, 16, 48), trimMat);
                 rim.rotation.x = Math.PI / 2; rim.position.y = 1.16; cupGroup.add(rim);
 
                 const bot = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.02, 0.12, 48), whiteCeramic);
                 bot.position.y = -1.16; cupGroup.add(bot);
 
+              // قاع الماغ الداخلي فقط (ملون للماغ الملون، أبيض للعادي)
+               const innerBot = new THREE.Mesh(
+               new THREE.CircleGeometry(1.0, 48),
+               new THREE.MeshStandardMaterial({
+               color: isColorMug ? new THREE.Color(cur3DColor) : 0xf8fafc,
+               roughness: 0.25
+              })
+           );
+             innerBot.rotation.x = -Math.PI / 2;
+             innerBot.position.y = -1.06;
+             cupGroup.add(innerBot);
+
+              
                 camera.position.set(0, 0.9, 6.2);
+
+            } else if (curProd === 'cork_mug') {
+                const handleCurve = new THREE.CatmullRomCurve3([
+                    new THREE.Vector3(1.04, 0.72, 0), new THREE.Vector3(1.60, 0.75, 0),
+                    new THREE.Vector3(1.76, 0.05, 0), new THREE.Vector3(1.60, -0.55, 0),
+                    new THREE.Vector3(1.04, -0.50, 0)
+                ]);
+                cupGroup.add(new THREE.Mesh(new THREE.TubeGeometry(handleCurve, 36, 0.13, 16, false), whiteCeramic));
+
+                const upperBody = new THREE.Mesh(new THREE.CylinderGeometry(1.08, 1.08, 1.85, 64, 1, true), whiteCeramic);
+                upperBody.position.y = 0.24;
+                cupGroup.add(upperBody);
+
+                const wrapGeo = new THREE.CylinderGeometry(1.086, 1.086, 1.78, 64, 1, true, Math.PI * 0.12, Math.PI * 1.76);
+                wrapGeo.rotateY(Math.PI * 0.5);
+                const wrapMesh = new THREE.Mesh(wrapGeo, printMat);
+                wrapMesh.position.y = 0.24;
+                cupGroup.add(wrapMesh);
+
+                const corkBase = new THREE.Mesh(new THREE.CylinderGeometry(1.08, 0.96, 0.55, 64), corkBaseMat);
+                corkBase.position.y = -0.96;
+                cupGroup.add(corkBase);
+
+                const inner = new THREE.Mesh(new THREE.CylinderGeometry(0.99, 0.99, 1.9, 48, 1, true), new THREE.MeshStandardMaterial({ color: 0xf8fafc, side: THREE.BackSide, roughness: 0.25 }));
+                inner.position.y = 0.22; cupGroup.add(inner);
+
+                const rim = new THREE.Mesh(new THREE.TorusGeometry(1.035, 0.05, 16, 48), whiteCeramic);
+                rim.rotation.x = Math.PI / 2; rim.position.y = 1.16; cupGroup.add(rim);
+
+                camera.position.set(0, 0.9, 6.2);
+
+            } else if (curProd === 'frosted_can') {
+                const glassPartMat = new THREE.MeshPhysicalMaterial({
+                    color: FROSTED_SETTINGS.canBaseColor,
+                    transparent: true,
+                    opacity: FROSTED_SETTINGS.canOpacity,
+                    roughness: FROSTED_SETTINGS.glassRoughness
+                });
+
+                const bodyGeo = new THREE.CylinderGeometry(0.92, 0.92, 2.55, 64, 1, true);
+                bodyGeo.rotateY(-Math.PI / 2);
+                cupGroup.add(new THREE.Mesh(bodyGeo, frostedCanMat));
+
+                const topCurve = new THREE.Mesh(new THREE.CylinderGeometry(0.84, 0.92, 0.18, 64), glassPartMat);
+                topCurve.position.y = 1.36; cupGroup.add(topCurve);
+
+                const botCurve = new THREE.Mesh(new THREE.CylinderGeometry(0.92, 0.78, 0.18, 64), glassPartMat);
+                botCurve.position.y = -1.36; cupGroup.add(botCurve);
+
+                const lid = new THREE.Mesh(new THREE.CylinderGeometry(0.88, 0.86, 0.22, 64), bambooWood);
+                lid.position.y = 1.50; cupGroup.add(lid);
+
+                const siliconeHole = new THREE.Mesh(new THREE.TorusGeometry(0.11, 0.025, 12, 24), new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.6 }));
+                siliconeHole.rotation.x = Math.PI / 2; siliconeHole.position.y = 1.61; cupGroup.add(siliconeHole);
+
+                const straw = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.65, 16), new THREE.MeshPhysicalMaterial({ color: 0xffffff, transparent: true, opacity: 0.55, roughness: 0.1 }));
+                straw.position.set(0, 1.85, 0); cupGroup.add(straw);
+
+                camera.position.set(0, 0.95, 6.6);
+
+            } else if (curProd === 'frosted_mason') {
+                const jarGlass = new THREE.MeshPhysicalMaterial({
+                    color: new THREE.Color(cur3DColor),
+                    roughness: FROSTED_SETTINGS.glassRoughness,
+                    transparent: true,
+                    opacity: FROSTED_SETTINGS.masonOpacity
+                });
+
+                const handleGlass = new THREE.MeshPhysicalMaterial({
+                    color: 0xf8fafc,
+                    transparent: true,
+                    opacity: Math.max(0.45, FROSTED_SETTINGS.masonOpacity - 0.1),
+                    roughness: FROSTED_SETTINGS.glassRoughness
+                });
+
+                const handleCurve = new THREE.CatmullRomCurve3([
+                    new THREE.Vector3(0.90, 0.55, 0), new THREE.Vector3(1.42, 0.55, 0),
+                    new THREE.Vector3(1.46, 0.0, 0), new THREE.Vector3(1.42, -0.55, 0),
+                    new THREE.Vector3(0.90, -0.55, 0)
+                ]);
+                cupGroup.add(new THREE.Mesh(new THREE.TubeGeometry(handleCurve, 32, 0.12, 14, false), handleGlass));
+
+                const innerBody = new THREE.Mesh(new THREE.CylinderGeometry(0.916, 0.916, 2.15, 64, 1, true), handleGlass);
+                cupGroup.add(innerBody);
+
+                const wrapGeo = new THREE.CylinderGeometry(0.924, 0.924, 2.10, 64, 1, true, Math.PI * 0.12, Math.PI * 1.76);
+                wrapGeo.rotateY(Math.PI * 0.5);
+                cupGroup.add(new THREE.Mesh(wrapGeo, frostedMasonMat));
+
+                const shoulder = new THREE.Mesh(new THREE.CylinderGeometry(0.76, 0.92, 0.25, 64), handleGlass);
+                shoulder.position.y = 1.20; cupGroup.add(shoulder);
+
+                const bot = new THREE.Mesh(new THREE.CylinderGeometry(0.92, 0.82, 0.22, 64), jarGlass);
+                bot.position.y = -1.18; cupGroup.add(bot);
+
+                const metalLid = new THREE.Mesh(new THREE.CylinderGeometry(0.80, 0.80, 0.28, 48), stainlessSteel);
+                metalLid.position.y = 1.44; cupGroup.add(metalLid);
+
+                const lidRidge = new THREE.Mesh(new THREE.TorusGeometry(0.79, 0.03, 12, 48), stainlessSteel);
+                lidRidge.rotation.x = Math.PI / 2; lidRidge.position.y = 1.38; cupGroup.add(lidRidge);
+
+                const strawMat = new THREE.MeshStandardMaterial({ color: new THREE.Color(cur3DColor === '#f8fafc' ? '#3b82f6' : cur3DColor), roughness: 0.35 });
+                const straw = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.95, 16), strawMat);
+                straw.rotation.z = -0.08;
+                straw.position.set(0.05, 1.98, 0); cupGroup.add(straw);
+
+                camera.position.set(0, 1.0, 6.6);
+
+            } else if (curProd === 'sport_bottle') {
+                const bodyGeo = new THREE.CylinderGeometry(0.84, 0.84, 2.55, 64, 1, true);
+                bodyGeo.rotateY(-Math.PI / 2);
+                cupGroup.add(new THREE.Mesh(bodyGeo, printMat));
+
+                const shoulder = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.84, 0.45, 64), whiteCeramic);
+                shoulder.position.y = 1.50; cupGroup.add(shoulder);
+
+                const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.36, 0.25, 48), whiteCeramic);
+                neck.position.y = 1.78; cupGroup.add(neck);
+
+                const bot = new THREE.Mesh(new THREE.CylinderGeometry(0.84, 0.78, 0.14, 48), whiteCeramic);
+                bot.position.y = -1.34; cupGroup.add(bot);
+
+                const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.40, 0.38, 48), blackPlastic);
+                cap.position.y = 2.02; cupGroup.add(cap);
+
+                const loop = new THREE.Mesh(new THREE.TorusGeometry(0.18, 0.05, 12, 28), blackPlastic);
+                loop.position.set(0, 2.34, 0); cupGroup.add(loop);
+
+                const clip = new THREE.Mesh(new THREE.TorusGeometry(0.14, 0.025, 10, 24), stainlessSteel);
+                clip.position.set(0.28, 2.28, 0); clip.rotation.z = 0.6; cupGroup.add(clip);
+
+                camera.position.set(0, 1.35, 7.6);
+
             } else {
                 const bodyGeo = new THREE.CylinderGeometry(0.76, 0.76, 3.65, 64, 1, true);
                 bodyGeo.rotateY(-Math.PI / 2);
@@ -777,12 +980,22 @@
                 const steelRim = new THREE.Mesh(new THREE.TorusGeometry(0.74, 0.025, 14, 48), stainlessSteel);
                 steelRim.rotation.x = Math.PI / 2; steelRim.position.y = 1.82; cupGroup.add(steelRim);
 
-                const bot = new THREE.Mesh(new THREE.CylinderGeometry(0.76, 0.73, 0.12, 48), stainlessSteel);
+                const bot = new THREE.Mesh(new THREE.CylinderGeometry(0.76, 0.73, 0.12, 48), whiteCeramic);
                 bot.position.y = -1.85; cupGroup.add(bot);
 
-                const lidMat = new THREE.MeshPhysicalMaterial({ color: 0xffffff, transparent: true, opacity: 0.0, roughness: 0.1, clearcoat: 1 });
-                const lid = new THREE.Mesh(new THREE.CylinderGeometry(0.77, 0.75, 0.22, 48), lidMat);
-                lid.position.y = 1.94; cupGroup.add(lid);
+                const innerBotSteel = new THREE.Mesh(
+                new THREE.CircleGeometry(0.72, 48),
+                new THREE.MeshStandardMaterial({
+                color: 0xd1d5db,
+                metalness: 0.9,
+                roughness: 0.35
+            })
+          );
+                innerBotSteel.rotation.x = -Math.PI / 2;
+                innerBotSteel.position.y = -1.73;
+                cupGroup.add(innerBotSteel);
+
+              
                 const straw = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.6, 16), stainlessSteel);
                 straw.position.set(0, 2.0, 0); cupGroup.add(straw);
 
@@ -801,8 +1014,27 @@
         function redrawCupTexture() {
             if (!cupTexCtx) return;
             const c = cupTexCanvas, ctx = cupTexCtx;
-            ctx.fillStyle = '#ffffff';
-            ctx.fillRect(0, 0, c.width, c.height);
+
+            if (curProd === 'frosted_mason') {
+                const grad = ctx.createLinearGradient(0, 0, 0, c.height);
+                grad.addColorStop(0.0, 'rgba(248, 250, 252, 0.78)');
+                grad.addColorStop(0.35, 'rgba(241, 245, 249, 0.80)');
+                grad.addColorStop(0.72, cur3DColor);
+                grad.addColorStop(1.0, cur3DColor);
+                ctx.clearRect(0, 0, c.width, c.height);
+                ctx.fillStyle = grad;
+                ctx.fillRect(0, 0, c.width, c.height);
+            } else if (curProd === 'frosted_can') {
+                const grad = ctx.createLinearGradient(0, 0, 0, c.height);
+                grad.addColorStop(0, 'rgba(248, 250, 252, 0.85)');
+                grad.addColorStop(1, 'rgba(241, 245, 249, 0.88)');
+                ctx.clearRect(0, 0, c.width, c.height);
+                ctx.fillStyle = grad;
+                ctx.fillRect(0, 0, c.width, c.height);
+            } else {
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, 0, c.width, c.height);
+            }
 
             if (zone.classList.contains('show-grid')) {
                 ctx.save();
@@ -840,7 +1072,6 @@
             update3DSlotsAndWarning();
         }
 
-        // ====== تهيئة التطبيق ======
         function initApp() {
             const tabs = document.getElementById('category-tabs');
             tabs.innerHTML = '';
@@ -885,6 +1116,7 @@
 
             const p = appData[curCat].items[curProd];
             const is3D = threeProducts.includes(curProd);
+            cur3DColor = p.colors[0] || '#ffffff';
 
             hangerHook.style.display = p.hasHanger ? 'block' : 'none';
             hangerHook.classList.remove('flipped');
@@ -940,6 +1172,10 @@
                     document.querySelectorAll('.color-dot').forEach(x => x.classList.remove('active'));
                     d.classList.add('active');
                     mask.style.backgroundColor = col;
+                    cur3DColor = col;
+                    if (curProd === 'frosted_mason' || curProd === 'color_mug') {
+                        buildCup3D();
+                    }
                 };
                 c.appendChild(d);
             });
@@ -955,7 +1191,6 @@
             if (!threeProducts.includes(curProd)) deselect();
 
             if (animate && !threeProducts.includes(curProd)) {
-                // تدوير العليقة أفقياً لتعكس اتجاهها مع حركة دوران القطعة
                 hangerHook.classList.toggle('flipped');
                 rotator.classList.add('flip-anim');
                 setTimeout(() => { refreshStage(); rotator.classList.remove('flip-anim'); triggerSwing(); }, 260);
@@ -995,13 +1230,12 @@
             updateLabelLogic();
         }
 
-        // ====== إضافة وتعديل 5 صور و 5 نصوص (ألبسة + 3D) ======
         function handleAdd(e, type, slot) {
             const key = `${type}-${slot}`;
             if (threeProducts.includes(curProd)) {
                 if (type === 'img') {
                     if (!e || !e.target || !e.target.files || !e.target.files[0]) {
-                        if (getCupDesigns()[key]) { select3DKey(key); }
+                        if (getCupDesigns()[key]) select3DKey(key);
                         return;
                     }
                     const f = e.target.files[0];
@@ -1310,19 +1544,19 @@
             r.readAsDataURL(f);
             e.target.value = '';
         }
-  
-function toggleAutoRotate3D() {
-    if (!controls) return;
-    controls.autoRotate = !controls.autoRotate;
-    const btn = document.getElementById('auto-rotate-3d-btn');
-    if (controls.autoRotate) {
-        btn.innerHTML = '<span>إيقاف التدوير</span> ⏸️';
-        btn.style.background = 'var(--danger)';
-    } else {
-        btn.innerHTML = '<span>تدوير تلقائي</span> 🔄';
-        btn.style.background = 'var(--text-dark)';
-    }
-}
+
+        function toggleAutoRotate3D() {
+            if (!controls) return;
+            controls.autoRotate = !controls.autoRotate;
+            const btn = document.getElementById('auto-rotate-3d-btn');
+            if (controls.autoRotate) {
+                btn.innerHTML = '<span>إيقاف التدوير</span> ⏸️';
+                btn.style.background = 'var(--danger)';
+            } else {
+                btn.innerHTML = '<span>تدوير تلقائي</span> 🔄';
+                btn.style.background = 'var(--text-dark)';
+            }
+        }
 
         document.addEventListener('click', (e) => {
             if (!threeProducts.includes(curProd)) return;
