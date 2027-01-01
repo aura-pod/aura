@@ -537,6 +537,124 @@
             100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 107, 1, 0); }
         }
 
+        /* ==========================================
+           قسم قنوات التواصل الاجتماعي (Floating)
+           ========================================== */
+        .aura-social-section {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+            margin-top: 24px;
+            padding: 18px 16px 20px;
+            background: var(--white);
+            border-radius: 24px;
+            border: 1.5px solid rgba(5, 209, 206, 0.25);
+            box-shadow: 0 12px 28px rgba(5, 209, 206, 0.12), 0 4px 12px rgba(0, 0, 0, 0.04);
+            animation: auraSocialFloat 4.2s ease-in-out infinite;
+            will-change: transform;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        @keyframes auraSocialFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+
+        .aura-social-title {
+            margin: 0;
+            font-size: 17px;
+            font-weight: 900;
+            color: var(--orange-color);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .aura-social-title::before {
+            content: '';
+            width: 0px;
+            height: 0px;
+            border-radius: 50%;
+            background: var(--orange-color);
+            box-shadow: 0 0 0 0px rgba(255, 107, 1, 0.2);
+        }
+
+        .aura-social-grid {
+            width: 100%;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 14px;
+        }
+
+        .aura-social-btn {
+            flex: 1 1 calc(50% - 7px);
+            min-width: 135px;
+            min-height: 92px;
+            padding: 14px 12px;
+            border-radius: 20px;
+            text-decoration: none;
+            color: var(--white);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            position: relative;
+            overflow: hidden;
+            outline: none;
+            user-select: none;
+            -webkit-touch-callout: none;
+            -webkit-tap-highlight-color: transparent;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+            transition: transform 0.22s cubic-bezier(0.2, 0, 0.2, 1), box-shadow 0.22s ease, filter 0.22s ease;
+        }
+
+        .aura-social-btn i {
+            font-size: 32px;
+            line-height: 1;
+            filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.18));
+            transition: transform 0.25s ease;
+        }
+
+        .aura-social-btn span {
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 0.2px;
+        }
+
+        .aura-social-btn.whatsapp {
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+            border: 1.5px solid rgba(255, 255, 255, 0.55);
+        }
+
+        .aura-social-btn.telegram {
+            background: linear-gradient(135deg, #2AABEE 0%, #229ED9 100%);
+            border: 1.5px solid rgba(255, 255, 255, 0.55);
+        }
+
+        .aura-social-btn.custom-channel {
+            background: linear-gradient(135deg, #4a4a4a 0%, #2b2b2b 100%);
+            border: 1.5px solid rgba(5, 209, 206, 0.45);
+        }
+
+        .aura-social-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 24px rgba(5, 209, 206, 0.24);
+            filter: brightness(1.04);
+        }
+
+        .aura-social-btn:hover i {
+            transform: scale(1.12);
+        }
+
+        .aura-social-btn:active {
+            transform: scale(0.93);
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.16);
+            filter: brightness(0.95);
+        }
+
         body::-webkit-scrollbar { display: none; }
         body {
             -ms-overflow-style: none;  
@@ -591,7 +709,7 @@
             </div>
             <div class="button-content" style="display: flex; flex-direction: column; align-items: flex-start; text-align: right;">
                 <span style="font-weight: 600; font-size: 17px;">دليل أورا</span>
-                <small style="display: block; font-size: 11px; color: #FF6B01; margin-top: 2px;">حول أورا • كيفية الطلب • سياسات • استفسارات</small>
+                <small style="display: block; font-size: 11px; color: #FF6B01; margin-top: 2px;">حول أورا • سياسات وإرشادات • أسئلة وتواصل</small>
             </div>
         </div>
 
@@ -738,6 +856,11 @@
 
     </div>
 
+    <section id="aura-social-section" class="aura-social-section" aria-label="قنوات التواصل الاجتماعي">
+        <h2 id="aura-social-title" class="aura-social-title">انضموا لقنواتنا</h2>
+        <div id="aura-social-grid" class="aura-social-grid"></div>
+    </section>
+
     <footer class="animate__animated animate__fadeIn">
         بتمنالك يوم مليء بالخير والسعادة والنجاح ❤️
         <br>AURA 2026
@@ -781,6 +904,42 @@
     const showAiBtn = true;           
     const showDirectoryBtn = true;    
     const showNotificationsBtn = true; // 💡 إظهار أو إخفاء زر إشعارات أورا العائم
+
+    // ==========================================
+    // إعدادات قسم قنوات التواصل الاجتماعي
+    // ==========================================
+    const auraSocialConfig = {
+        enabled: true, // إظهار أو إخفاء القسم ككل (true / false)
+        title: "انضم وخليك قريب من أورا 😊",
+        openInTelegramExternal: true, // true لفتح الروابط خارج ميني آب تيليغرام عند الإمكان
+        channels: [
+            {
+                id: "whatsapp-channel",
+                label: "قناة واتساب",
+                icon: "fab fa-whatsapp",
+                theme: "whatsapp", // whatsapp | telegram | custom-channel
+                url: "https://whatsapp.com/channel/0029VbDq80EHbFVFnuxvk03P",
+                visible: true
+            },
+            {
+                id: "telegram-channel",
+                label: "قناة تيليغرام",
+                icon: "fab fa-telegram",
+                theme: "telegram",
+                url: "https://t.me/+iuveGnD0cjVlMzM0",
+                visible: true
+            }
+            // مثال لإضافة قناة إضافية لاحقاً:
+            // ,{
+            //     id: "youtube-channel",
+            //     label: "قناتنا على يوتيوب",
+            //     icon: "fab fa-youtube",
+            //     theme: "custom-channel",
+            //     url: "https://youtube.com/@your_channel",
+            //     visible: false
+            // }
+        ]
+    };
 
     // ==========================================
     // دالة إعداد نص الشريط المتحرك بناءً على الوقت والخيارات واسم المستخدم
@@ -834,6 +993,72 @@
     }
 
     // ==========================================
+    // دوال قسم قنوات التواصل الاجتماعي
+    // ==========================================
+    function openSocialChannel(event, url) {
+        event.preventDefault();
+        if (!url || url.includes("PUT_YOUR_")) return;
+
+        if (
+            auraSocialConfig.openInTelegramExternal &&
+            window.Telegram &&
+            window.Telegram.WebApp &&
+            typeof window.Telegram.WebApp.openLink === "function"
+        ) {
+            window.Telegram.WebApp.openLink(url);
+        } else {
+            window.open(url, "_blank", "noopener,noreferrer");
+        }
+    }
+
+    function renderAuraSocialChannels() {
+        const section = document.getElementById("aura-social-section");
+        const titleEl = document.getElementById("aura-social-title");
+        const gridEl = document.getElementById("aura-social-grid");
+        if (!section || !titleEl || !gridEl) return;
+
+        if (!auraSocialConfig.enabled) {
+            section.style.display = "none";
+            return;
+        }
+
+        const activeChannels = auraSocialConfig.channels.filter(ch => ch && ch.visible);
+        if (activeChannels.length === 0) {
+            section.style.display = "none";
+            return;
+        }
+
+        titleEl.textContent = auraSocialConfig.title;
+        gridEl.innerHTML = "";
+
+        activeChannels.forEach(ch => {
+            const link = document.createElement("a");
+            link.href = ch.url;
+            link.className = `aura-social-btn ${ch.theme || "custom-channel"}`;
+            link.setAttribute("aria-label", ch.label);
+            link.rel = "noopener noreferrer";
+            link.addEventListener("click", (e) => openSocialChannel(e, ch.url));
+            link.addEventListener("contextmenu", (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                return false;
+            });
+
+            const icon = document.createElement("i");
+            icon.className = ch.icon;
+
+            const label = document.createElement("span");
+            label.textContent = ch.label;
+
+            link.appendChild(icon);
+            link.appendChild(label);
+            gridEl.appendChild(link);
+        });
+
+        section.style.display = "flex";
+    }
+
+    // ==========================================
     // تفعيل وتطبيق العناصر عند تحميل الصفحة
     // ==========================================
     
@@ -870,6 +1095,8 @@
     if (showAiBtn) document.getElementById('ai-btn').style.display = 'flex';
     if (showDirectoryBtn) document.getElementById('directory-btn').style.display = 'flex';
     if (showNotificationsBtn) document.getElementById('notifications-btn').style.display = 'flex';
+
+    renderAuraSocialChannels();
 
     // جافاسكربت لمنع القائمة المنبثقة (Context Menu) عند الضغط المطول
     document.querySelectorAll('.btn-item, .brand-logo-custom, .aura-notif-fab-wrapper').forEach(element => {
