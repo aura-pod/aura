@@ -2,33 +2,31 @@
 <html lang="ar" dir="rtl">
 <head>
     <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TSZLJLZM"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>خزنة الأسرار - Aura</title>
+    <title>لعبة الرقم السري | متجر أورا</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
-    
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     
     <style>
         :root {
-            --bg-main: #fcfcfc; /* Off-white */
+            --bg-main: #fcfcfc;
             --panel-bg: #ffffff;
             --text-dark: #1e2530;
-            --primary: #05D1CE; /* Teal/Cyan */
-            --secondary: #FF6B01; /* Orange */
+            --primary: #05D1CE;
+            --secondary: #FF6B01;
             --shadow-color: rgba(5, 209, 206, 0.15);
             --border-radius: 20px;
         }
 
-        /* توحيد الخط وإزالة المربع الأزرق عند النقر */
         * {
             font-family: 'Tajawal', sans-serif !important;
             -webkit-tap-highlight-color: transparent;
@@ -36,7 +34,7 @@
 
         body {
             margin: 0;
-            padding: 0;
+            padding: 50px 15px 25px 15px;
             background-color: var(--bg-main);
             color: var(--text-dark);
             display: flex;
@@ -44,29 +42,21 @@
             align-items: center;
             justify-content: flex-start;
             min-height: 100vh;
-            /* زيادة المسافة العلوية لتبتعد مسكة الحقيبة عن السقف */
-            padding: 50px 15px 25px 15px; 
             box-sizing: border-box;
             overflow-x: hidden;
-            
-            -webkit-touch-callout: none; /* مهم جداً لمنع القائمة المنبثقة في الآيفون */
-            -webkit-user-select: none;   /* Safari */
-            -moz-user-select: none;      /* Firefox */
-            -ms-user-select: none;       /* IE10+/Edge */
-            user-select: none;           /* Standard */
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
         }
 
-        /* منع تحديد الأزرار أو إظهار إطار افتراضي */
-        button:focus, input:focus {
-            outline: none;
-        }
+        button:focus, input:focus { outline: none; }
 
-        /* --- Animations --- */
         @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
         @keyframes slideUp { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
         @keyframes popIn { 0% { transform: scale(0.8); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
 
-        /* --- Modals (Pop-ups) --- */
         .modal-overlay {
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
@@ -111,7 +101,6 @@
         }
         .btn-start:active { transform: scale(0.95); }
 
-        /* --- Main Game Layout --- */
         #game-content {
             width: 100%;
             display: flex;
@@ -146,12 +135,7 @@
             background: var(--bg-main);
         }
 
-        h1 {
-            font-size: 26px;
-            font-weight: 900;
-            margin: 0 0 10px 0;
-            color: var(--text-dark);
-        }
+        h1 { font-size: 26px; font-weight: 900; margin: 0 0 10px 0; color: var(--text-dark); }
 
         .timer-badge {
             display: inline-block;
@@ -213,7 +197,6 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            outline: none;
         }
         .spin-btn:active { background: #e4ebf5; }
 
@@ -243,9 +226,9 @@
             cursor: pointer;
             box-shadow: 0 8px 15px rgba(5, 209, 206, 0.3);
             transition: all 0.2s ease;
-            outline: none;
         }
         .test-code-btn:active { transform: scale(0.97); }
+        .test-code-btn:disabled { opacity: 0.7; cursor: not-allowed; }
 
         .info-status-bar {
             display: flex;
@@ -281,7 +264,6 @@
         .log-row:last-child { border-bottom: none; }
         .user-guess { color: var(--secondary); font-size: 16px; letter-spacing: 3px; }
 
-        /* --- Win/Lose Full Screens (المعدلة للموبايل) --- */
         .overlay-fullscreen {
             display: none;
             position: fixed;
@@ -291,28 +273,28 @@
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            padding: 10px; /* تخسيس المساحة المحيطة */
+            padding: 10px;
             box-sizing: border-box;
             text-align: center;
             animation: fadeIn 0.5s ease-out;
         }
 
         .prize-banner {
-            font-size: 16px; /* تصغير الخط */
+            font-size: 16px;
             font-weight: 900;
             background: rgba(255, 107, 1, 0.1);
             color: var(--secondary);
-            padding: 8px 15px; /* تخسيس الحشوة */
+            padding: 8px 15px;
             border-radius: 12px;
-            margin: 10px 0; /* تخسيس المسافة */
+            margin: 10px 0;
             border: 2px dashed var(--secondary);
         }
 
         .live-security-dashboard {
             background: #ffffff;
-            padding: 12px 15px; /* تخسيس */
+            padding: 12px 15px;
             border-radius: 12px;
-            font-size: 12px; /* تصغير الخط */
+            font-size: 12px;
             font-weight: 700;
             color: #4c5a70;
             margin-top: 10px;
@@ -323,9 +305,8 @@
             width: 100%;
             max-width: 320px;
         }
-        .dashboard-val { color: var(--primary); float: left;}
+        .dashboard-val { color: var(--primary); float: left; }
 
-        /* تنسيق لقطة الشاشة المصغرة للحل */
         .win-thumbnail {
             width: 190px;
             height: auto;
@@ -336,57 +317,44 @@
             border: 2px solid #e4ebf5;
         }
 
+        .game-header-container {
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            margin-top: 5px;
+            margin-bottom: 40px;
+            padding: 0 10px;
+            box-sizing: border-box;
+        }
+
+        .game-main-title {
+            font-family: 'Tajawal', sans-serif !important;
+            font-size: 26px;
+            font-weight: 900;
+            color: var(--primary);
+            margin: 0 0 8px 0;
+            letter-spacing: -0.5px;
+        }
+
+        .title-bottom-line {
+            width: 0px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 2px;
+            margin: 0 auto;
+            opacity: 0.8;
+        }
     </style>
 </head>
 <body>
 
     <div class="game-header-container">
-    <h1 class="game-main-title">إمرح واربح مع أورا</h1>
-    <div class="title-bottom-line"></div>
-</div>
+        <h1 class="game-main-title">إمرح واربح مع أورا</h1>
+        <div class="title-bottom-line"></div>
+    </div>
 
-<style>
-    :root {
-        --primary-color: #05D1CE; 
-        --text-dark-color: #1e2530;
-    }
-
-    .game-header-container {
-        width: 100%;
-        max-width: 400px;
-        text-align: center;
-        
-        /* التحكم بالمسافات هنا */
-        margin-top: 5px;    /* المسافة بين العنوان وحد الشاشة العلوي */
-        margin-bottom: 40px; /* المسافة بين العنوان وأول عنصر في اللعبة */
-        
-        padding: 0 10px;
-        box-sizing: border-box;
-    }
-
-    .game-main-title {
-        font-family: 'Tajawal', sans-serif !important;
-        font-size: 26px;
-        font-weight: 900;
-        color: var(--primary-color);
-        margin: 0 0 8px 0; /* مسافة صغيرة بين النص والخط السفلي */
-        letter-spacing: -0.5px;
-    }
-
-    .title-bottom-line {
-        width: 0px;
-        height: 4px;
-        background: var(--primary-color);
-        border-radius: 2px;
-        margin: 0 auto;
-        opacity: 0.8;
-    }
-</style>
-
-
-    
     <audio id="bg-music" loop preload="auto" crossorigin="anonymous">
-    <source src="https://cdn.jsdelivr.net/gh/aura-pod/aura@main/code-game.mp3" type="audio/mpeg">
+        <source src="https://cdn.jsdelivr.net/gh/aura-pod/aura@main/code-game.mp3" type="audio/mpeg">
     </audio>
 
     <div class="modal-overlay" id="intro-modal">
@@ -442,8 +410,8 @@
             <h1>خزنة الأسرار 💼</h1>
             <div class="timer-badge" id="timer-display">05:00</div>
             
-            <div class="hint-box">
-                💡 <b>تلميح الإصدار الأول:</b> الشيفرة لا تحتوي على الرقم صفر، ومجموع أول رقمين يساوي 10.
+            <div class="hint-box" id="hint-box">
+                💡 <b>تلميح الجولة:</b> 15 مفتاحاً سرياً على السيرفر، كل مفتاح مكون من 5 أرقام.
             </div>
 
             <div class="lock-mechanism-panel">
@@ -469,72 +437,87 @@
     </div>
 
     <script>
+        // --- إعدادات التحكم السريعة ---
+        const WORKER_CHECK_URL = 'https://code-game-check.aura-pod.workers.dev';
+        const TOTAL_VAULT_KEYS = 15;
+        const VAULT_SEASON = 's1'; // غيّرها عند تجديد الأرقام السرية (مثلاً s2, s3)
+        const SHOW_HINT = true;    // true لإظهار التلميح، false لإخفائه
+        const HINT_TEXT = '💡 <b>تلميح الجولة:</b> 15 مفتاحاً سرياً على السيرفر، كل مفتاح مكون من 5 أرقام.';
+
         const telegramApp = window.Telegram?.WebApp;
-        if(telegramApp) {
+        if (telegramApp) {
             telegramApp.expand();
             telegramApp.BackButton.show();
             telegramApp.BackButton.onClick(function() {
                 const bgMusic = document.getElementById('bg-music');
-                if (bgMusic) {
-                    bgMusic.pause();
-                }
-                window.location.href = 'index.html'; 
+                if (bgMusic) bgMusic.pause();
+                window.location.href = 'index.html';
             });
         }
 
-        // تم تغيير مفتاح التخزين لضمان عدم حدوث تعارض مع النسخة القديمة المحفوظة في أجهزة المستخدمين
-        const STORAGE_KEY = 'aura_game_v1.23'; 
-        
-        let CRITICAL_CODE = []; 
-        
-        const TOTAL_TIME_SECONDS = 5 * 60; 
-        const COOLDOWN_MS = 24 * 60 * 60 * 1000; 
-        
-        let gameData = {
-            status: 'intro', 
-            attemptsLeft: 10,
-            history: [],
-            timeLeft: TOTAL_TIME_SECONDS,
-            lastSavedTime: Date.now(),
-            lockedAt: null,
-            assignedCode: null,
-            screenshot: null
-        };
+        const STORAGE_KEY = 'aura_game_v2_15keys';
+        const TOTAL_TIME_SECONDS = 5 * 60;
+        const COOLDOWN_MS = 24 * 60 * 60 * 1000;
 
+        function createFreshGameData() {
+            return {
+                season: VAULT_SEASON,
+                status: 'intro',
+                attemptsLeft: 10,
+                history: [],
+                timeLeft: TOTAL_TIME_SECONDS,
+                lastSavedTime: Date.now(),
+                lockedAt: null,
+                keyIndex: Math.floor(Math.random() * TOTAL_VAULT_KEYS),
+                winTimeText: null,
+                screenshot: null
+            };
+        }
+
+        let gameData = createFreshGameData();
         let currentDigits = [0, 0, 0, 0, 0];
         let timerInterval = null;
+        let isChecking = false;
+
+        function applyHintConfig() {
+            const hintBox = document.getElementById('hint-box');
+            if (!hintBox) return;
+            hintBox.style.display = SHOW_HINT ? 'block' : 'none';
+            if (SHOW_HINT && HINT_TEXT) {
+                hintBox.innerHTML = HINT_TEXT;
+            }
+        }
 
         window.onload = function() {
+            applyHintConfig();
+
             const savedData = localStorage.getItem(STORAGE_KEY);
             if (savedData) {
                 try {
                     let parsed = JSON.parse(savedData);
-                    if(parsed.status === 'playing') {
-                        let now = Date.now();
-                        let elapsedSeconds = Math.floor((now - parsed.lastSavedTime) / 1000);
-                        parsed.timeLeft = Math.max(0, parsed.timeLeft - elapsedSeconds);
-                        parsed.lastSavedTime = now;
+                    if (parsed.season !== VAULT_SEASON) {
+                        localStorage.removeItem(STORAGE_KEY);
+                        gameData = createFreshGameData();
+                        saveDataLocally();
+                    } else {
+                        if (parsed.status === 'playing') {
+                            let now = Date.now();
+                            let elapsedSeconds = Math.floor((now - parsed.lastSavedTime) / 1000);
+                            parsed.timeLeft = Math.max(0, parsed.timeLeft - elapsedSeconds);
+                            parsed.lastSavedTime = now;
+                        }
+                        gameData = Object.assign(createFreshGameData(), parsed);
                     }
-                    gameData = parsed;
                 } catch (e) {
                     localStorage.removeItem(STORAGE_KEY);
+                    gameData = createFreshGameData();
                 }
             }
 
-            // --- نظام اختيار الكود العشوائي للمستخدم ---
-            if (!gameData.assignedCode) {
-                const CODE_LIST = [
-                    [1, 2, 3, 4, 5],
-                    [4, 5, 9, 0, 6],
-                    [3, 6, 4, 2, 1],
-                    [7, 0, 0, 9, 2],
-                    [5, 7, 3, 6, 8]
-                ];
-                gameData.assignedCode = CODE_LIST[Math.floor(Math.random() * CODE_LIST.length)];
+            if (gameData.keyIndex === null || gameData.keyIndex === undefined) {
+                gameData.keyIndex = Math.floor(Math.random() * TOTAL_VAULT_KEYS);
                 saveDataLocally();
             }
-            CRITICAL_CODE = gameData.assignedCode;
-            // ------------------------------------------
 
             checkGameState();
         };
@@ -548,17 +531,14 @@
                 } else {
                     document.getElementById('loss-modal').style.display = 'flex';
                 }
-            } 
-            else if (gameData.status === 'won') {
+            } else if (gameData.status === 'won') {
                 triggerWinProcedure();
-            } 
-            else if (gameData.status === 'playing') {
+            } else if (gameData.status === 'playing') {
                 document.getElementById('game-content').style.display = 'flex';
                 document.getElementById('count-holder').innerText = gameData.attemptsLeft;
                 renderHistory();
                 startTimer();
-            }
-            else { 
+            } else {
                 document.getElementById('intro-modal').style.display = 'flex';
             }
         }
@@ -566,23 +546,24 @@
         function startGame() {
             const bgMusic = document.getElementById('bg-music');
             bgMusic.volume = 0.4;
-            bgMusic.play().catch(e => console.log("المتصفح منع التشغيل التلقائي للموسيقى"));
+            bgMusic.play().catch(() => {});
 
             document.getElementById('intro-modal').style.display = 'none';
             document.getElementById('game-content').style.display = 'flex';
-            
+
             gameData.status = 'playing';
             gameData.lastSavedTime = Date.now();
             saveDataLocally();
-            
+
             document.getElementById('count-holder').innerText = gameData.attemptsLeft;
             startTimer();
         }
 
         function startTimer() {
+            if (timerInterval) clearInterval(timerInterval);
             updateTimerDisplay();
             timerInterval = setInterval(() => {
-                if(gameData.timeLeft > 0) {
+                if (gameData.timeLeft > 0) {
                     gameData.timeLeft--;
                     gameData.lastSavedTime = Date.now();
                     saveDataLocally();
@@ -606,7 +587,7 @@
 
         function renderHistory() {
             const rowsBox = document.getElementById('log-rows-box');
-            rowsBox.innerHTML = ''; 
+            rowsBox.innerHTML = '';
             for (let i = gameData.history.length - 1; i >= 0; i--) {
                 let log = gameData.history[i];
                 let item = document.createElement('div');
@@ -632,104 +613,111 @@
                 const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
                 const oscillator = audioCtx.createOscillator();
                 const gainNode = audioCtx.createGain();
-                oscillator.type = 'sine'; 
-                oscillator.frequency.setValueAtTime(300, audioCtx.currentTime); 
+                oscillator.type = 'sine';
+                oscillator.frequency.setValueAtTime(300, audioCtx.currentTime);
                 gainNode.gain.setValueAtTime(0.1, audioCtx.currentTime);
                 gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.05);
                 oscillator.connect(gainNode);
                 gainNode.connect(audioCtx.destination);
                 oscillator.start();
                 oscillator.stop(audioCtx.currentTime + 0.05);
-            } catch(e) {}
+            } catch (e) {}
         }
 
-        function processAttempt() {
-            if (gameData.attemptsLeft <= 0 || gameData.timeLeft <= 0) return;
+        async function processAttempt() {
+            if (isChecking || gameData.attemptsLeft <= 0 || gameData.timeLeft <= 0) return;
 
-            let exactMatch = 0;
-            let existMatch = 0;
-            let codeChecked = [false, false, false, false, false];
-            let guessChecked = [false, false, false, false, false];
+            isChecking = true;
+            const btn = document.getElementById('btn-submit');
+            const originalText = btn.innerText;
+            btn.disabled = true;
+            btn.innerText = 'جاري التحقق... ⏳';
 
-            for (let i = 0; i < 5; i++) {
-                if (currentDigits[i] === CRITICAL_CODE[i]) {
-                    exactMatch++;
-                    codeChecked[i] = true;
-                    guessChecked[i] = true;
-                }
-            }
-
-            for (let i = 0; i < 5; i++) {
-                if (guessChecked[i]) continue;
-                for (let j = 0; j < 5; j++) {
-                    if (!codeChecked[j] && currentDigits[i] === CRITICAL_CODE[j]) {
-                        existMatch++;
-                        codeChecked[j] = true;
-                        break;
-                    }
-                }
-            }
-
-            gameData.attemptsLeft--;
-            document.getElementById('count-holder').innerText = gameData.attemptsLeft;
-
-            if(telegramApp?.HapticFeedback) telegramApp.HapticFeedback.impactOccurred('medium');
-
-            gameData.history.push({
-                guessText: currentDigits.join(' '),
-                exact: exactMatch,
-                exist: existMatch
-            });
-
-            renderHistory();
-
-            // --- التعديل عند الفوز لالتقاط الشاشة ---
-            if (exactMatch === 5) {
-                clearInterval(timerInterval);
-                
-                const lockPanel = document.querySelector('.lock-mechanism-panel');
-                html2canvas(lockPanel, {
-                    backgroundColor: "#f4f7f6",
-                    scale: 1.5
-                }).then(canvas => {
-                    gameData.screenshot = canvas.toDataURL('image/png');
-                    gameData.status = 'won';
-                    saveDataLocally();
-                    triggerWinProcedure();
-                }).catch(err => {
-                    // في حال فشل التصوير لسبب ما، نكمل إجراءات الفوز
-                    gameData.status = 'won';
-                    saveDataLocally();
-                    triggerWinProcedure();
+            try {
+                const response = await fetch(WORKER_CHECK_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        season: VAULT_SEASON,
+                        keyIndex: gameData.keyIndex,
+                        guess: currentDigits.slice()
+                    })
                 });
-                
-                return;
-            }
 
-            if (gameData.attemptsLeft <= 0) {
-                clearInterval(timerInterval);
-                processLoss();
-                return;
-            }
+                if (!response.ok) throw new Error('Worker error');
+                const data = await response.json();
 
-            saveDataLocally();
+                const exactMatch = Number(data.exact || 0);
+                const existMatch = Number(data.exist || 0);
+                const isWon = Boolean(data.won) || exactMatch === 5;
+
+                gameData.attemptsLeft--;
+                document.getElementById('count-holder').innerText = gameData.attemptsLeft;
+
+                if (telegramApp?.HapticFeedback) telegramApp.HapticFeedback.impactOccurred('medium');
+
+                gameData.history.push({
+                    guessText: currentDigits.join(' '),
+                    exact: exactMatch,
+                    exist: existMatch
+                });
+                renderHistory();
+
+                if (isWon) {
+                    clearInterval(timerInterval);
+                    const nowObj = new Date();
+                    const hours = nowObj.getHours().toString().padStart(2, '0');
+                    const minutes = nowObj.getMinutes().toString().padStart(2, '0');
+                    const seconds = nowObj.getSeconds().toString().padStart(2, '0');
+                    gameData.winTimeText = `${hours}:${minutes}:${seconds}`;
+
+                    const lockPanel = document.querySelector('.lock-mechanism-panel');
+                    html2canvas(lockPanel, {
+                        backgroundColor: '#f4f7f6',
+                        scale: 1.5
+                    }).then(canvas => {
+                        gameData.screenshot = canvas.toDataURL('image/png');
+                        gameData.status = 'won';
+                        saveDataLocally();
+                        triggerWinProcedure();
+                    }).catch(() => {
+                        gameData.status = 'won';
+                        saveDataLocally();
+                        triggerWinProcedure();
+                    });
+                    return;
+                }
+
+                if (gameData.attemptsLeft <= 0) {
+                    clearInterval(timerInterval);
+                    processLoss();
+                    return;
+                }
+
+                saveDataLocally();
+            } catch (err) {
+                alert('تعذر الاتصال بخادم التحقق حالياً، حاول مرة أخرى.');
+            } finally {
+                isChecking = false;
+                btn.disabled = false;
+                btn.innerText = originalText;
+            }
         }
 
         function processLoss() {
             gameData.status = 'locked';
             gameData.lockedAt = Date.now();
             saveDataLocally();
-            
+
             document.getElementById('btn-submit').disabled = true;
             document.getElementById('loss-modal').style.display = 'flex';
-            if(telegramApp?.HapticFeedback) telegramApp.HapticFeedback.notificationOccurred('error');
+            if (telegramApp?.HapticFeedback) telegramApp.HapticFeedback.notificationOccurred('error');
         }
 
         function triggerWinProcedure() {
             document.getElementById('game-content').style.display = 'none';
             document.getElementById('intro-modal').style.display = 'none';
-            
-            // عرض لقطة الشاشة في حال وجودها
+
             const screenshotImg = document.getElementById('win-screenshot');
             if (gameData.screenshot) {
                 screenshotImg.src = gameData.screenshot;
@@ -738,7 +726,7 @@
 
             if (telegramApp && telegramApp.initDataUnsafe?.user) {
                 const userObj = telegramApp.initDataUnsafe.user;
-                document.getElementById('tg-real-user').innerText = "@" + (userObj.username || userObj.first_name);
+                document.getElementById('tg-real-user').innerText = '@' + (userObj.username || userObj.first_name);
             }
 
             let timeTakenSec = TOTAL_TIME_SECONDS - gameData.timeLeft;
@@ -746,33 +734,28 @@
             let s = (timeTakenSec % 60).toString().padStart(2, '0');
             document.getElementById('time-taken-display').innerText = `${m}:${s} دقيقة`;
 
-           // 2️⃣ هنا نلتقط ساعة موبايل الزبون الحالية ونثبتها فوراً بصيغة 00:00:00
-    let nowObj = new Date();
-    let hours = nowObj.getHours().toString().padStart(2, '0');
-    let minutes = nowObj.getMinutes().toString().padStart(2, '0');
-    let seconds = nowObj.getSeconds().toString().padStart(2, '0');
-    document.getElementById('win-exact-time').innerText = `${hours}:${minutes}:${seconds}`;
-            
+            if (!gameData.winTimeText) {
+                const nowObj = new Date();
+                gameData.winTimeText =
+                    nowObj.getHours().toString().padStart(2, '0') + ':' +
+                    nowObj.getMinutes().toString().padStart(2, '0') + ':' +
+                    nowObj.getSeconds().toString().padStart(2, '0');
+                saveDataLocally();
+            }
+            document.getElementById('win-exact-time').innerText = gameData.winTimeText;
+
             setInterval(() => {
                 let dateObj = new Date();
-                let liveStr = dateObj.toLocaleDateString('ar-EG') + " | " + dateObj.toLocaleTimeString('en-US');
+                let liveStr = dateObj.toLocaleDateString('ar-EG') + ' | ' + dateObj.toLocaleTimeString('en-US');
                 document.getElementById('live-seconds-clock').innerText = liveStr;
             }, 1000);
 
             document.getElementById('win-screen').style.display = 'flex';
-            if(telegramApp?.HapticFeedback) telegramApp.HapticFeedback.notificationOccurred('success');
+            if (telegramApp?.HapticFeedback) telegramApp.HapticFeedback.notificationOccurred('success');
         }
-        
-        // منع القائمة التي تظهر عند الضغط المطول (النقر اليميني)
-        document.addEventListener('contextmenu', function(e) {
-            e.preventDefault();
-        });
 
-        // منع سحب العناصر (الصور أو النصوص)
-        document.addEventListener('dragstart', function(e) {
-            e.preventDefault();
-        });
-
+        document.addEventListener('contextmenu', function(e) { e.preventDefault(); });
+        document.addEventListener('dragstart', function(e) { e.preventDefault(); });
     </script>
 </body>
 </html>
